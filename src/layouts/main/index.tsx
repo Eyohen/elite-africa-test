@@ -1,14 +1,14 @@
-import { Outlet } from "react-router";
-import Header from "./header";
+import { Outlet } from 'react-router';
+import Header from './header';
 
 export default function MainLayout() {
-  return (
-    <div className="antialiased bg-gray-50 dark:bg-gray-900">
-      <Header />
+    return (
+        <div className='h-screen font-gilroy pt-2 md:pt-0 px-4 md:px-0 flex flex-col gap-4 bg-[#FAFAFA]'>
+            <Header />
 
-      <main className="p-4 h-auto pt-20 w-full">
-        <Outlet />
-      </main>
-    </div>
-  );
+            <main className='w-full font-gilroy'>
+                <Outlet />
+            </main>
+        </div>
+    );
 }
