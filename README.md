@@ -63,7 +63,7 @@ src/              # Application source
   ├── constants/   # Shared constants
   ├── contexts/    # React context providers
   ├── data/        # Static data and chart fixtures
-  ├── helpers/     # Utility helpers (including env.ts)
+  ├── helpers/     # Utility helpers
   ├── hooks/       # Custom React hooks
   ├── layouts/     # Page layouts
   ├── lib/         # Small libraries/utilities
