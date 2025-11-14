@@ -226,7 +226,10 @@ export default function ElectricitySection({
                                                     <span>
                                                         <img
                                                             alt={`${i.name} logo`}
-                                                            src={i.image!}
+                                                            src={
+                                                                i.image ||
+                                                                'logos/ibedc.png'
+                                                            }
                                                             height={25}
                                                             width={25}
                                                             onError={(e) => {
