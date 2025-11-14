@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { useCoinley } from '../../contexts/coinleyContext';
 import { Card, CardContent } from '@/components/ui/card';
-import BillPaymentDialog from '@/components/modal/BillPaymentDialog';
 import BuyTabs from './components/BuyTabs';
+import BillPaymentDialogV2 from '@/components/modal/BillPaymentDialogV2';
 
 export default function Home() {
     const [biller, setBiller] = useState({ provider: '', package: '' });
@@ -50,7 +50,7 @@ export default function Home() {
                 </Card>
             </main>
 
-            <BillPaymentDialog
+            <BillPaymentDialogV2
                 open={isOpen}
                 setOpen={setOpen}
                 data={data ?? ({ providerResponse: {} } as any)}
@@ -58,6 +58,8 @@ export default function Home() {
                 isPending={loading}
                 error={error}
                 biller={biller}
+                network={selectedNetwork?.name}
+                token={selectedToken?.symbol}
             />
         </>
     );
