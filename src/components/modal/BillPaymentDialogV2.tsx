@@ -105,20 +105,24 @@ export default function BillPaymentDialogV2({
                         </div>
 
                         {/* Token Box */}
-                        {RechargePIN && (
+                        {AdditionalInfo && (
                             <div className='p-2 bg-[#F8F8F8]  rounded-lg border border-neutral-200 flex items-center gap-6'>
                                 <div className='flex flex-col gap-1 flex-1'>
                                     <p className='text-black/30 text-sm'>
                                         Your Electricity Token
                                     </p>
                                     <p className='text-sm font-medium'>
-                                        {RechargePIN}
+                                        {RechargePIN ??
+                                            (AdditionalInfo['token'] as string)}
                                     </p>
                                 </div>
 
                                 <button className='w-9 h-9 flex items-center justify-center rounded-lg border border-neutral-200 bg-white'>
                                     <CopyIconButton
-                                        text={RechargePIN}
+                                        text={
+                                            RechargePIN ??
+                                            (AdditionalInfo['token'] as string)
+                                        }
                                         className='w-6 h-6'
                                     />
                                 </button>
@@ -165,13 +169,19 @@ export default function BillPaymentDialogV2({
                                 </div>
 
                                 {service === 'electricity' &&
-                                    RechargePIN &&
+                                    AdditionalInfo &&
                                     getElectricityRows({
                                         plan: biller.package,
                                         AdditionalInfo,
-                                        token: RechargePIN,
                                     })}
-
+                                <div className='flex justify-between items-center'>
+                                    <p className='text-zinc-500 text-[13px]'>
+                                        Token
+                                    </p>
+                                    <p className='text-sm font-medium'>
+                                        {token}
+                                    </p>
+                                </div>
                                 {/* Network */}
                                 <div className='flex justify-between items-center'>
                                     <p className='text-zinc-500 text-[13px]'>
@@ -216,11 +226,9 @@ export default function BillPaymentDialogV2({
 function getElectricityRows({
     plan,
     AdditionalInfo,
-    token,
 }: {
     plan: string; // package
     AdditionalInfo: any;
-    token: string;
 }) {
     return (
         <>
@@ -252,10 +260,6 @@ function getElectricityRows({
                 </p>
             </div>
             {/* Token */}
-            <div className='flex justify-between items-center'>
-                <p className='text-zinc-500 text-[13px]'>Token</p>
-                <p className='text-sm font-medium'>{token}</p>
-            </div>
 
             {/* Customer Address */}
             <div className='flex justify-between items-center'>
