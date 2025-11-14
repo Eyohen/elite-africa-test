@@ -1,26 +1,26 @@
+import { useCoinleyPayment } from '@/hooks/use-coinley-payment';
+import type { CoinleyNetwork, CoinleyToken } from '@/types/coinley';
 import React, { createContext, useContext, useState } from 'react';
 
-// Lightweight stub mirroring original CoinleyContext shape so pages compile.
 const CoinleyContext = createContext<any>(null);
 
 export function CoinleyProvider({ children }: { children: React.ReactNode }) {
-    const [selectedNetwork, setSelectedNetwork] = useState(null);
-    const [selectedToken, setSelectedToken] = useState(null);
-
-    const stub = {
-        selectedNetwork,
-        selectedToken,
-        setSelectedNetwork,
-        setSelectedToken,
-        pay: (data: any) => console.log('pay', data),
-        loading: false,
-        error: null,
-        isSuccess: false,
-        data: null,
-    };
+    const coinley = useCoinleyPayment();
+    const [selectedNetwork, setSelectedNetwork] =
+        useState<CoinleyNetwork | null>(null);
+    const [selectedToken, setSelectedToken] = useState<CoinleyToken | null>(
+        null
+    );
 
     return (
-        <CoinleyContext.Provider value={stub}>
+        <CoinleyContext.Provider
+            value={{
+                ...coinley,
+                selectedNetwork,
+                selectedToken,
+                setSelectedNetwork,
+                setSelectedToken,
+            }}>
             {children}
         </CoinleyContext.Provider>
     );
