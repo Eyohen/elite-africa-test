@@ -105,7 +105,7 @@ export default function BillPaymentDialogV2({
                         </div>
 
                         {/* Token Box */}
-                        {AdditionalInfo && (
+                        {service === 'electricity' && AdditionalInfo && (
                             <div className='p-2 bg-[#F8F8F8]  rounded-lg border border-neutral-200 flex items-center gap-6'>
                                 <div className='flex flex-col gap-1 flex-1'>
                                     <p className='text-black/30 text-sm'>
