@@ -55,7 +55,6 @@ export default function DataTab({
             currency: Currency.NGN,
             convertedAmount: 0,
         },
-        mode: 'onChange',
     });
     const { watch, handleSubmit } = form;
     const billingItems = useBillingItems();
