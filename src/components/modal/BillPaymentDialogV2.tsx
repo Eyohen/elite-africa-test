@@ -10,6 +10,7 @@ import { Loader2, X } from 'lucide-react';
 import { useMemo } from 'react';
 import CopyIconButton from '../CopyButton';
 import { getPaymentStatusData } from './getPaymentStatusData';
+import { downloadReceipt } from '@/helpers/downloadReceipt';
 
 interface BillPaymentDialogProps {
     open: boolean;
@@ -84,7 +85,33 @@ export default function BillPaymentDialogV2({
                             </p>
                             <p className='text-4xl font-bold'>₦{amount}</p>
 
-                            <button className='absolute right-0 top-0 px-2 py-1.5 rounded-lg border border-indigo-600 text-indigo-600 text-xs flex items-center gap-1'>
+                            <button
+                                className='absolute right-0 top-0 px-2 py-1.5 rounded-lg border border-indigo-600 text-indigo-600 text-xs flex items-center gap-1 cursor-pointer'
+                                onClick={() =>
+                                    downloadReceipt({
+                                        status: 'Completed',
+                                        to: provider ?? 'N/A',
+                                        txId: requestReference,
+                                        accountType: biller.package,
+                                        customerName:
+                                            (AdditionalInfo[
+                                                'customerName'
+                                            ] as string) ?? 'N/A',
+                                        meterNumber: AdditionalInfo[
+                                            'Meter Number'
+                                        ] as string,
+                                        units: AdditionalInfo[
+                                            'units'
+                                        ] as string,
+                                        token: token ?? 'N/A',
+                                        network: network ?? 'N/A',
+                                        address:
+                                            (AdditionalInfo[
+                                                'customerAddress'
+                                            ] as string) ?? 'N/A',
+                                        service,
+                                    })
+                                }>
                                 <svg
                                     width='14'
                                     height='14'
@@ -174,6 +201,8 @@ export default function BillPaymentDialogV2({
                                         plan: biller.package,
                                         AdditionalInfo,
                                     })}
+
+                                {/* Token */}
                                 <div className='flex justify-between items-center'>
                                     <p className='text-zinc-500 text-[13px]'>
                                         Token
@@ -259,7 +288,6 @@ function getElectricityRows({
                     {AdditionalInfo['units'] as string}
                 </p>
             </div>
-            {/* Token */}
 
             {/* Customer Address */}
             <div className='flex justify-between items-center'>
