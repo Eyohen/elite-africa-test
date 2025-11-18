@@ -25,6 +25,7 @@ interface BillPaymentDialogProps {
 export default function BillPaymentDialog({
     open,
     setOpen,
+    
     service,
     data: {
         amount,
