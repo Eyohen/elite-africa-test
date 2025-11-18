@@ -1,5 +1,5 @@
 import BillInput from '@/components/Input';
-import PaySection from '@/components/pay';
+import PaySection from '@/components/Pay';
 import {
     Form,
     FormControl,

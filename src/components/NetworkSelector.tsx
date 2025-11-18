@@ -1,5 +1,4 @@
-import type { CoinleyNetwork } from '@/types/coinley';
-import type { CoinleyToken } from '@/types/token';
+import type { CoinleyNetwork, CoinleyToken } from '@/types/coinley';
 import { ArrowLeftRight } from 'lucide-react';
 import capitalizeFirstLetter from './capitalizeFirstLetter';
 
