@@ -1,5 +1,5 @@
 import NetworkPhoneNumber from '@/components/NetworkPhoneNumber';
-import PaySection from '@/components/pay';
+import PaySection from '@/components/Pay';
 import {
     Form,
     FormControl,
@@ -170,7 +170,6 @@ export default function DataTab({
                         disable={!form.formState.isValid}
                         disableInput={true}
                         text='data worth'
-                        swap={false}
                     />
                 </form>
             </Form>

@@ -1,5 +1,5 @@
 import BillInput from '@/components/Input';
-import PaySection from '@/components/pay';
+import PaySection from '@/components/Pay';
 import {
     Form,
     FormControl,
@@ -321,7 +321,6 @@ export default function CableTVSection({
                         disable={isPending || isError}
                         disableInput={true}
                         text='tv subscription'
-                        swap={false}
                     />
                 </form>
             </Form>

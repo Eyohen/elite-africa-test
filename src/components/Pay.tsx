@@ -178,12 +178,14 @@ export default function PaySection({
                         className='border-blue-500 text-blue-500 cursor-pointer hover:bg-blue-100 hover:text-blue-500  h-11'>
                         Cancel
                     </Button>
+
                     <Button
                         type='submit'
                         className='flex-2 bg-blue-500 hover:bg-indigo-900 text-white font-medium cursor-pointer w-full h-11'
                         disabled={disable}>
                         Proceed to Pay 
                     </Button>
+                    
                 </div>
             </div>
         </>
