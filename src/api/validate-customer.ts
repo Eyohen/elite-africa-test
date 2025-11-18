@@ -1,4 +1,4 @@
-import { env } from '@/config/env';
+import { URL } from '@/url';
 import type {
     ValidateCustomerProps,
     ValidateCustomerResponse,
@@ -8,7 +8,7 @@ import { Providers } from '@/types/billingitem';
 export async function validateCustomer(
     data: ValidateCustomerProps
 ): Promise<ValidateCustomerResponse['data']> {
-    const res = await fetch(`${env.apiBaseUrlV2}/bills/validate-customer`, {
+    const res = await fetch(`${URL}/api/v2/bills/validate-customer`, {
         method: 'POST',
         body: JSON.stringify(data),
         headers: {

@@ -1,4 +1,4 @@
-import { env } from '@/config/env';
+import { URL } from '@/url';
 import type {
     CoinleyVerifyPaymentRequest,
     CoinleyVerifyPaymentResponse,
@@ -8,7 +8,7 @@ type VerifyPaymentResponse = { data: CoinleyVerifyPaymentResponse };
 export async function VerifyCoinleyPayment(
     createPaymentObject: CoinleyVerifyPaymentRequest
 ): Promise<CoinleyVerifyPaymentResponse> {
-    const res = await fetch(`${env.apiBaseUrlV2}/coin/payment/verify`, {
+    const res = await fetch(`${URL}/api/v2/coin/payment/verify`, {
         method: 'POST',
         headers: {
             'Content-Type': 'application/json',

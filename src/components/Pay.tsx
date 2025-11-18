@@ -1,17 +1,11 @@
-import { useCoinley } from '@/contexts/coinleyContext';
 import { env } from '@/config/env';
 import { useGetExchangeRate } from '@/queries/get-exchange-rate';
-import { useGetNetworks } from '@/queries/get-network';
-import { useGetTokens } from '@/queries/get-tokens';
 import { ArrowUpDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
-import ChooseNetworkDialog from './modal/NetworkModal';
 import { Button } from './ui/button';
 import { FormControl, FormField, FormItem, FormMessage } from './ui/form';
 import { Input } from './ui/input';
-import NetworkSelector from './NetworkSelector';
-import { MetamaskIcon } from './icons/metamask';
 import { applyPlatformFee } from '@/helpers/plaftorm-fee';
 
 interface PaySectionProps {
@@ -26,19 +20,14 @@ export default function PaySection({
     disableInput = false,
 }: PaySectionProps) {
     const { watch, control, setValue } = useFormContext();
-    const [dialogOpen, setDialogOpen] = useState(false);
     const [amountInNaira, setAmountInNaira] = useState(0);
     const { data: exchangeRate, isSuccess } = useGetExchangeRate();
-    const {
-        selectedNetwork,
-        selectedToken,
-        setSelectedNetwork,
-        setSelectedToken,
-    } = useCoinley();
-    // TODO: move into coinley's context
-    const { data: networks } = useGetNetworks();
-    const { data: tokens } = useGetTokens(selectedNetwork?.id ?? '');
     const amount = watch('amount');
+
+    useEffect(() => {
+        // Set default coin to USDT since we're using the SDK now
+        setValue('coin', 'USDT');
+    }, [setValue]);
 
     useEffect(() => {
         if (amount > 0 && isSuccess && exchangeRate) {
@@ -48,22 +37,9 @@ export default function PaySection({
         }
     }, [amount, control, exchangeRate, isSuccess]);
 
-    useEffect(() => {
-        if (selectedToken) {
-            setValue('coin', selectedToken.symbol);
-            setDialogOpen(false);
-        }
-    }, [selectedToken, setValue]);
-
     return (
         <>
             <div className='flex flex-col gap-3 self-stretch items-start'>
-                <NetworkSelector
-                    network={selectedNetwork}
-                    token={selectedToken}
-                    setDialogOpen={setDialogOpen}
-                />
-
                 {/* Pay Section */}
                 <div className='flex flex-col gap-1'>
                     <div className='flex bg-[#F8F8F8] rounded-xl p-3 gap-2 self-stretch relative border-[0.5px] border-solid border-[#E5E5E5]'>
@@ -151,16 +127,14 @@ export default function PaySection({
                         <div className='w-1/2 flex flex-row justify-end items-center'>
                             <div className='bg-white flex gap-1 items-center py-1 pr-1.5 pl-1 rounded-[100px] border-[0.3px] border-gray-100'>
                                 <img
-                                    src={
-                                        selectedToken?.logo ?? '/icons/usdt.svg'
-                                    }
-                                    alt={selectedToken?.symbol ?? 'usdt'}
+                                    src='/icons/usdt.svg'
+                                    alt='usdt'
                                     width={20}
                                     height={20}
                                 />
                                 <div></div>
                                 <span className='pl-1 font-medium leading-snug'>
-                                    {watch('coin')}
+                                    USDT
                                 </span>
                             </div>
                         </div>
@@ -206,24 +180,12 @@ export default function PaySection({
                     </Button>
                     <Button
                         type='submit'
-                        className='flex-2 bg-[#4648FF] hover:bg-indigo-900 text-white font-medium cursor-pointer w-full h-11'
+                        className='flex-2 bg-blue-500 hover:bg-indigo-900 text-white font-medium cursor-pointer w-full h-11'
                         disabled={disable}>
-                        Proceed to Pay <MetamaskIcon className='w-15 h-15' />
+                        Proceed to Pay 
                     </Button>
                 </div>
             </div>
-
-            {/* Choose Network Dialog */}
-            <ChooseNetworkDialog
-                open={dialogOpen}
-                setOpen={setDialogOpen}
-                networks={networks ?? []}
-                tokens={tokens ?? []}
-                selectedNetwork={selectedNetwork}
-                setSelectedNetwork={setSelectedNetwork}
-                selectedToken={selectedToken}
-                setSelectedToken={setSelectedToken}
-            />
         </>
     );
 }

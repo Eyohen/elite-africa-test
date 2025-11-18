@@ -1,10 +1,10 @@
-import { env } from '@/config/env';
+import { URL } from '@/url';
 import type { PayBillData, PayBillResponse } from '@/types/billingitem';
 
 export async function payBill(
     data: PayBillData
 ): Promise<PayBillResponse['data']> {
-    const res = await fetch(`${env.apiBaseUrl}/bills/pay`, {
+    const res = await fetch(`${URL}/api/v1/bills/pay`, {
         method: 'POST',
         body: JSON.stringify(data),
         headers: {

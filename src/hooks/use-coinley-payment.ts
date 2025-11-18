@@ -529,6 +529,12 @@ export function useCoinleyPayment() {
         isSuccess,
         data,
 
+        // State setters (for SDK integration)
+        setLoading,
+        setError,
+        setIsSuccess,
+        setData,
+
         // Wallet info
         address,
         isConnected,

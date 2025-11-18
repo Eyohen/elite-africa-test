@@ -29,7 +29,7 @@ export default function AirtimeTab({
             network: NetworkProvider.MTN,
             amount: 0,
             coin: Coin.USDT,
-            currency: Currency.NGN,
+            currency: Currency.USDT, // Changed to USDT for SDK
             convertedAmount: 0,
         },
     });
@@ -50,6 +50,9 @@ export default function AirtimeTab({
     const items = useBillingItems();
 
     const onSubmit = (data: AirtimeForm) => {
+        console.log('Form submitted with data:', data);
+        console.log('Available billing items:', items);
+
         const item = items.find(
             (item) =>
                 item.category === Category.AIRTIME &&
@@ -57,14 +60,31 @@ export default function AirtimeTab({
                 item.biller.name.toLowerCase().includes(data.network)
         );
 
+        console.log('Found item:', item);
+
         if (!item) {
+            console.error('Item not found for network:', data.network);
             toast.error('Payment failed. Please try again later.');
             throw new Error('Item not found');
         }
         if (data.currency === Currency.NGN && data.convertedAmount <= 0) {
+            console.error('convertedAmount is zero or negative:', data.convertedAmount);
             toast.error('Payment failed. Please try again later.');
             throw new Error('convertedAmount cannot be zero');
         }
+
+        console.log('Calling handleBillPayment with:', {
+            customerId: data.phone,
+            amount:
+                data.currency === Currency.USDT
+                    ? data.amount
+                    : data.convertedAmount,
+            internalCode: item.internalCode,
+            provider: item.provider.name,
+            billingItemId: item.id,
+            category: Category.AIRTIME,
+        });
+
         handleBillPayment({
             customerId: data.phone,
             amount:
@@ -82,7 +102,12 @@ export default function AirtimeTab({
         <div className='flex flex-col gap-4'>
             <Form {...form}>
                 <form
-                    onSubmit={form.handleSubmit(onSubmit)}
+                    onSubmit={(e) => {
+                        console.log('Form submit event triggered');
+                        console.log('Form is valid:', form.formState.isValid);
+                        console.log('Form errors:', form.formState.errors);
+                        form.handleSubmit(onSubmit)(e);
+                    }}
                     className='flex flex-col gap-6 self-stretch items-start w-full'>
                     <NetworkPhoneNumber form={form} />
 

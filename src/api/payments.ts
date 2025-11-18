@@ -1,11 +1,11 @@
-import { env } from '@/config/env';
+import { URL } from '@/url';
 import type { GetPaymentsByWalletResponse } from '@/types/payment';
 
 export async function getPaymentsByWalletAddress(
     walletAddress: string
 ): Promise<GetPaymentsByWalletResponse[]> {
     const res = await fetch(
-        `${env.apiBaseUrl}/payments/wallet/${walletAddress}`,
+        `${URL}/api/v1/payments/wallet/${walletAddress}`,
         {
             method: 'GET',
             headers: {

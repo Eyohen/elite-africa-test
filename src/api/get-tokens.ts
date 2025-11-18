@@ -1,10 +1,10 @@
-import { env } from '@/config/env';
+import { URL } from '@/url';
 import type { CoinleyToken } from '@/types/coinley';
 
 type GetTokenResponse = { tokens: CoinleyToken[] };
 export async function getTokens(networkId: string): Promise<CoinleyToken[]> {
     const res = await fetch(
-        `${env.apiBaseUrl}/coin/networks/${networkId}/tokens`,
+        `${URL}/api/v1/coin/networks/${networkId}/tokens`,
         {
             method: 'GET',
             headers: {

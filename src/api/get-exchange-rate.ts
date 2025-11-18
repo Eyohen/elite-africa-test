@@ -1,10 +1,10 @@
-import { env } from '@/config/env';
+import { URL } from '@/url';
 import type { GetExchangeRateResponse } from '@/types/payment';
 
 export async function getExchangeRate(): Promise<
     GetExchangeRateResponse['data']
 > {
-    const res = await fetch(`${env.apiBaseUrl}/payments/rate`, {
+    const res = await fetch(`${URL}/api/v1/payments/rate`, {
         method: 'GET',
         headers: {
             'Content-Type': 'application/json',

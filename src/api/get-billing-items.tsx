@@ -1,9 +1,9 @@
-import { env } from '@/config/env';
+import { URL } from '@/url';
 import type { BillingItemV2 } from '@/types/billingitem';
 
 type GetBillingItemsResponse = { data: BillingItemV2[] };
 export async function getBillingItems(): Promise<GetBillingItemsResponse> {
-    const res = await fetch(`${env.apiBaseUrlV2}/bills/items`, {
+    const res = await fetch(`${URL}/api/v2/bills/items`, {
         method: 'GET',
         headers: {
             'Content-Type': 'application/json',
