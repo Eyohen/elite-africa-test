@@ -1,5 +1,6 @@
 declare module 'coinley-test' {
     import { FC } from 'react';
+    import { AxiosInstance } from 'axios';
 
     export interface CoinleyPaymentConfig {
         amount: number;
@@ -22,7 +23,13 @@ declare module 'coinley-test' {
         theme?: 'light' | 'dark';
     }
 
+    export class PaymentAPI {
+        api: AxiosInstance;
+        constructor(apiUrl: string, apiKey: string, apiSecret: string);
+    }
+
     export const EnhancedSimpleCoinleyPayment: FC<EnhancedSimpleCoinleyPaymentProps>;
+    export const ThemeProvider: FC<{ children: React.ReactNode }>;
 }
 
 declare module 'coinley-test/dist/style.css' {
