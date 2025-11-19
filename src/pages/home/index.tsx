@@ -8,6 +8,7 @@ import 'coinley-test/dist/style.css';
 
 
 export default function Home() {
+    console.log('🏠 Home component rendered - NEW VERSION WITH WALLET FETCH LOGGING');
     const [biller, setBiller] = useState({ provider: '', package: '' });
     const [activeCategory, setActiveCategory] = useState('airtime');
     const [isOpen, setOpen] = useState(false);
@@ -29,6 +30,12 @@ export default function Home() {
     useEffect(() => {
         const fetchMerchantConfig = async () => {
             try {
+                console.log('🔄 Fetching merchant wallets...');
+                console.log('Using credentials:', {
+                    apiUrl: import.meta.env.VITE_COINLEY_API_URL,
+                    apiKey: import.meta.env.VITE_COINLEY_API_KEY,
+                });
+
                 // Create PaymentAPI instance with correct credentials and URL
                 const paymentAPI = new PaymentAPI(
                     import.meta.env.VITE_COINLEY_API_URL,
@@ -38,23 +45,37 @@ export default function Home() {
 
                 // Use the PaymentAPI to fetch merchant wallets
                 const walletsResponse = await paymentAPI.api.get('/api/merchants/wallets');
+                console.log('📦 Raw wallets response:', walletsResponse);
+                console.log('📦 Response data:', walletsResponse.data);
 
                 if (walletsResponse.data && walletsResponse.data.wallets) {
+                    console.log('📦 Wallets array:', walletsResponse.data.wallets);
                     // Transform the wallet data from backend format to simple key-value pairs
                     const walletMap: Record<string, string> = {};
                     walletsResponse.data.wallets.forEach((wallet: any) => {
+                        console.log('Processing wallet:', wallet);
                         if (wallet.walletAddress && wallet.walletAddress.trim() !== '') {
                             walletMap[wallet.networkShortName] = wallet.walletAddress;
                         }
                     });
 
                     setMerchantWallets(walletMap);
-                    console.log('Merchant wallets loaded from backend:', walletMap);
+                    console.log('✅ Merchant wallets loaded from backend:', walletMap);
+                    console.log('✅ Total wallets configured:', Object.keys(walletMap).length);
                 } else {
+                    console.warn('⚠️ No wallets found in response. Setting empty wallets.');
+                    console.warn('Response structure:', {
+                        hasData: !!walletsResponse.data,
+                        hasWallets: walletsResponse.data?.wallets,
+                    });
                     setMerchantWallets({}); // Empty if no wallets configured
                 }
             } catch (error) {
-                console.error('Failed to fetch merchant wallet config:', error);
+                console.error('❌ Failed to fetch merchant wallet config:', error);
+                if (error instanceof Error) {
+                    console.error('Error message:', error.message);
+                    console.error('Error stack:', error.stack);
+                }
                 setMerchantWallets({}); // Empty on error
             }
         };
@@ -147,24 +168,48 @@ export default function Home() {
             {/* Coinley Payment SDK Modal */}
             {(() => {
                 console.log('Rendering SDK check:', { paymentData, isPaymentModalOpen });
-                return paymentData && (
+
+                if (!paymentData) return null;
+
+                // For local development, use a dummy callback URL or undefined since localhost URLs are rejected by backend
+                const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+                const callbackUrl = isLocalhost
+                    ? undefined // Don't send callback URL in local development
+                    : `${window.location.origin}/api/webhooks/payments/coinley`;
+
+                const sdkConfig = {
+                    amount: paymentData.amount,
+                    customerEmail: `${paymentData.customerId.replace(/\+/g, '').replace(/\s/g, '')}@elites.africa`,
+                    merchantName: 'Elite Africa',
+                    ...(callbackUrl && { callbackUrl }), // Only include callbackUrl if it's defined
+                    merchantWalletAddresses: merchantWallets,
+                    metadata: {
+                        customerId: paymentData.customerId,
+                        internalCode: paymentData.internalCode,
+                        category: paymentData.category,
+                        provider: paymentData.provider,
+                        billingItemId: paymentData.billingItemId,
+                    },
+                };
+
+                console.log('🔧 SDK Config being passed:');
+                console.log('  - Amount:', sdkConfig.amount);
+                console.log('  - Customer Email:', sdkConfig.customerEmail);
+                console.log('  - Merchant Name:', sdkConfig.merchantName);
+                console.log('  - Callback URL:', sdkConfig.callbackUrl || '(not included - localhost development)');
+                console.log('  - Merchant Wallets Count:', Object.keys(merchantWallets).length);
+                console.log('  - Merchant Wallets:', JSON.stringify(merchantWallets, null, 2));
+                console.log('  - Metadata:', sdkConfig.metadata);
+                console.log('  - API Key:', import.meta.env.VITE_COINLEY_API_KEY);
+                console.log('  - API URL:', import.meta.env.VITE_COINLEY_API_URL);
+                console.log('  - Is Localhost:', isLocalhost);
+
+                return (
                     <EnhancedSimpleCoinleyPayment
                         apiKey={import.meta.env.VITE_COINLEY_API_KEY}
                         apiSecret={import.meta.env.VITE_COINLEY_API_SECRET}
                         apiUrl={import.meta.env.VITE_COINLEY_API_URL}
-                        config={{
-                            amount: paymentData.amount,
-                            customerEmail: paymentData.customerId,
-                            merchantName: 'Elite Africa',
-                            callbackUrl: `${window.location.origin}/api/webhooks/payments/coinley`,
-                            merchantWalletAddresses: merchantWallets,
-                            metadata: {
-                                customerId: paymentData.customerId,
-                                internalCode: paymentData.internalCode,
-                                category: paymentData.category,
-                                provider: paymentData.provider,
-                            },
-                        }}
+                        config={sdkConfig}
                         onSuccess={handlePaymentSuccess}
                         onError={handlePaymentError}
                         onClose={handleCloseModal}
