@@ -3,7 +3,7 @@ import { useCoinley } from '../../contexts/coinleyContext';
 import { Card, CardContent } from '@/components/ui/card';
 import BuyTabs from './components/BuyTabs';
 import BillPaymentDialogV2 from '@/components/modal/BillPaymentDialogV2';
-import { EnhancedSimpleCoinleyPayment } from 'coinley-test';
+import { EnhancedSimpleCoinleyPayment, PaymentAPI } from 'coinley-test';
 import 'coinley-test/dist/style.css';
 
 
@@ -13,6 +13,7 @@ export default function Home() {
     const [isOpen, setOpen] = useState(false);
     const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
     const [paymentData, setPaymentData] = useState<any>(null);
+    const [merchantWallets, setMerchantWallets] = useState<Record<string, string>>({});
     const {
         loading,
         error,
@@ -23,6 +24,43 @@ export default function Home() {
         setData,
         setLoading,
     } = useCoinley();
+
+    // Fetch merchant wallet configuration on component mount
+    useEffect(() => {
+        const fetchMerchantConfig = async () => {
+            try {
+                // Create PaymentAPI instance with correct credentials and URL
+                const paymentAPI = new PaymentAPI(
+                    import.meta.env.VITE_COINLEY_API_URL,
+                    import.meta.env.VITE_COINLEY_API_KEY,
+                    import.meta.env.VITE_COINLEY_API_SECRET
+                );
+
+                // Use the PaymentAPI to fetch merchant wallets
+                const walletsResponse = await paymentAPI.api.get('/api/merchants/wallets');
+
+                if (walletsResponse.data && walletsResponse.data.wallets) {
+                    // Transform the wallet data from backend format to simple key-value pairs
+                    const walletMap: Record<string, string> = {};
+                    walletsResponse.data.wallets.forEach((wallet: any) => {
+                        if (wallet.walletAddress && wallet.walletAddress.trim() !== '') {
+                            walletMap[wallet.networkShortName] = wallet.walletAddress;
+                        }
+                    });
+
+                    setMerchantWallets(walletMap);
+                    console.log('Merchant wallets loaded from backend:', walletMap);
+                } else {
+                    setMerchantWallets({}); // Empty if no wallets configured
+                }
+            } catch (error) {
+                console.error('Failed to fetch merchant wallet config:', error);
+                setMerchantWallets({}); // Empty on error
+            }
+        };
+
+        fetchMerchantConfig();
+    }, []);
 
     useEffect(() => {
         if (loading || isSuccess) {
@@ -119,7 +157,7 @@ export default function Home() {
                             customerEmail: paymentData.customerId,
                             merchantName: 'Elite Africa',
                             callbackUrl: `${window.location.origin}/api/webhooks/payments/coinley`,
-                            merchantWalletAddresses: {},
+                            merchantWalletAddresses: merchantWallets,
                             metadata: {
                                 customerId: paymentData.customerId,
                                 internalCode: paymentData.internalCode,
