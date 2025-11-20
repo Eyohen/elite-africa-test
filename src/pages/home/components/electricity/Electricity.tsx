@@ -138,13 +138,13 @@ export default function ElectricitySection({
             category: Category.ELECTRICITY,
         });
     };
-
     return (
         <div className='flex flex-col gap-4 font-gilroy'>
             <Form {...form}>
                 <form
                     onSubmit={form.handleSubmit(onSubmit)}
-                    className='flex flex-col gap-6 self-stretch items-start w-full'>
+                    className='flex flex-col gap-6 self-stretch items-start w-full'
+                >
                     {/* Package Selection */}
                     <FormField
                         control={form.control}
@@ -157,34 +157,37 @@ export default function ElectricitySection({
                                 <FormControl>
                                     <RadioGroup
                                         onValueChange={field.onChange}
-                                        value={field.value}>
+                                        value={field.value}
+                                    >
                                         <div className='flex items-start gap-1.5 self-stretch w-full'>
                                             <Label
                                                 htmlFor='r1'
                                                 className={cn(
-                                                    'flex p-3 items-center gap-[7.412px] self-stretch border-[0.741px] border-[#E5E5E5] rounded-[11.859px] shadow-right-bottom w-1/2 cursor-pointer',
+                                                    'flex p-3 items-center gap-[7.412px] self-stretch border border-[#E5E5E5] rounded-[11.859px] shadow-right-bottom w-1/2 cursor-pointer ',
                                                     field.value === 'Prepaid' &&
-                                                        'border-[#2563EB] border'
-                                                )}>
+                                                        'border-[#2563EB]!'
+                                                )}
+                                            >
                                                 <RadioGroupItem
                                                     value='Prepaid'
                                                     id='r1'
-                                                    className='data-[state=checked]:bg-blue-500 [&_svg]:fill-white'
+                                                    className='data-[state=checked]:bg-blue-500! [&_svg]:fill-white [&_svg]:left-[28%] [&_svg]:-top-1'
                                                 />
                                                 <span>Prepaid</span>
                                             </Label>
                                             <Label
                                                 htmlFor='r2'
                                                 className={cn(
-                                                    'flex p-3 items-center gap-[7.412px] self-stretch border-[0.741px] border-[#E5E5E5] rounded-[11.859px] shadow-right-bottom w-1/2 cursor-pointer',
+                                                    'flex p-3 items-center gap-[7.412px] self-stretch border border-[#E5E5E5] rounded-[11.859px] shadow-right-bottom w-1/2 cursor-pointer',
                                                     field.value ===
                                                         'Postpaid' &&
-                                                        'border-[#2563EB] border'
-                                                )}>
+                                                        'border-[#2563EB]! border'
+                                                )}
+                                            >
                                                 <RadioGroupItem
                                                     value='Postpaid'
                                                     id='r2'
-                                                    className='data-[state=checked]:bg-blue-500 [&_svg]:fill-white'
+                                                    className='data-[state=checked]:bg-blue-500! [&_svg]:fill-white [&_svg]:left-[28%] [&_svg]:-top-1'
                                                 />
                                                 <span>Postpaid</span>
                                             </Label>
@@ -207,7 +210,8 @@ export default function ElectricitySection({
                                 </FormLabel>
                                 <Select
                                     onValueChange={field.onChange}
-                                    value={field.value}>
+                                    value={field.value}
+                                >
                                     <FormControl>
                                         <SelectTrigger className='border-gray-200 focus:border-blue-500 focus:ring-blue-500 w-full h-12! cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500'>
                                             <SelectValue placeholder='Select provider...' />
@@ -221,7 +225,8 @@ export default function ElectricitySection({
                                                 className={cn(
                                                     field.value === i.name &&
                                                         'bg-blue-100! opacity-50'
-                                                )}>
+                                                )}
+                                            >
                                                 <div className='flex items-center space-x-3 w-full'>
                                                     <span>
                                                         <img
