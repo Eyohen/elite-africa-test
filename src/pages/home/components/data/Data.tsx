@@ -1,5 +1,5 @@
 import NetworkPhoneNumber from '@/components/NetworkPhoneNumber';
-import PaySection from '@/components/Pay';
+import PaySection from '@/components/pay';
 import {
     Form,
     FormControl,

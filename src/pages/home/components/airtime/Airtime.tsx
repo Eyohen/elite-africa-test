@@ -1,5 +1,5 @@
 import NetworkPhoneNumber from '@/components/NetworkPhoneNumber';
-import PaySection from '@/components/Pay';
+import PaySection from '@/components/pay';
 import { Form } from '@/components/ui/form';
 import { useCoinley } from '@/contexts/coinleyContext';
 import { useBillingItems } from '@/contexts/itemContext';
