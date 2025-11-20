@@ -37,8 +37,6 @@ export default function BillPaymentDialogV2({
     isPending,
     error,
     biller,
-    network,
-    token,
 }: BillPaymentDialogProps) {
     const { title, status, statusColor } = useMemo(
         () =>
@@ -104,13 +102,13 @@ export default function BillPaymentDialogV2({
                                         units: AdditionalInfo[
                                             'units'
                                         ] as string,
-                                        token: token ?? 'N/A',
-                                        network: network ?? 'N/A',
                                         address:
                                             (AdditionalInfo[
                                                 'customerAddress'
                                             ] as string) ?? 'N/A',
                                         service,
+                                        customerId,
+                                        amount,
                                     })
                                 }
                             >

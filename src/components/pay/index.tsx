@@ -6,7 +6,6 @@ import { useGetTokens } from '@/queries/get-tokens';
 import { ArrowUpDown } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
-import NetworkSelector from '../NetworkSelector';
 import { FormControl, FormField, FormItem, FormMessage } from '../ui/form';
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
@@ -14,7 +13,6 @@ import ChooseNetworkDialog from '../modal/NetworkModal';
 import { Currency } from '@/types';
 import { addPlatformFee, applyPlatformFee } from '@/helpers/plaftorm-fee';
 import { convertNairaToUsdt } from '@/helpers/convertNairaToUsdt';
-import { MetamaskIcon } from '../icons/metamask';
 
 interface PaySectionProps {
     disable: boolean;
@@ -94,8 +92,18 @@ export default function PaySection({
                     width={20}
                     height={20}
                 />
-                <span className='pl-1 font-medium leading-snug'>
-                    {watch('coin') ?? 'USDT'}
+                <span className='font-medium leading-snug text-xs'>
+                    {'USDT'}
+                </span>
+                /
+                <img
+                    src={selectedToken?.logo ?? '/icons/usdc.svg'}
+                    alt={selectedToken?.symbol ?? 'usdt'}
+                    width={20}
+                    height={20}
+                />
+                <span className='text-xs font-medium leading-snug'>
+                    {'USDC'}
                 </span>
             </div>
         ),
@@ -121,12 +129,6 @@ export default function PaySection({
     return (
         <>
             <div className='flex flex-col gap-3 self-stretch items-start'>
-                <NetworkSelector
-                    network={selectedNetwork}
-                    token={selectedToken}
-                    setDialogOpen={setDialogOpen}
-                />
-
                 {/* Pay Section */}
                 <div className='flex flex-col gap-1'>
                     <div className='flex bg-[#F8F8F8] rounded-xl p-3 gap-2 self-stretch relative border-[0.5px] border-solid border-[#E5E5E5]'>
@@ -144,7 +146,8 @@ export default function PaySection({
                                             <div className='flex'>
                                                 <span
                                                     id='sizer'
-                                                    className='invisible absolute whitespace-pre text-4xl font-bold max-w-full'>
+                                                    className='invisible absolute whitespace-pre text-4xl font-bold max-w-full'
+                                                >
                                                     {field.value === 0
                                                         ? '0'
                                                         : field.value}
@@ -152,15 +155,12 @@ export default function PaySection({
                                                 <Input
                                                     type='text'
                                                     min={100}
-                                                    className='outline-0 bg-transparent focus:ring-0 border-none focus:outline-0 shadow-none focus:shadow-none focus-visible:ring-0 text-4xl! text-left font-bold p-0 inline-block min-w-[5px] max-w-50 selection:bg-transparent selection:text-inherit placeholder-black!'
+                                                    className='outline-0! outline-none! bg-[#F8F8F8]! focus:ring-0 border-none! border-0! focus:outline-0 shadow-none focus:shadow-none focus-visible:ring-0 text-4xl! text-left font-bold p-0 inline-block min-w-[5px] max-w-50 selection:bg-transparent selection:text-inherit placeholder-black! w-[5ch] md:w-[10ch]'
                                                     value={
                                                         field.value === 0
                                                             ? ''
                                                             : field.value
                                                     }
-                                                    style={{
-                                                        width: '10ch',
-                                                    }}
                                                     onChange={(e) => {
                                                         const val =
                                                             e.target.value;
@@ -213,7 +213,8 @@ export default function PaySection({
                         {/* The swap button — centered between both containers */}
                         <div
                             onClick={handleSwap}
-                            className='absolute -bottom-5 right-[200px] cursor-pointer'>
+                            className='absolute -bottom-5 right-35 md:right-[200px] cursor-pointer'
+                        >
                             <span className='bg-white p-3 flex rounded-full'>
                                 <ArrowUpDown width={20} height={20} />
                             </span>
@@ -232,7 +233,7 @@ export default function PaySection({
                             <Input
                                 type='number'
                                 min={100}
-                                className='outline-0 bg-transparent focus:ring-0 border-none focus:outline-0 shadow-none focus:shadow-none focus-visible:ring-0 text-4xl! text-left font-bold p-0'
+                                className='outline-0 outline-none! bg-transparent focus:ring-0 border-none! focus:outline-0 shadow-none focus:shadow-none focus-visible:ring-0 text-4xl! text-left font-bold p-0'
                                 value={convertedAmount}
                                 disabled
                             />
@@ -247,14 +248,16 @@ export default function PaySection({
                     <Button
                         type='button'
                         variant='outline'
-                        className='border-blue-500 text-blue-500 cursor-pointer hover:bg-blue-100 hover:text-blue-500  h-11'>
+                        className='border-blue-500 text-blue-500 cursor-pointer hover:bg-blue-100 hover:text-blue-500  h-11'
+                    >
                         Cancel
                     </Button>
                     <Button
                         type='submit'
-                        className='flex-2 bg-[#4648FF] hover:bg-indigo-900 text-white font-medium cursor-pointer w-full h-11'
-                        disabled={disable}>
-                        Proceed to Pay <MetamaskIcon className='w-15 h-15' />
+                        className='flex-2 bg-[#4648FF]! hover:bg-indigo-900 text-white font-medium cursor-pointer w-full h-11'
+                        disabled={disable}
+                    >
+                        Proceed to Pay
                     </Button>
                 </div>
             </div>
