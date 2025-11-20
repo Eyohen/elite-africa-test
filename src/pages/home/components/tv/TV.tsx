@@ -70,7 +70,7 @@ export default function CableTVSection({
             package: '',
             coin: 'USDT',
             smartCardNumber: '',
-            currency: Currency.NGN,
+            currency: Currency.USDT,
             convertedAmount: 0,
         },
     });
@@ -181,7 +181,8 @@ export default function CableTVSection({
             <Form {...form}>
                 <form
                     onSubmit={form.handleSubmit(onSubmit)}
-                    className='flex flex-col gap-4 self-stretch items-start w-full'>
+                    className='flex flex-col gap-4 self-stretch items-start w-full'
+                >
                     {/* Provider Selection */}
                     <FormField
                         control={form.control}
@@ -193,7 +194,8 @@ export default function CableTVSection({
                                 </FormLabel>
                                 <Select
                                     onValueChange={field.onChange}
-                                    value={field.value}>
+                                    value={field.value}
+                                >
                                     <FormControl>
                                         <SelectTrigger className='border-gray-200 focus:border-blue-500 focus:ring-blue-500 w-full h-12! cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500'>
                                             <SelectValue placeholder='Select service provider...' />
@@ -207,7 +209,8 @@ export default function CableTVSection({
                                                 className={cn(
                                                     field.value === p &&
                                                         'bg-blue-100! opacity-50'
-                                                )}>
+                                                )}
+                                            >
                                                 <div className='flex items-center space-x-3 w-full'>
                                                     {/* <span>
                             <Image
@@ -239,7 +242,8 @@ export default function CableTVSection({
                                 </FormLabel>
                                 <Select
                                     onValueChange={field.onChange}
-                                    value={field.value}>
+                                    value={field.value}
+                                >
                                     <FormControl>
                                         <SelectTrigger className='border-gray-200 focus:border-blue-500 focus:ring-blue-500 w-full h-12! cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500'>
                                             <SelectValue placeholder='Select a package...' />
@@ -253,7 +257,8 @@ export default function CableTVSection({
                                                 className={cn(
                                                     field.value === p.name &&
                                                         'bg-blue-100! opacity-50'
-                                                )}>
+                                                )}
+                                            >
                                                 <div className='flex items-center space-x-3 w-full'>
                                                     {/* <span>
                             <Image
