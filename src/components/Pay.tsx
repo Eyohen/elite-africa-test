@@ -59,7 +59,8 @@ export default function PaySection({
                                             <div className='flex'>
                                                 <span
                                                     id='sizer'
-                                                    className='invisible absolute whitespace-pre text-4xl font-bold max-w-full'>
+                                                    className='invisible absolute whitespace-pre text-4xl font-bold max-w-full'
+                                                >
                                                     {field.value === 0
                                                         ? '0'
                                                         : field.value}
@@ -133,8 +134,19 @@ export default function PaySection({
                                     height={20}
                                 />
                                 <div></div>
-                                <span className='pl-1 font-medium leading-snug'>
+                                <span className='font-medium leading-snug'>
                                     USDT
+                                </span>
+                                /
+                                <img
+                                    src='/icons/usdc.svg'
+                                    alt='usdt'
+                                    width={20}
+                                    height={20}
+                                />
+                                <div></div>
+                                <span className='font-medium leading-snug'>
+                                    USDC
                                 </span>
                             </div>
                         </div>
@@ -175,17 +187,18 @@ export default function PaySection({
                     <Button
                         type='button'
                         variant='outline'
-                        className='border-blue-500 text-blue-500 cursor-pointer hover:bg-blue-100 hover:text-blue-500  h-11'>
+                        className='border-blue-500 text-blue-500 cursor-pointer hover:bg-blue-100 hover:text-blue-500  h-11'
+                    >
                         Cancel
                     </Button>
 
                     <Button
                         type='submit'
                         className='flex-2 bg-blue-500 hover:bg-indigo-900 text-white font-medium cursor-pointer w-full h-11'
-                        disabled={disable}>
-                        Proceed to Pay 
+                        disabled={disable}
+                    >
+                        Proceed to Pay
                     </Button>
-                    
                 </div>
             </div>
         </>
