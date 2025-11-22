@@ -6,7 +6,7 @@ export default function Header() {
     const { pathname } = useLocation();
     const [activeTab, setActiveTab] = useState('/pay-bills');
     const navs = [
-        { name: 'Pay Bills', href: '/' },
+        { name: 'Pay bills', href: '/' },
         { name: 'History', href: '/history' },
     ];
 
@@ -42,7 +42,7 @@ export default function Header() {
                         href={href}
                         className={cn(
                             'px-4 py-2 rounded-lg border border-neutral-200 text-neutral-400 text-sm font-medium bg-white cursor-pointer',
-                            activeTab === href && 'bg-blue-600 text-white'
+                            activeTab === href && 'bg-blue-600 text-white font-bold'
                         )}>
                         {name}
                     </a>
