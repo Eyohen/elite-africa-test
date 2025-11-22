@@ -120,6 +120,12 @@ export default function NetworkPhoneNumber({ form }: NetworkPhoneNumberProps) {
                                             type='number'
                                             placeholder="What's your phone number?"
                                             {...field}
+                                            onKeyDown={(e) => {
+                                                // Prevent: e, E, +, -, .
+                                                if (['e', 'E', '+', '-', '.'].includes(e.key)) {
+                                                    e.preventDefault();
+                                                }
+                                            }}
                                             className='border-0! pl-2 outline-0! focus-visible:ring-0! focus-visible:border-0! focus-visible:outline-0 '
                                         />
                                     </div>
