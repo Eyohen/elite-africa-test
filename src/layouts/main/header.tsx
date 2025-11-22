@@ -17,7 +17,7 @@ export default function Header() {
     }, []);
 
     return (
-        <div className='md:w-[600px] h-14 bg-white rounded-2xl border border-neutral-200 flex items-center justify-between px-4 px-auto self-center mt-2'>
+        <div className='w-full max-w-[500px] h-14 bg-white rounded-2xl border border-neutral-200 flex items-center justify-between px-2 py-4 self-center mt-2'>
             {/* Left: Brand */}
             <div className='flex items-center gap-2'>
                 <div className='flex items-center justify-center bg-white rounded-lg p-2'>
