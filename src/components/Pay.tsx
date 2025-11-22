@@ -42,7 +42,7 @@ export default function PaySection({
             <div className='flex flex-col gap-3 self-stretch items-start'>
                 {/* Pay Section */}
                 <div className='flex flex-col gap-1'>
-                    <div className='flex bg-[#F8F8F8] rounded-xl p-3 gap-2 self-stretch relative border-[0.5px] border-solid border-[#E5E5E5]'>
+                    <div className='flex bg-[#F8F8F8] rounded-tl-[28px] rounded-tr-[28px] rounded-bl-[8px] rounded-br-[8px] px-3 py-4 gap-2 self-stretch relative border-[0.5px] border-solid border-[#E5E5E5] h-[100px]'>
                         <div className='absolute -bottom-5 right-[200px]'>
                             <span className='bg-white p-3 flex rounded-full'>
                                 <ArrowUpDown width={20} height={20} />
@@ -68,7 +68,7 @@ export default function PaySection({
                                                 <Input
                                                     type='text'
                                                     min={100}
-                                                    className='outline-0 bg-transparent focus:ring-0 border-none focus:outline-0 shadow-none focus:shadow-none focus-visible:ring-0 text-4xl! text-left font-bold p-0 inline-block min-w-[5px] max-w-50 selection:bg-transparent selection:text-inherit placeholder-black!'
+                                                    className='outline-0 bg-transparent focus:ring-0 !border-0 border-none focus:outline-0 shadow-none focus:shadow-none focus-visible:ring-0 text-4xl! text-left font-bold p-0 inline-block min-w-[5px] max-w-50 selection:bg-transparent selection:text-inherit placeholder-black!'
                                                     value={
                                                         field.value === 0
                                                             ? ''
@@ -159,7 +159,7 @@ export default function PaySection({
                             <Input
                                 type='number'
                                 min={100}
-                                className='outline-0 bg-transparent focus:ring-0 border-none focus:outline-0 shadow-none focus:shadow-none focus-visible:ring-0 text-4xl! text-left font-bold p-0'
+                                className='outline-0 bg-transparent focus:ring-0 !border-0 border-none focus:outline-0 shadow-none focus:shadow-none focus-visible:ring-0 text-4xl! text-left font-bold p-0'
                                 value={amountInNaira}
                                 disabled
                             />
