@@ -126,14 +126,13 @@ export default function PaySection({
                             />
                         </div>
                         <div className='w-1/2 flex flex-row justify-end items-center'>
-                            <div className='bg-white flex gap-1 items-center py-1 pr-1.5 pl-1 rounded-[100px] border-[0.3px] border-gray-100'>
+                            <div className='bg-white flex gap-1.5 items-center px-3 py-2 rounded-[100px] border-[0.3px] border-gray-100'>
                                 <img
                                     src='/icons/usdt.svg'
                                     alt='usdt'
                                     width={20}
                                     height={20}
                                 />
-                                <div></div>
                                 <span className='font-medium leading-snug'>
                                     USDT
                                 </span>
@@ -144,7 +143,6 @@ export default function PaySection({
                                     width={20}
                                     height={20}
                                 />
-                                <div></div>
                                 <span className='font-medium leading-snug'>
                                     USDC
                                 </span>
@@ -165,7 +163,7 @@ export default function PaySection({
                             />
                         </div>
                         <div className='w-1/2 flex flex-row justify-end items-center'>
-                            <div className='bg-white flex gap-1 items-center py-1 pr-1.5 pl-1 rounded-[100px] border-[0.3px] border-gray-100'>
+                            <div className='bg-white flex gap-1.5 items-center px-3 py-2 rounded-[100px] border-[0.3px] border-gray-100'>
                                 <span>
                                     <img
                                         src='/icons/nigeria-flag.svg'
@@ -175,7 +173,7 @@ export default function PaySection({
                                         className='object-contain'
                                     />
                                 </span>
-                                <span className='pl-1 font-medium leading-snug'>
+                                <span className='font-medium leading-snug'>
                                     NGN
                                 </span>
                             </div>
@@ -187,7 +185,7 @@ export default function PaySection({
                     <Button
                         type='button'
                         variant='outline'
-                        className='border-blue-500 text-blue-500 cursor-pointer hover:bg-blue-100 hover:text-blue-500  h-11'
+                        className='border-blue-500 !text-blue-500 cursor-pointer hover:bg-blue-100 hover:text-blue-500  h-11'
                     >
                         Cancel
                     </Button>
