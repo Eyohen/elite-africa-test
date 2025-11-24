@@ -59,7 +59,7 @@ export default function BillPaymentDialogV2({
             <DialogContent
                 onInteractOutside={(e) => e.preventDefault()}
                 onEscapeKeyDown={(e) => e.preventDefault()}
-                className='flex w-110 p-5 flex-col items-start gap-5 shrink-0 bg-white rounded-3xl border-0 font-gilroy dialog-centered'
+                className='flex w-full max-w-[calc(100vw-2rem)] md:w-110 md:max-w-110 p-5 flex-col items-start gap-5 shrink-0 bg-white rounded-3xl border-0 font-gilroy max-h-[90vh] overflow-y-auto'
                 showCloseButton={false}
             >
                 <div className='w-full flex justify-between items-center self-stretch  py-1.5'>
@@ -76,16 +76,16 @@ export default function BillPaymentDialogV2({
                     </DialogClose>
                 </div>
                 {customerId && (
-                    <div className='w-96 flex flex-col gap-5'>
+                    <div className='w-full flex flex-col gap-5'>
                         {/* Amount + Download receipt */}
                         <div className='flex flex-col gap-2 relative'>
                             <p className='text-zinc-500 text-xs font-medium'>
                                 Amount Paid
                             </p>
-                            <p className='text-4xl font-bold'>₦{amount}</p>
+                            <p className='text-2xl md:text-4xl font-bold'>₦{amount}</p>
 
                             <button
-                                className='absolute right-0 top-0 px-2 py-1.5 rounded-lg border border-indigo-600 text-indigo-600 text-xs flex items-center gap-1 cursor-pointer'
+                                className='absolute right-0 top-0 px-2 py-1.5 rounded-lg border border-indigo-600 text-indigo-600 text-[10px] md:text-xs flex items-center gap-1 cursor-pointer whitespace-nowrap'
                                 onClick={() =>
                                     downloadReceipt({
                                         status: 'Completed',
@@ -297,9 +297,9 @@ function getElectricityRows({
             </div>
 
             {/* Customer Address */}
-            <div className='flex justify-between items-center'>
-                <p className='text-zinc-500 text-[13px]'>Customer Address</p>
-                <p className='text-sm font-medium text-right w-56'>
+            <div className='flex justify-between items-start gap-2'>
+                <p className='text-zinc-500 text-[13px] flex-shrink-0'>Customer Address</p>
+                <p className='text-sm font-medium text-right max-w-[60%] break-words'>
                     {AdditionalInfo['customerAddress'] as string}
                 </p>
             </div>
