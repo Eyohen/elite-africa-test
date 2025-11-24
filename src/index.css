@@ -11,11 +11,6 @@
         -webkit-text-fill-color: theme('colors.gray.900') !important;
         caret-color: theme('colors.gray.900');
     }
-
-    .dialog-centered {
-        left: 38%;
-        top: 30%;
-    }
 }
 @theme inline {
     --radius-sm: calc(var(--radius) - 4px);

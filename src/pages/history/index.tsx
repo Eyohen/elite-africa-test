@@ -221,7 +221,7 @@ export default function HistoryPage() {
                 <DialogContent
                     onInteractOutside={(e) => e.preventDefault()}
                     onEscapeKeyDown={(e) => e.preventDefault()}
-                    className='flex w-110 p-5 flex-col items-start gap-5 shrink-0 bg-[#F8F8F8] rounded-3xl border-0 font-gilroy dialog-centered'
+                    className='!fixed !top-[50%] !left-[50%] !-translate-x-1/2 !-translate-y-1/2 flex w-full max-w-[calc(100vw-2rem)] md:w-110 md:max-w-110 p-5 flex-col items-start gap-5 shrink-0 bg-[#F8F8F8] rounded-3xl border-0 font-gilroy'
                     showCloseButton={false}
                 >
                     <div className='w-full flex justify-between items-center self-stretch  py-1.5'>
