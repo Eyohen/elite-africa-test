@@ -293,7 +293,7 @@ export default function ElectricitySection({
                         )}
                     />
 
-                    <PaySection disable={isPending || isError} text='token' />
+                    <PaySection disable={isPending || isError} text='token' showMinAmount />
                 </form>
             </Form>
         </div>

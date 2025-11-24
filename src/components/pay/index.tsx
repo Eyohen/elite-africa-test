@@ -19,6 +19,7 @@ interface PaySectionProps {
     text: string;
     disableInput?: boolean;
     swap?: boolean;
+    showMinAmount?: boolean;
 }
 
 export default function PaySection({
@@ -26,6 +27,7 @@ export default function PaySection({
     text,
     disableInput = false,
     swap = true,
+    showMinAmount = false,
 }: PaySectionProps) {
     const { watch, control, setValue } = useFormContext();
     const [dialogOpen, setDialogOpen] = useState(false);
@@ -85,29 +87,36 @@ export default function PaySection({
 
     const UsdtCurrency = useMemo(
         () => (
-            <div className='bg-white flex gap-1 items-center py-1 pr-1.5 pl-1 rounded-[100px] border border-gray-100'>
-                <img
-                    src={selectedToken?.logo ?? '/icons/usdt.svg'}
-                    alt={selectedToken?.symbol ?? 'usdt'}
-                    width={20}
-                    height={20}
-                />
-                <span className='font-medium leading-snug text-xs'>
-                    {'USDT'}
-                </span>
-                /
-                <img
-                    src={selectedToken?.logo ?? '/icons/usdc.svg'}
-                    alt={selectedToken?.symbol ?? 'usdt'}
-                    width={20}
-                    height={20}
-                />
-                <span className='text-xs font-medium leading-snug'>
-                    {'USDC'}
-                </span>
+            <div className='flex flex-col items-end gap-1'>
+                <div className='bg-white flex gap-1 items-center py-1 pr-1.5 pl-1 rounded-[100px] border border-gray-100'>
+                    <img
+                        src={selectedToken?.logo ?? '/icons/usdt.svg'}
+                        alt={selectedToken?.symbol ?? 'usdt'}
+                        width={20}
+                        height={20}
+                    />
+                    <span className='font-medium leading-snug text-xs'>
+                        {'USDT'}
+                    </span>
+                    /
+                    <img
+                        src={selectedToken?.logo ?? '/icons/usdc.svg'}
+                        alt={selectedToken?.symbol ?? 'usdt'}
+                        width={20}
+                        height={20}
+                    />
+                    <span className='text-xs font-medium leading-snug'>
+                        {'USDC'}
+                    </span>
+                </div>
+                {showMinAmount && (
+                    <p className='text-[10px] text-gray-500'>
+                        MIN: $1.4 = 2000 Naira
+                    </p>
+                )}
             </div>
         ),
-        [selectedToken, watch('coin')]
+        [selectedToken, watch('coin'), showMinAmount]
     );
 
     const NgnCurrency = useMemo(
