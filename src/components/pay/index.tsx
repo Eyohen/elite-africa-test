@@ -213,7 +213,7 @@ export default function PaySection({
                         {/* The swap button — right side between both containers */}
                         <div
                             onClick={handleSwap}
-                            className='absolute -bottom-5 right-16 md:right-20 cursor-pointer'
+                            className='absolute -bottom-5 right-20 md:right-24 cursor-pointer'
                         >
                             <span className='bg-white p-3 flex rounded-full'>
                                 <ArrowUpDown width={20} height={20} />
