@@ -210,10 +210,10 @@ export default function PaySection({
                             />
                         </div>
 
-                        {/* The swap button — centered between both containers */}
+                        {/* The swap button — right side between both containers */}
                         <div
                             onClick={handleSwap}
-                            className='absolute -bottom-5 right-35 md:right-[200px] cursor-pointer'
+                            className='absolute -bottom-5 right-12 md:right-16 cursor-pointer'
                         >
                             <span className='bg-white p-3 flex rounded-full'>
                                 <ArrowUpDown width={20} height={20} />
@@ -225,7 +225,7 @@ export default function PaySection({
                             {isSwapped ? NgnCurrency : UsdtCurrency}
                         </div>
                     </div>
-                    <div className='flex rounded-xl p-3 gap-2 self-stretch bg-[#F8F8F8] border-[0.5px] border-solid border-[#E5E5E5]'>
+                    <div className='flex rounded-tl-[8px] rounded-tr-[8px] rounded-bl-[28px] rounded-br-[28px] p-3 gap-2 self-stretch bg-[#F8F8F8] border-[0.5px] border-solid border-[#E5E5E5]'>
                         <div className='w-1/2 flex items-start flex-col gap-2'>
                             <p className='text-xs text-gray-400'>
                                 You receive {text} of
