@@ -163,9 +163,9 @@ export default function ElectricitySection({
                                             <Label
                                                 htmlFor='r1'
                                                 className={cn(
-                                                    'flex p-3 items-center gap-[7.412px] self-stretch border border-[#E5E5E5] rounded-[11.859px] shadow-right-bottom w-1/2 cursor-pointer ',
+                                                    'flex p-3 items-center gap-[7.412px] self-stretch border border-[#E5E5E5] rounded-[11.859px] shadow-right-bottom w-1/2 cursor-pointer bg-white',
                                                     field.value === 'Prepaid' &&
-                                                        'border-[#2563EB]!'
+                                                        'border-[#2563EB]! bg-blue-50'
                                                 )}
                                             >
                                                 <RadioGroupItem
@@ -178,10 +178,10 @@ export default function ElectricitySection({
                                             <Label
                                                 htmlFor='r2'
                                                 className={cn(
-                                                    'flex p-3 items-center gap-[7.412px] self-stretch border border-[#E5E5E5] rounded-[11.859px] shadow-right-bottom w-1/2 cursor-pointer',
+                                                    'flex p-3 items-center gap-[7.412px] self-stretch border border-[#E5E5E5] rounded-[11.859px] shadow-right-bottom w-1/2 cursor-pointer bg-white',
                                                     field.value ===
                                                         'Postpaid' &&
-                                                        'border-[#2563EB]! border'
+                                                        'border-[#2563EB]! bg-blue-50'
                                                 )}
                                             >
                                                 <RadioGroupItem

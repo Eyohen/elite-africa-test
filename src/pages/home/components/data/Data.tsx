@@ -150,7 +150,7 @@ export default function DataTab({
                                             <SelectValue placeholder='Select plan...' />
                                         </SelectTrigger>
                                     </FormControl>
-                                    <SelectContent>
+                                    <SelectContent className='w-[var(--radix-select-trigger-width)]'>
                                         {items.map((i) => (
                                             <SelectItem
                                                 key={i.name}

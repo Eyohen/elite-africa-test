@@ -11,16 +11,14 @@ export default function BuyTabList({ setActiveCategory }: BuyTabListProps) {
         <TabsTrigger
           key={tab}
           value={tab}
-          className="md:px-4 py-2 text-xs md:text-sm font-gilroy font-medium
+          className="md:px-4 py-2 text-xs md:text-sm font-medium
             data-[state=active]:!text-blue-600
-            data-[state=active]:!font-black
-            data-[state=active]:!font-bold
             data-[state=active]:!border-b
             data-[state=active]:!border-b-blue-600
             !border-0
             rounded-none bg-transparent
             data-[state=active]:shadow-none
-            cursor-pointer opacity-30 data-[state=active]:bg-transparent data-[state=active]:opacity-100"
+            cursor-pointer opacity-30 data-[state=active]:bg-transparent data-[state=active]:opacity-100 data-[state=active]:font-bolder!"
           onClick={() => setActiveCategory(tab)}
         >
           {tab.charAt(0).toUpperCase() + tab.slice(1)}
