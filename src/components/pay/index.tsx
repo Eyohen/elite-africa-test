@@ -133,7 +133,7 @@ export default function PaySection({
                 <div className='flex flex-col gap-1'>
                     <div className='flex bg-[#F8F8F8] rounded-tl-[28px] rounded-tr-[28px] rounded-bl-[8px] rounded-br-[8px] px-3 py-4 gap-2 self-stretch relative border-[0.5px] border-solid border-[#E5E5E5] h-[110px]'>
                         {/* The Pay container */}
-                        <div className='w-1/2 flex items-start flex-col gap-2 '>
+                        <div className='w-1/2 flex items-start justify-center flex-col gap-2'>
                             <p className='text-xs'>
                                 You pay {isSwapped ? 'NGN' : 'USDT'} worth
                             </p>
@@ -226,7 +226,7 @@ export default function PaySection({
                         </div>
                     </div>
                     <div className='flex rounded-tl-[8px] rounded-tr-[8px] rounded-bl-[28px] rounded-br-[28px] p-3 gap-2 self-stretch bg-[#F8F8F8] border-[0.5px] border-solid border-[#E5E5E5] h-[110px]'>
-                        <div className='w-1/2 flex items-start flex-col gap-2'>
+                        <div className='w-1/2 flex items-start justify-center flex-col gap-2'>
                             <p className='text-xs text-gray-400'>
                                 You receive {text} of
                             </p>
