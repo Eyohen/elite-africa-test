@@ -131,7 +131,7 @@ export default function PaySection({
             <div className='flex flex-col gap-3 self-stretch items-start'>
                 {/* Pay Section */}
                 <div className='flex flex-col gap-1'>
-                    <div className='flex bg-[#F8F8F8] rounded-xl p-3 gap-2 self-stretch relative border-[0.5px] border-solid border-[#E5E5E5]'>
+                    <div className='flex bg-[#F8F8F8] rounded-tl-[28px] rounded-tr-[28px] rounded-bl-[8px] rounded-br-[8px] px-3 py-4 gap-2 self-stretch relative border-[0.5px] border-solid border-[#E5E5E5] h-[100px]'>
                         {/* The Pay container */}
                         <div className='w-1/2 flex items-start flex-col gap-2 '>
                             <p className='text-xs'>
@@ -248,7 +248,7 @@ export default function PaySection({
                     <Button
                         type='button'
                         variant='outline'
-                        className='border-blue-500 text-blue-500 cursor-pointer hover:bg-blue-100 hover:text-blue-500  h-11'
+                        className='border-blue-500 !text-blue-500 cursor-pointer hover:bg-blue-100 hover:text-blue-500 h-11'
                     >
                         Cancel
                     </Button>
