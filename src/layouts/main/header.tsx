@@ -14,6 +14,7 @@ export default function Header() {
         if (pathname) {
             setActiveTab(pathname);
         }
+        
     }, []);
 
     return (
