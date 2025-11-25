@@ -7,7 +7,7 @@ export default function Header() {
     const [activeTab, setActiveTab] = useState('/pay-bills');
     const navs = [
         { name: 'Pay Bills', href: '/' },
-        { name: 'History', href: '/history' },
+        // { name: 'History', href: '/history' },
     ];
 
     useEffect(() => {
