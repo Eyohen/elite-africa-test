@@ -18,6 +18,17 @@ export const ElectricitySchema = z.object({
   coin: z.enum(["USDT", "USDC", "BUSD", "DAI"]),
   currency: z.enum(Currency),
   convertedAmount: z.number(),
+}).refine((data) => {
+  if (data.currency === Currency.USDT) {
+    return data.amount >= 1.4;
+  }
+  if (data.currency === Currency.NGN) {
+    return data.convertedAmount >= 2000;
+  }
+  return true;
+}, {
+  message: "Minimum amount is $1.4 (2000 Naira)",
+  path: ["amount"],
 });
 
 export type ElectricityForm = z.infer<typeof ElectricitySchema>;
