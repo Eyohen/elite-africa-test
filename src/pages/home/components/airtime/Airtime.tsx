@@ -1,5 +1,5 @@
 import NetworkPhoneNumber from '@/components/NetworkPhoneNumber';
-import PaySection from '@/components/Pay';
+import PaySection from '@/components/pay';
 import { Form } from '@/components/ui/form';
 import { useCoinley } from '@/contexts/coinleyContext';
 import { useBillingItems } from '@/contexts/itemContext';
@@ -51,7 +51,6 @@ export default function AirtimeTab({
 
     const onSubmit = (data: AirtimeForm) => {
         console.log('Form submitted with data:', data);
-        console.log('Available billing items:', items);
 
         const item = items.find(
             (item) =>
@@ -60,15 +59,16 @@ export default function AirtimeTab({
                 item.biller.name.toLowerCase().includes(data.network)
         );
 
-        console.log('Found item:', item);
-
         if (!item) {
             console.error('Item not found for network:', data.network);
             toast.error('Payment failed. Please try again later.');
             throw new Error('Item not found');
         }
         if (data.currency === Currency.NGN && data.convertedAmount <= 0) {
-            console.error('convertedAmount is zero or negative:', data.convertedAmount);
+            console.error(
+                'convertedAmount is zero or negative:',
+                data.convertedAmount
+            );
             toast.error('Payment failed. Please try again later.');
             throw new Error('convertedAmount cannot be zero');
         }
@@ -108,7 +108,8 @@ export default function AirtimeTab({
                         console.log('Form errors:', form.formState.errors);
                         form.handleSubmit(onSubmit)(e);
                     }}
-                    className='flex flex-col gap-6 self-stretch items-start w-full'>
+                    className='flex flex-col gap-6 self-stretch items-start w-full'
+                >
                     <NetworkPhoneNumber form={form} />
 
                     <PaySection

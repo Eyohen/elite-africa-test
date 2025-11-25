@@ -37,8 +37,6 @@ export default function BillPaymentDialogV2({
     isPending,
     error,
     biller,
-    network,
-    token,
 }: BillPaymentDialogProps) {
     const { title, status, statusColor } = useMemo(
         () =>
@@ -61,8 +59,9 @@ export default function BillPaymentDialogV2({
             <DialogContent
                 onInteractOutside={(e) => e.preventDefault()}
                 onEscapeKeyDown={(e) => e.preventDefault()}
-                className='flex w-110 p-5 flex-col items-start gap-5 shrink-0 bg-white rounded-3xl border-0 font-gilroy'
-                showCloseButton={false}>
+                className='flex w-110 p-5 flex-col items-start gap-5 shrink-0 bg-white rounded-3xl border-0 font-gilroy dialog-centered'
+                showCloseButton={false}
+            >
                 <div className='w-full flex justify-between items-center self-stretch  py-1.5'>
                     <DialogHeader>
                         <DialogTitle className='text-xl font-medium text-black'>
@@ -103,21 +102,23 @@ export default function BillPaymentDialogV2({
                                         units: AdditionalInfo[
                                             'units'
                                         ] as string,
-                                        token: token ?? 'N/A',
-                                        network: network ?? 'N/A',
                                         address:
                                             (AdditionalInfo[
                                                 'customerAddress'
                                             ] as string) ?? 'N/A',
                                         service,
+                                        customerId,
+                                        amount,
                                     })
-                                }>
+                                }
+                            >
                                 <svg
                                     width='14'
                                     height='14'
                                     fill='none'
                                     stroke='currentColor'
-                                    strokeWidth='1.5'>
+                                    strokeWidth='1.5'
+                                >
                                     <path d='M7 2v7m0 0l3-3m-3 3L4 6' />
                                     <rect
                                         x='2'
@@ -165,7 +166,8 @@ export default function BillPaymentDialogV2({
                                         Status
                                     </p>
                                     <p
-                                        className={`text-xs font-gilroy-regular text-${statusColor}`}>
+                                        className={`text-xs font-gilroy-regular text-${statusColor}`}
+                                    >
                                         {status}
                                     </p>
                                 </div>
@@ -195,6 +197,17 @@ export default function BillPaymentDialogV2({
                                     </div>
                                 </div>
 
+                                <div className='flex justify-between items-center'>
+                                    <p className='text-zinc-500 text-[13px]'>
+                                        Customer ID
+                                    </p>
+                                    <div className='flex items-center gap-1'>
+                                        <p className='text-sm font-medium'>
+                                            {customerId}
+                                        </p>
+                                    </div>
+                                </div>
+
                                 {service === 'electricity' &&
                                     AdditionalInfo &&
                                     getElectricityRows({
@@ -203,23 +216,17 @@ export default function BillPaymentDialogV2({
                                     })}
 
                                 {/* Token */}
-                                <div className='flex justify-between items-center'>
-                                    <p className='text-zinc-500 text-[13px]'>
-                                        Token
-                                    </p>
-                                    <p className='text-sm font-medium'>
-                                        {token}
-                                    </p>
-                                </div>
+
+                                {/*<div className="flex justify-between items-center">
+                  <p className="text-zinc-500 text-[13px]">Token</p>
+                  <p className="text-sm font-medium">{token}</p>
+                </div>
+                */}
                                 {/* Network */}
-                                <div className='flex justify-between items-center'>
-                                    <p className='text-zinc-500 text-[13px]'>
-                                        Network
-                                    </p>
-                                    <p className='text-sm font-medium'>
-                                        {network}
-                                    </p>
-                                </div>
+                                {/*<div className="flex justify-between items-center">
+                  <p className="text-zinc-500 text-[13px]">Network</p>
+                  <p className="text-sm font-medium">{network}</p>
+                </div>*/}
 
                                 {/* View on blockchain */}
                                 <button className='text-blue-600 text-xs underline text-left hidden'>
@@ -242,11 +249,11 @@ export default function BillPaymentDialogV2({
                         <Loader2 className='w-20 h-20 animate-spin text-blue-500' />
                     </div>
                 )}
-                {error && (
-                    <div className='flex justify-center items-center w-full min-h-100'>
-                        <p className='text-red-500 text-center'>{error}</p>
-                    </div>
-                )}
+                {/* {error && (
+          <div className="flex justify-center items-center w-full min-h-100">
+            <p className="text-red-500 text-center">{error}</p>
+          </div>
+        )} */}
             </DialogContent>
         </Dialog>
     );

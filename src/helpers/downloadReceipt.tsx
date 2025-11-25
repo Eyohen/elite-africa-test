@@ -1,43 +1,126 @@
 import { jsPDF } from 'jspdf';
 
 interface ReceiptData {
+    amount: number;
     status: string;
     to: string;
     txId: string;
     accountType: string;
     customerName: string;
     meterNumber: string;
+    customerId: string;
     units: string;
-    token: string;
-    network: string;
     address: string;
     service: string;
 }
-export function downloadReceipt(data: ReceiptData) {
+
+export async function downloadReceipt(data: ReceiptData) {
     const doc = new jsPDF();
+    const pageWidth = doc.internal.pageSize.getWidth();
+    let y = 20;
 
-    doc.setFontSize(18);
-    doc.text('Transaction Receipt', 10, 15);
+    // ============================
+    // HEADER BAR
+    // ============================
+    doc.setFillColor(79, 57, 246); // Brand color
+    doc.rect(0, 0, pageWidth, 20, 'F');
 
-    doc.setFontSize(12);
-    doc.text(`Status: ${data.status}`, 10, 30);
-    doc.text(`To: ${data.to}`, 10, 40);
-    doc.text(`Transaction ID: ${data.txId}`, 10, 50);
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(14);
+    doc.setTextColor(255, 255, 255);
+    doc.text('Elite Africa - Transaction Receipt', pageWidth / 2, 13, {
+        align: 'center',
+    });
+    doc.setTextColor(0, 0, 0); // reset text color
+
+    y += 15;
+
+    // ============================
+    // RECEIPT ROUNDED BOX
+    // ============================
+    const boxX = 10;
+    const boxWidth = pageWidth - 20;
+    const radius = 5;
+    let boxHeight = 180; // approximate, grows with content
+
+    doc.setFillColor(245, 245, 255); // light fill
+    doc.setDrawColor(79, 57, 246); // brand border
+    doc.setLineWidth(0.7);
+    doc.roundedRect(boxX, y, boxWidth, boxHeight, radius, radius, 'FD');
+
+    y += 12;
+
+    // ============================
+    // SECTION TITLE
+    // ============================
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(16);
+    doc.setTextColor(79, 57, 246); // brand color
+    doc.text('Transaction Details', pageWidth / 2, y, { align: 'center' });
+    doc.setTextColor(0, 0, 0);
+    y += 10;
+
+    // Divider line inside box
+    doc.setDrawColor(200, 200, 200);
+    doc.line(boxX + 5, y, boxX + boxWidth - 5, y);
+    y += 10;
+
+    // ============================
+    // HELPER TO ADD FIELDS
+    // ============================
+    const addField = (label: string, value: string | number) => {
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(12);
+        doc.text(`${label}:`, boxX + 10, y);
+
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(12);
+        doc.text(String(value || '-'), boxX + 60, y);
+        y += 9;
+    };
+
+    // ============================
+    // GENERAL FIELDS
+    // ============================
+    addField('Amount', `₦${data.amount}`);
+    addField('Status', data.status);
+    addField('Receiver', data.to);
+    addField('Transaction ID', data.txId);
+    addField('Customer ID', data.customerId);
+
+    // Electricity-specific fields
     if (data.service === 'electricity') {
-        doc.text(`Account Type: ${data.accountType}`, 10, 60);
-        doc.text(`Customer Name: ${data.customerName}`, 10, 70);
-        doc.text(`Meter Number: ${data.meterNumber}`, 10, 80);
-        doc.text(`Units: ${data.units}`, 10, 90);
-        doc.text(`Token: ${data.token}`, 10, 100);
-        doc.text(`Network: ${data.network}`, 10, 110);
-        doc.text(`Address:`, 10, 120);
-        doc.text(data.address, 10, 130, { maxWidth: 180 });
-    } else {
-        doc.text(`Token: ${data.token}`, 10, 60);
-        doc.text(`Network: ${data.network}`, 10, 70);
+        addField('Account Type', data.accountType);
+        addField('Customer Name', data.customerName);
+        addField('Meter Number', data.meterNumber);
+        addField('Units', data.units);
+
+        doc.setFont('helvetica', 'bold');
+        doc.text('Address:', boxX + 10, y);
+        y += 6;
+
+        doc.setFont('helvetica', 'normal');
+        doc.text(data.address || '-', boxX + 10, y, {
+            maxWidth: boxWidth - 20,
+        });
+        y += 12;
     }
 
-    // long text field
+    // Bottom Divider
+    doc.setDrawColor(200, 200, 200);
+    doc.line(boxX + 5, y, boxX + boxWidth - 5, y);
+    y += 12;
 
-    doc.save('receipt.pdf');
+    // ============================
+    // FOOTER
+    // ============================
+    doc.setFont('helvetica', 'italic');
+    doc.setFontSize(11);
+    doc.setTextColor(100, 100, 100);
+    doc.text('Thank you for choosing Elite Africa.', pageWidth / 2, y, {
+        align: 'center',
+    });
+
+    // Save PDF
+    doc.save(`receipt-${data.txId}.pdf`);
 }

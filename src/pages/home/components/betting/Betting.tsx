@@ -1,5 +1,5 @@
 import BillInput from '@/components/Input';
-import PaySection from '@/components/Pay';
+import PaySection from '@/components/pay';
 import {
     Form,
     FormControl,
@@ -136,11 +136,12 @@ export default function BettingSection({
     };
 
     return (
-        <div className='flex flex-col gap-[16px]'>
+        <div className='flex flex-col gap-4'>
             <Form {...form}>
                 <form
                     onSubmit={form.handleSubmit(onSubmit)}
-                    className='flex flex-col gap-[24px] self-stretch billingItems-start w-full'>
+                    className='flex flex-col gap-6 self-stretch billingItems-start w-full'
+                >
                     {/* Provider Selection */}
                     <FormField
                         control={form.control}
@@ -152,7 +153,8 @@ export default function BettingSection({
                                 </FormLabel>
                                 <Select
                                     onValueChange={field.onChange}
-                                    value={field.value}>
+                                    value={field.value}
+                                >
                                     <FormControl>
                                         <SelectTrigger className='border-gray-200 focus:border-blue-500 focus:ring-blue-500 w-full h-12! cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500'>
                                             <SelectValue placeholder='Select service provider...' />
@@ -166,7 +168,8 @@ export default function BettingSection({
                                                 className={cn(
                                                     field.value === i.name &&
                                                         'bg-blue-100! opacity-50'
-                                                )}>
+                                                )}
+                                            >
                                                 <div className='flex billingItems-center space-x-3 w-full'>
                                                     {/* <span>
                             <Image

@@ -5,21 +5,29 @@ import BuyTabs from './components/BuyTabs';
 import BillPaymentDialogV2 from '@/components/modal/BillPaymentDialogV2';
 import { EnhancedSimpleCoinleyPayment, PaymentAPI } from 'coinley-test';
 import 'coinley-test/dist/style.css';
-
+import { useCreateCoinleyPayment } from '@/queries/create-payment';
+import { useVerifyCoinleyPayment } from '@/queries/verify-payment';
 
 export default function Home() {
-    console.log('🏠 Home component rendered - NEW VERSION WITH WALLET FETCH LOGGING');
+    console.log(
+        '🏠 Home component rendered - NEW VERSION WITH WALLET FETCH LOGGING'
+    );
     const [biller, setBiller] = useState({ provider: '', package: '' });
     const [activeCategory, setActiveCategory] = useState('airtime');
     const [isOpen, setOpen] = useState(false);
     const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
     const [paymentData, setPaymentData] = useState<any>(null);
-    const [merchantWallets, setMerchantWallets] = useState<Record<string, string>>({});
+    const [successData, setSuccessData] = useState<any>(null);
+    const [merchantWallets, setMerchantWallets] = useState<
+        Record<string, string>
+    >({});
+    const [paymentObj, setPaymentObj] = useState<any>(null); // backend payment object
+    const { mutateAsync: createPayment } = useCreateCoinleyPayment();
+    const { mutateAsync: verifyPayment } = useVerifyCoinleyPayment();
     const {
         loading,
         error,
         isSuccess,
-        data,
         setError,
         setIsSuccess,
         setData,
@@ -44,26 +52,43 @@ export default function Home() {
                 );
 
                 // Use the PaymentAPI to fetch merchant wallets
-                const walletsResponse = await paymentAPI.api.get('/api/merchants/wallets');
+                const walletsResponse = await paymentAPI.api.get(
+                    '/api/merchants/wallets'
+                );
                 console.log('📦 Raw wallets response:', walletsResponse);
                 console.log('📦 Response data:', walletsResponse.data);
 
                 if (walletsResponse.data && walletsResponse.data.wallets) {
-                    console.log('📦 Wallets array:', walletsResponse.data.wallets);
+                    console.log(
+                        '📦 Wallets array:',
+                        walletsResponse.data.wallets
+                    );
                     // Transform the wallet data from backend format to simple key-value pairs
                     const walletMap: Record<string, string> = {};
                     walletsResponse.data.wallets.forEach((wallet: any) => {
                         console.log('Processing wallet:', wallet);
-                        if (wallet.walletAddress && wallet.walletAddress.trim() !== '') {
-                            walletMap[wallet.networkShortName] = wallet.walletAddress;
+                        if (
+                            wallet.walletAddress &&
+                            wallet.walletAddress.trim() !== ''
+                        ) {
+                            walletMap[wallet.networkShortName] =
+                                wallet.walletAddress;
                         }
                     });
 
                     setMerchantWallets(walletMap);
-                    console.log('✅ Merchant wallets loaded from backend:', walletMap);
-                    console.log('✅ Total wallets configured:', Object.keys(walletMap).length);
+                    console.log(
+                        '✅ Merchant wallets loaded from backend:',
+                        walletMap
+                    );
+                    console.log(
+                        '✅ Total wallets configured:',
+                        Object.keys(walletMap).length
+                    );
                 } else {
-                    console.warn('⚠️ No wallets found in response. Setting empty wallets.');
+                    console.warn(
+                        '⚠️ No wallets found in response. Setting empty wallets.'
+                    );
                     console.warn('Response structure:', {
                         hasData: !!walletsResponse.data,
                         hasWallets: walletsResponse.data?.wallets,
@@ -71,7 +96,10 @@ export default function Home() {
                     setMerchantWallets({}); // Empty if no wallets configured
                 }
             } catch (error) {
-                console.error('❌ Failed to fetch merchant wallet config:', error);
+                console.error(
+                    '❌ Failed to fetch merchant wallet config:',
+                    error
+                );
                 if (error instanceof Error) {
                     console.error('Error message:', error.message);
                     console.error('Error stack:', error.stack);
@@ -94,34 +122,62 @@ export default function Home() {
     }, [loading, isSuccess]);
 
     const handleBillPayment = async (dataObj: any) => {
-        // Store payment data and open SDK modal
-        console.log('handleBillPayment called with:', dataObj);
-        setPaymentData(dataObj);
-        setIsPaymentModalOpen(true);
-        console.log('Payment modal state set to true');
+        try {
+            // Store payment data and open SDK modal
+            console.log('handleBillPayment called with:', dataObj);
+            const payment = await createPayment({
+                amount: dataObj.amount,
+                customerId: dataObj.customerId,
+                internalCode: dataObj.internalCode,
+                billingItemId: dataObj.billingItemId,
+                category: dataObj.category,
+            });
+
+            setPaymentObj({ ...payment, pkg: dataObj.package });
+            setPaymentData(dataObj);
+            setIsPaymentModalOpen(true);
+            console.log('Payment modal state set to true');
+        } catch (err) {
+            console.error('payment creation failed', err);
+        }
     };
 
-    const handlePaymentSuccess = async (paymentId: string, transactionHash: string, paymentDetails: any) => {
+    const handlePaymentSuccess = async (
+        payment: any,
+        transactionHash: string,
+        paymentId: any
+    ) => {
         try {
-            console.log('Payment success:', { paymentId, transactionHash, paymentDetails });
+            console.log('Payment success:', {
+                paymentId,
+                transactionHash,
+                payment,
+                paymentObj,
+            });
             setLoading(true);
 
             // TODO: Call your backend API to verify payment and complete bill payment
             // Similar to the verify payment API call in use-coinley-payment.ts
             // For now, we'll set success state
-            setIsSuccess(true);
-            setData({
-                amount: paymentData.amount,
-                customerId: paymentData.customerId,
-                requestReference: transactionHash,
-                providerResponse: {
-                    RechargePIN: '',
-                    AdditionalInfo: {}
-                }
+            const data = await verifyPayment({
+                paymentId: payment.paymentDetails.id,
+                transactionHash: payment.transactionHash,
+                customerId: paymentObj.customerId,
+                internalCode: paymentObj.internalCode,
+                package: paymentObj.pkg,
+                reference: paymentObj.reference,
+                category: paymentObj.category,
+                provider: paymentData.provider,
             });
+            console.log('bill payment successful', data);
+            setSuccessData(data);
+            setIsSuccess(true);
+            setData(data);
         } catch (err: any) {
             console.error('Payment update error:', err);
-            setError('Payment was received, but we had trouble updating your order. Please contact support.');
+            setError(
+                'Payment was received, but we had trouble updating your order. Please contact support.'
+            );
         } finally {
             setLoading(false);
             setIsPaymentModalOpen(false);
@@ -156,7 +212,7 @@ export default function Home() {
             <BillPaymentDialogV2
                 open={isOpen}
                 setOpen={setOpen}
-                data={data ?? ({ providerResponse: {} } as any)}
+                data={successData ?? ({ providerResponse: {} } as any)}
                 service={activeCategory}
                 isPending={loading}
                 error={error}
@@ -167,19 +223,26 @@ export default function Home() {
 
             {/* Coinley Payment SDK Modal */}
             {(() => {
-                console.log('Rendering SDK check:', { paymentData, isPaymentModalOpen });
+                console.log('Rendering SDK check:', {
+                    paymentData,
+                    isPaymentModalOpen,
+                });
 
                 if (!paymentData) return null;
 
                 // For local development, use a dummy callback URL or undefined since localhost URLs are rejected by backend
-                const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+                const isLocalhost =
+                    window.location.hostname === 'localhost' ||
+                    window.location.hostname === '127.0.0.1';
                 const callbackUrl = isLocalhost
                     ? undefined // Don't send callback URL in local development
                     : `${window.location.origin}/api/webhooks/payments/coinley`;
 
                 const sdkConfig = {
                     amount: paymentData.amount,
-                    customerEmail: `${paymentData.customerId.replace(/\+/g, '').replace(/\s/g, '')}@elites.africa`,
+                    customerEmail: `${paymentData.customerId
+                        .replace(/\+/g, '')
+                        .replace(/\s/g, '')}@elites.africa`,
                     merchantName: 'Elite Africa',
                     ...(callbackUrl && { callbackUrl }), // Only include callbackUrl if it's defined
                     merchantWalletAddresses: merchantWallets,
@@ -196,12 +259,28 @@ export default function Home() {
                 console.log('  - Amount:', sdkConfig.amount);
                 console.log('  - Customer Email:', sdkConfig.customerEmail);
                 console.log('  - Merchant Name:', sdkConfig.merchantName);
-                console.log('  - Callback URL:', sdkConfig.callbackUrl || '(not included - localhost development)');
-                console.log('  - Merchant Wallets Count:', Object.keys(merchantWallets).length);
-                console.log('  - Merchant Wallets:', JSON.stringify(merchantWallets, null, 2));
+                console.log(
+                    '  - Callback URL:',
+                    sdkConfig.callbackUrl ||
+                        '(not included - localhost development)'
+                );
+                console.log(
+                    '  - Merchant Wallets Count:',
+                    Object.keys(merchantWallets).length
+                );
+                console.log(
+                    '  - Merchant Wallets:',
+                    JSON.stringify(merchantWallets, null, 2)
+                );
                 console.log('  - Metadata:', sdkConfig.metadata);
-                console.log('  - API Key:', import.meta.env.VITE_COINLEY_API_KEY);
-                console.log('  - API URL:', import.meta.env.VITE_COINLEY_API_URL);
+                console.log(
+                    '  - API Key:',
+                    import.meta.env.VITE_COINLEY_API_KEY
+                );
+                console.log(
+                    '  - API URL:',
+                    import.meta.env.VITE_COINLEY_API_URL
+                );
                 console.log('  - Is Localhost:', isLocalhost);
 
                 return (

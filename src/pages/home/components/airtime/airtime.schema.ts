@@ -1,26 +1,35 @@
 import { z } from 'zod';
 import { NetworkProvider, Coin, Currency } from '@/types';
-import { env } from '@/config/env';
 
 export const AirtimeFormSchema = z.object({
     phone: z
         .string()
-        .regex(/^(?:0\d{10}|\+?[1-9]\d{7,14})$/, 'Enter a valid phone number')
+        .regex(/^(0\d{10}|\+234\d{10})$/, 'Enter a valid phone number')
         .transform((val) => {
-            // If it's Nigerian local (starts with 0 and 11 digits), normalize to +234
-            if (/^0\d{10}$/.test(val)) {
-                // Don't prepend +234 in dev so we can test with providers codes
-                if (env.appEnv === 'production') {
-                    return '+234' + val.slice(1);
-                }
-                return val;
+            let v = val.replace(/\s+/g, ''); // Remove spaces
+
+            // --- Case 1: Local format: 0XXXXXXXXXX ---
+            if (/^0\d{10}$/.test(v)) {
+                return v; // Keep as 0XXXXXXXXXX in dev
             }
-            // If already has +, keep it
-            if (val.startsWith('+')) {
-                return val;
+
+            // --- Case 2: Already +234 format ---
+            if (/^\+234\d{10}$/.test(v)) {
+                return v;
             }
-            // Otherwise, just prefix +
-            return '+' + val;
+
+            // --- Case 3: Starts with 234 but missing the + ---
+            if (/^234\d{10}$/.test(v)) {
+                return '+234' + v.slice(3);
+            }
+
+            // --- Case 4: Starts with 8,7,9 (provider codes), treat as local ---
+            if (/^[789]\d{9}$/.test(v)) {
+                return '0' + v;
+            }
+
+            // Otherwise fail — regex above also ensures error message
+            return v;
         }),
 
     network: z
