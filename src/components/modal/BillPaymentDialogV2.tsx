@@ -10,7 +10,7 @@ import { Loader2, X } from 'lucide-react';
 import { useMemo } from 'react';
 import CopyIconButton from '../CopyButton';
 import { getPaymentStatusData } from './getPaymentStatusData';
-import { downloadReceipt } from '@/helpers/downloadReceipt';
+import { useGenerateReceipt } from '@/queries/generate-receipt';
 
 interface BillPaymentDialogProps {
     open: boolean;
@@ -38,6 +38,7 @@ export default function BillPaymentDialogV2({
     error,
     biller,
 }: BillPaymentDialogProps) {
+    const { mutate: generateReceipt } = useGenerateReceipt();
     const { title, status, statusColor } = useMemo(
         () =>
             getPaymentStatusData({
@@ -82,31 +83,30 @@ export default function BillPaymentDialogV2({
                             <p className='text-zinc-500 text-xs font-medium'>
                                 Amount Paid
                             </p>
-                            <p className='text-2xl md:text-4xl font-bold'>₦{amount}</p>
+                            <p className='text-2xl md:text-4xl font-bold'>
+                                ₦{amount}
+                            </p>
 
                             <button
                                 className='absolute right-0 top-0 px-2 py-1.5 rounded-lg border border-indigo-600 text-indigo-600 text-[10px] md:text-xs flex items-center gap-1 cursor-pointer whitespace-nowrap'
                                 onClick={() =>
-                                    downloadReceipt({
-                                        status: 'Completed',
-                                        to: provider ?? 'N/A',
+                                    generateReceipt({
+                                        to: provider!,
                                         txId: requestReference,
-                                        accountType: biller.package,
-                                        customerName:
-                                            (AdditionalInfo[
-                                                'customerName'
-                                            ] as string) ?? 'N/A',
+                                        package: biller.package,
+                                        customerName: AdditionalInfo[
+                                            'customerName'
+                                        ] as string,
                                         meterNumber: AdditionalInfo[
                                             'Meter Number'
                                         ] as string,
                                         units: AdditionalInfo[
                                             'units'
                                         ] as string,
-                                        address:
-                                            (AdditionalInfo[
-                                                'customerAddress'
-                                            ] as string) ?? 'N/A',
-                                        service,
+                                        address: AdditionalInfo[
+                                            'customerAddress'
+                                        ] as string,
+                                        category: service,
                                         customerId,
                                         amount,
                                     })
@@ -298,7 +298,9 @@ function getElectricityRows({
 
             {/* Customer Address */}
             <div className='flex justify-between items-start gap-2'>
-                <p className='text-zinc-500 text-[13px] flex-shrink-0'>Customer Address</p>
+                <p className='text-zinc-500 text-[13px] shrink-0'>
+                    Customer Address
+                </p>
                 <p className='text-sm font-medium text-right max-w-[60%] break-words'>
                     {AdditionalInfo['customerAddress'] as string}
                 </p>
