@@ -173,6 +173,7 @@ export default function DataTab({
                         disable={!form.formState.isValid}
                         disableInput={true}
                         text='data worth'
+                        swap={false}
                     />
                 </form>
             </Form>
