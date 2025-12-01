@@ -110,9 +110,7 @@ export default function PaySection({
                     </span>
                 </div>
                 {showMinAmount && (
-                    <p className='text-[10px] text-gray-500'>
-                        MIN: $1.4 = 2000 Naira
-                    </p>
+                    <p className='text-[10px] text-gray-500'>MIN: 2000 Naira</p>
                 )}
             </div>
         ),
