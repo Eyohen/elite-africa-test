@@ -101,6 +101,7 @@ export default function BillPaymentDialogV2({
                                         category: service,
                                         customerId,
                                         amount,
+                                        token: AdditionalInfo.token,
                                     })
                                 }
                             >
