@@ -32,7 +32,7 @@ export default function BillPaymentDialogV2({
         amount,
         customerId,
         requestReference,
-        providerResponse: { RechargePIN, AdditionalInfo },
+        providerResponse: { AdditionalInfo },
     },
     isPending,
     error,
@@ -94,18 +94,10 @@ export default function BillPaymentDialogV2({
                                         to: provider!,
                                         txId: requestReference,
                                         package: biller.package,
-                                        customerName: AdditionalInfo[
-                                            'customerName'
-                                        ] as string,
-                                        meterNumber: AdditionalInfo[
-                                            'Meter Number'
-                                        ] as string,
-                                        units: AdditionalInfo[
-                                            'units'
-                                        ] as string,
-                                        address: AdditionalInfo[
-                                            'customerAddress'
-                                        ] as string,
+                                        customerName:
+                                            AdditionalInfo.customerName,
+                                        units: AdditionalInfo.units,
+                                        address: AdditionalInfo.customerAddress,
                                         category: service,
                                         customerId,
                                         amount,
@@ -133,24 +125,20 @@ export default function BillPaymentDialogV2({
                         </div>
 
                         {/* Token Box */}
-                        {service === 'electricity' && AdditionalInfo && (
+                        {service === 'electricity' && AdditionalInfo?.token && (
                             <div className='p-2 bg-[#F8F8F8]  rounded-lg border border-neutral-200 flex items-center gap-6'>
                                 <div className='flex flex-col gap-1 flex-1'>
                                     <p className='text-black/30 text-sm'>
                                         Your Electricity Token
                                     </p>
                                     <p className='text-sm font-medium'>
-                                        {RechargePIN ??
-                                            (AdditionalInfo['token'] as string)}
+                                        {AdditionalInfo.token}
                                     </p>
                                 </div>
 
                                 <button className='w-9 h-9 flex items-center justify-center rounded-lg border border-neutral-200 bg-white'>
                                     <CopyIconButton
-                                        text={
-                                            RechargePIN ??
-                                            (AdditionalInfo['token'] as string)
-                                        }
+                                        text={AdditionalInfo.token}
                                         className='w-6 h-6'
                                     />
                                 </button>
@@ -209,7 +197,7 @@ export default function BillPaymentDialogV2({
                                 </div>
 
                                 {service === 'electricity' &&
-                                    AdditionalInfo &&
+                                    AdditionalInfo?.token &&
                                     getElectricityRows({
                                         plan: biller.package,
                                         AdditionalInfo,
@@ -264,7 +252,7 @@ function getElectricityRows({
     AdditionalInfo,
 }: {
     plan: string; // package
-    AdditionalInfo: any;
+    AdditionalInfo: CoinleyVerifyPaymentResponse['data']['providerResponse']['AdditionalInfo'];
 }) {
     return (
         <>
@@ -278,7 +266,7 @@ function getElectricityRows({
             <div className='flex justify-between items-center'>
                 <p className='text-zinc-500 text-[13px]'>Customer Name</p>
                 <p className='text-sm font-medium'>
-                    {AdditionalInfo['customerName'] as string}
+                    {AdditionalInfo.customerName}
                 </p>
             </div>
             {/* Meter Number */}
@@ -291,9 +279,7 @@ function getElectricityRows({
             {/* Units */}
             <div className='flex justify-between items-center'>
                 <p className='text-zinc-500 text-[13px]'>Units</p>
-                <p className='text-sm font-medium'>
-                    {AdditionalInfo['units'] as string}
-                </p>
+                <p className='text-sm font-medium'>{AdditionalInfo.units}</p>
             </div>
 
             {/* Customer Address */}
@@ -302,7 +288,7 @@ function getElectricityRows({
                     Customer Address
                 </p>
                 <p className='text-sm font-medium text-right max-w-[60%] break-words'>
-                    {AdditionalInfo['customerAddress'] as string}
+                    {AdditionalInfo.customerAddress}
                 </p>
             </div>
         </>
