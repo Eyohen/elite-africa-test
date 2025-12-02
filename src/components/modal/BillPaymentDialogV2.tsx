@@ -70,7 +70,8 @@ export default function BillPaymentDialogV2({
                         </button>
                     </DialogClose>
                 </div>
-                {customerId && (
+                {/* TODO: remove isPending check */}
+                {customerId && !isPending && (
                     <div className='w-full flex flex-col gap-5'>
                         {/* Amount + Download receipt */}
                         <div className='flex flex-col gap-2 relative'>
