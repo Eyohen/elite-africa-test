@@ -49,12 +49,6 @@ export default function BillPaymentDialogV2({
         [error, customerId, isPending]
     );
 
-    const provider = useMemo(() => {
-        if (biller.provider) {
-            return biller.provider;
-        }
-    }, [biller.provider]);
-
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent
@@ -91,7 +85,7 @@ export default function BillPaymentDialogV2({
                                 className='absolute right-0 top-0 px-2 py-1.5 rounded-lg border border-indigo-600 text-indigo-600 text-[10px] md:text-xs flex items-center gap-1 cursor-pointer whitespace-nowrap'
                                 onClick={() =>
                                     generateReceipt({
-                                        to: provider!,
+                                        to: biller.provider!,
                                         txId: requestReference,
                                         package: biller.package,
                                         customerName:
@@ -167,7 +161,7 @@ export default function BillPaymentDialogV2({
                                         To
                                     </p>
                                     <p className='text-sm font-medium'>
-                                        {provider}
+                                        {biller.provider}
                                     </p>
                                 </div>
 
