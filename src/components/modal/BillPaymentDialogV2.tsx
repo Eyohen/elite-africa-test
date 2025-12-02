@@ -5,18 +5,18 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import type { PayBillResponse } from '@/types/billingitem';
 import { Loader2, X } from 'lucide-react';
 import { useMemo } from 'react';
 import CopyIconButton from '../CopyButton';
 import { getPaymentStatusData } from './getPaymentStatusData';
 import { useGenerateReceipt } from '@/queries/generate-receipt';
+import type { CoinleyVerifyPaymentResponse } from '@/types/coinley';
 
 interface BillPaymentDialogProps {
     open: boolean;
     setOpen: (open: boolean) => void;
     service: string;
-    data: PayBillResponse['data'];
+    data: CoinleyVerifyPaymentResponse['data'];
     isPending: boolean;
     error?: string;
     biller: { provider: string; package: string };
