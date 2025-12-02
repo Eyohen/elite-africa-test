@@ -39,7 +39,8 @@ export default function NetworkPhoneNumber({ form }: NetworkPhoneNumberProps) {
             <div>
                 <Label
                     htmlFor='network'
-                    className='text-sm font-medium text-gray-700'>
+                    className='text-sm font-medium text-gray-700'
+                >
                     Phone Number
                 </Label>
             </div>
@@ -57,7 +58,8 @@ export default function NetworkPhoneNumber({ form }: NetworkPhoneNumberProps) {
                                 <FormItem className='w-full col-span-1'>
                                     <Select
                                         onValueChange={field.onChange}
-                                        value={field.value || ''}>
+                                        value={field.value || ''}
+                                    >
                                         <FormControl>
                                             <SelectTrigger className='focus:border-0 h-12! cursor-pointer focus-visible:ring-0  border-0 w-full !*:data-[slot=select-value]:gap-0 !gap-0'>
                                                 <SelectValue placeholder='Select network...'>
@@ -89,7 +91,8 @@ export default function NetworkPhoneNumber({ form }: NetworkPhoneNumberProps) {
                                                     <SelectItem
                                                         key={network.id}
                                                         value={network.id}
-                                                        className='flex items-center w-full'>
+                                                        className='flex items-center w-full'
+                                                    >
                                                         <span>
                                                             <img
                                                                 alt={`${network} logo`}
@@ -141,7 +144,15 @@ export default function NetworkPhoneNumber({ form }: NetworkPhoneNumberProps) {
                                             {...field}
                                             onKeyDown={(e) => {
                                                 // Prevent: e, E, +, -, .
-                                                if (['e', 'E', '+', '-', '.'].includes(e.key)) {
+                                                if (
+                                                    [
+                                                        'e',
+                                                        'E',
+                                                        '+',
+                                                        '-',
+                                                        '.',
+                                                    ].includes(e.key)
+                                                ) {
                                                     e.preventDefault();
                                                 }
                                             }}
