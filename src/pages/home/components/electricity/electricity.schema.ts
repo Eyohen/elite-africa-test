@@ -26,9 +26,11 @@ export const ElectricitySchema = z.object({
     return data.convertedAmount >= 2000;
   }
   return true;
-}, {
-  message: "Minimum amount is $1.4 (2000 Naira)",
-  path: ["amount"],
-});
+        },
+        {
+            message: 'Minimum amount is 2000 Naira',
+            path: ['amount'],
+        }
+    );
 
 export type ElectricityForm = z.infer<typeof ElectricitySchema>;
