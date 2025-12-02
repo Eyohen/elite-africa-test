@@ -97,7 +97,9 @@ export default function ElectricitySection({
 
     const provider = form.watch('provider');
     useEffect(() => {
-        setBiller({ provider, package: pkg });
+        if (provider) {
+            setBiller({ provider, package: pkg });
+        }
         reset();
     }, [provider, pkg, setBiller, reset]);
 
@@ -293,7 +295,11 @@ export default function ElectricitySection({
                         )}
                     />
 
-                    <PaySection disable={isPending || isError} text='token' showMinAmount />
+                    <PaySection
+                        disable={isPending || isError}
+                        text='token'
+                        showMinAmount
+                    />
                 </form>
             </Form>
         </div>
