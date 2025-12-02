@@ -41,6 +41,7 @@ export type GeneratePaymentReceiptPayload = {
     address?: string;
     category: string;
     customerId: string;
+    token?: string;
 };
 
 export type GeneratePaymentReceiptResponse = {
