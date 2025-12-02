@@ -23,10 +23,10 @@ export const ElectricitySchema = z
     .refine(
         (data) => {
             if (data.currency === Currency.USDT) {
-                return data.amount >= 1.4;
+                return data.convertedAmount >= 2000;
             }
             if (data.currency === Currency.NGN) {
-                return data.convertedAmount >= 2000;
+                return data.amount >= 2000;
             }
             return true;
         },
