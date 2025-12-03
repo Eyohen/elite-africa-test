@@ -84,7 +84,8 @@ export default function HistoryPage() {
                                     payments.map((p, i) => (
                                         <TableRow
                                             className='border-1 border-[#0000000F]'
-                                            key={i}>
+                                            key={i}
+                                        >
                                             <TableCell className='border-0'>
                                                 <div className='flex p-1 gap-3 items-center'>
                                                     <div className='flex flex-col'>
@@ -163,7 +164,8 @@ export default function HistoryPage() {
                                 payments.map((p) => (
                                     <div
                                         className='flex items-center justify-center border-b-1 border-b-[#0000000F] w-full'
-                                        key={p.reference}>
+                                        key={p.reference}
+                                    >
                                         <div className='flex flex-[2] flex-col p-3 justify-center items-start gap-3 self-stretch border-[#0000000F]'>
                                             <div className='flex items-center gap-2'>
                                                 <div className='flex flex-col justify-center items-start gap-1 p-3'>
@@ -219,8 +221,9 @@ export default function HistoryPage() {
                 <DialogContent
                     onInteractOutside={(e) => e.preventDefault()}
                     onEscapeKeyDown={(e) => e.preventDefault()}
-                    className='flex w-110 p-5 flex-col items-start gap-5 shrink-0 bg-[#F8F8F8] rounded-3xl border-0 font-gilroy'
-                    showCloseButton={false}>
+                    className='!fixed !top-[50%] !left-[50%] !-translate-x-1/2 !-translate-y-1/2 flex w-full max-w-[calc(100vw-2rem)] md:w-110 md:max-w-110 p-5 flex-col items-start gap-5 shrink-0 bg-[#F8F8F8] rounded-3xl border-0 font-gilroy'
+                    showCloseButton={false}
+                >
                     <div className='w-full flex justify-between items-center self-stretch  py-1.5'>
                         <DialogHeader>
                             <DialogTitle className='text-xl font-medium text-black'>
@@ -254,7 +257,8 @@ export default function HistoryPage() {
                                 walletAddress?.length < 10 ||
                                 isLoading
                             }
-                            onClick={() => refetch()}>
+                            onClick={() => refetch()}
+                        >
                             {isLoading && (
                                 <Loader2 className='w-20 h-20 animate-spin' />
                             )}

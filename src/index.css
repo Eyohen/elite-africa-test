@@ -1,4 +1,5 @@
 @import url('https://rsms.me/inter/inter.css');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
 
 @import 'tailwindcss';
 @import 'tw-animate-css';
@@ -10,11 +11,6 @@
         -webkit-box-shadow: 0 0 0px 1000px theme('colors.white') inset !important;
         -webkit-text-fill-color: theme('colors.gray.900') !important;
         caret-color: theme('colors.gray.900');
-    }
-
-    .dialog-centered {
-        left: 38%;
-        top: 30%;
     }
 }
 @theme inline {

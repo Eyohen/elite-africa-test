@@ -7,6 +7,7 @@ import { EnhancedSimpleCoinleyPayment, PaymentAPI } from 'coinley-test';
 import 'coinley-test/dist/style.css';
 import { useCreateCoinleyPayment } from '@/queries/create-payment';
 import { useVerifyCoinleyPayment } from '@/queries/verify-payment';
+import type { CoinleyVerifyPaymentResponse } from '@/types/coinley';
 
 export default function Home() {
     console.log(
@@ -17,7 +18,9 @@ export default function Home() {
     const [isOpen, setOpen] = useState(false);
     const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
     const [paymentData, setPaymentData] = useState<any>(null);
-    const [successData, setSuccessData] = useState<any>(null);
+    const [successData, setSuccessData] = useState<
+        CoinleyVerifyPaymentResponse['data'] | null
+    >(null);
     const [merchantWallets, setMerchantWallets] = useState<
         Record<string, string>
     >({});

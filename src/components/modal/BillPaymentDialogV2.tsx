@@ -5,18 +5,18 @@ import {
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import type { PayBillResponse } from '@/types/billingitem';
 import { Loader2, X } from 'lucide-react';
 import { useMemo } from 'react';
 import CopyIconButton from '../CopyButton';
 import { getPaymentStatusData } from './getPaymentStatusData';
-import { downloadReceipt } from '@/helpers/downloadReceipt';
+import { useGenerateReceipt } from '@/queries/generate-receipt';
+import type { CoinleyVerifyPaymentResponse } from '@/types/coinley';
 
 interface BillPaymentDialogProps {
     open: boolean;
     setOpen: (open: boolean) => void;
     service: string;
-    data: PayBillResponse['data'];
+    data: CoinleyVerifyPaymentResponse['data'];
     isPending: boolean;
     error?: string;
     biller: { provider: string; package: string };
@@ -32,12 +32,13 @@ export default function BillPaymentDialogV2({
         amount,
         customerId,
         requestReference,
-        providerResponse: { RechargePIN, AdditionalInfo },
+        providerResponse: { AdditionalInfo },
     },
     isPending,
     error,
     biller,
 }: BillPaymentDialogProps) {
+    const { mutate: generateReceipt } = useGenerateReceipt();
     const { title, status, statusColor } = useMemo(
         () =>
             getPaymentStatusData({
@@ -48,18 +49,12 @@ export default function BillPaymentDialogV2({
         [error, customerId, isPending]
     );
 
-    const provider = useMemo(() => {
-        if (biller.provider) {
-            return biller.provider;
-        }
-    }, [biller.provider]);
-
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent
                 onInteractOutside={(e) => e.preventDefault()}
                 onEscapeKeyDown={(e) => e.preventDefault()}
-                className='flex w-110 p-5 flex-col items-start gap-5 shrink-0 bg-white rounded-3xl border-0 font-gilroy dialog-centered'
+                className='!fixed !top-[50%] !left-[50%] !-translate-x-1/2 !-translate-y-1/2 flex w-full max-w-[calc(100vw-2rem)] md:w-110 md:max-w-110 p-5 flex-col items-start gap-5 shrink-0 bg-white rounded-3xl border-0 font-gilroy max-h-[90vh] overflow-y-auto'
                 showCloseButton={false}
             >
                 <div className='w-full flex justify-between items-center self-stretch  py-1.5'>
@@ -75,40 +70,33 @@ export default function BillPaymentDialogV2({
                         </button>
                     </DialogClose>
                 </div>
-                {customerId && (
-                    <div className='w-96 flex flex-col gap-5'>
+                {/* TODO: remove isPending check */}
+                {customerId && !isPending && (
+                    <div className='w-full flex flex-col gap-5'>
                         {/* Amount + Download receipt */}
                         <div className='flex flex-col gap-2 relative'>
                             <p className='text-zinc-500 text-xs font-medium'>
                                 Amount Paid
                             </p>
-                            <p className='text-4xl font-bold'>₦{amount}</p>
+                            <p className='text-2xl md:text-4xl font-bold'>
+                                ₦{amount}
+                            </p>
 
                             <button
-                                className='absolute right-0 top-0 px-2 py-1.5 rounded-lg border border-indigo-600 text-indigo-600 text-xs flex items-center gap-1 cursor-pointer'
+                                className='absolute right-0 top-0 px-2 py-1.5 rounded-lg border border-indigo-600 text-indigo-600 text-[10px] md:text-xs flex items-center gap-1 cursor-pointer whitespace-nowrap'
                                 onClick={() =>
-                                    downloadReceipt({
-                                        status: 'Completed',
-                                        to: provider ?? 'N/A',
+                                    generateReceipt({
+                                        to: biller.provider!,
                                         txId: requestReference,
-                                        accountType: biller.package,
+                                        package: biller.package,
                                         customerName:
-                                            (AdditionalInfo[
-                                                'customerName'
-                                            ] as string) ?? 'N/A',
-                                        meterNumber: AdditionalInfo[
-                                            'Meter Number'
-                                        ] as string,
-                                        units: AdditionalInfo[
-                                            'units'
-                                        ] as string,
-                                        address:
-                                            (AdditionalInfo[
-                                                'customerAddress'
-                                            ] as string) ?? 'N/A',
-                                        service,
+                                            AdditionalInfo.customerName,
+                                        units: AdditionalInfo.units,
+                                        address: AdditionalInfo.customerAddress,
+                                        category: service,
                                         customerId,
                                         amount,
+                                        token: AdditionalInfo.token,
                                     })
                                 }
                             >
@@ -133,24 +121,20 @@ export default function BillPaymentDialogV2({
                         </div>
 
                         {/* Token Box */}
-                        {service === 'electricity' && AdditionalInfo && (
+                        {service === 'electricity' && AdditionalInfo?.token && (
                             <div className='p-2 bg-[#F8F8F8]  rounded-lg border border-neutral-200 flex items-center gap-6'>
                                 <div className='flex flex-col gap-1 flex-1'>
                                     <p className='text-black/30 text-sm'>
                                         Your Electricity Token
                                     </p>
                                     <p className='text-sm font-medium'>
-                                        {RechargePIN ??
-                                            (AdditionalInfo['token'] as string)}
+                                        {AdditionalInfo.token}
                                     </p>
                                 </div>
 
                                 <button className='w-9 h-9 flex items-center justify-center rounded-lg border border-neutral-200 bg-white'>
                                     <CopyIconButton
-                                        text={
-                                            RechargePIN ??
-                                            (AdditionalInfo['token'] as string)
-                                        }
+                                        text={AdditionalInfo.token}
                                         className='w-6 h-6'
                                     />
                                 </button>
@@ -178,7 +162,7 @@ export default function BillPaymentDialogV2({
                                         To
                                     </p>
                                     <p className='text-sm font-medium'>
-                                        {provider}
+                                        {biller.provider}
                                     </p>
                                 </div>
 
@@ -209,7 +193,7 @@ export default function BillPaymentDialogV2({
                                 </div>
 
                                 {service === 'electricity' &&
-                                    AdditionalInfo &&
+                                    AdditionalInfo?.token &&
                                     getElectricityRows({
                                         plan: biller.package,
                                         AdditionalInfo,
@@ -264,7 +248,7 @@ function getElectricityRows({
     AdditionalInfo,
 }: {
     plan: string; // package
-    AdditionalInfo: any;
+    AdditionalInfo: CoinleyVerifyPaymentResponse['data']['providerResponse']['AdditionalInfo'];
 }) {
     return (
         <>
@@ -278,7 +262,7 @@ function getElectricityRows({
             <div className='flex justify-between items-center'>
                 <p className='text-zinc-500 text-[13px]'>Customer Name</p>
                 <p className='text-sm font-medium'>
-                    {AdditionalInfo['customerName'] as string}
+                    {AdditionalInfo.customerName}
                 </p>
             </div>
             {/* Meter Number */}
@@ -291,16 +275,16 @@ function getElectricityRows({
             {/* Units */}
             <div className='flex justify-between items-center'>
                 <p className='text-zinc-500 text-[13px]'>Units</p>
-                <p className='text-sm font-medium'>
-                    {AdditionalInfo['units'] as string}
-                </p>
+                <p className='text-sm font-medium'>{AdditionalInfo.units}</p>
             </div>
 
             {/* Customer Address */}
-            <div className='flex justify-between items-center'>
-                <p className='text-zinc-500 text-[13px]'>Customer Address</p>
-                <p className='text-sm font-medium text-right w-56'>
-                    {AdditionalInfo['customerAddress'] as string}
+            <div className='flex justify-between items-start gap-2'>
+                <p className='text-zinc-500 text-[13px] shrink-0'>
+                    Customer Address
+                </p>
+                <p className='text-sm font-medium text-right max-w-[60%] break-words'>
+                    {AdditionalInfo.customerAddress}
                 </p>
             </div>
         </>
