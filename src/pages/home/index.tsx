@@ -37,21 +37,24 @@ export default function Home() {
         setLoading,
     } = useCoinley();
 
+    // Elite Africa public key for API authentication
+    const MERCHANT_PUBLIC_KEY = 'pk_6ed51328523d9bc9d8f69e73271342bd';
+    const API_URL = import.meta.env.VITE_COINLEY_API_URL || 'https://talented-mercy-production.up.railway.app';
+
     // Fetch merchant wallet configuration on component mount
     useEffect(() => {
         const fetchMerchantConfig = async () => {
             try {
                 console.log('🔄 Fetching merchant wallets...');
                 console.log('Using credentials:', {
-                    apiUrl: import.meta.env.VITE_COINLEY_API_URL,
-                    apiKey: import.meta.env.VITE_COINLEY_API_KEY,
+                    apiUrl: API_URL,
+                    publicKey: MERCHANT_PUBLIC_KEY,
                 });
 
-                // Create PaymentAPI instance with correct credentials and URL
+                // Create PaymentAPI instance with public key (no secret needed)
                 const paymentAPI = new PaymentAPI(
-                    import.meta.env.VITE_COINLEY_API_URL,
-                    import.meta.env.VITE_COINLEY_API_KEY,
-                    import.meta.env.VITE_COINLEY_API_SECRET
+                    API_URL,
+                    MERCHANT_PUBLIC_KEY
                 );
 
                 // Use the PaymentAPI to fetch merchant wallets
@@ -276,21 +279,14 @@ export default function Home() {
                     JSON.stringify(merchantWallets, null, 2)
                 );
                 console.log('  - Metadata:', sdkConfig.metadata);
-                console.log(
-                    '  - API Key:',
-                    import.meta.env.VITE_COINLEY_API_KEY
-                );
-                console.log(
-                    '  - API URL:',
-                    import.meta.env.VITE_COINLEY_API_URL
-                );
+                console.log('  - Public Key:', MERCHANT_PUBLIC_KEY);
+                console.log('  - API URL:', API_URL);
                 console.log('  - Is Localhost:', isLocalhost);
 
                 return (
                     <EnhancedSimpleCoinleyPayment
-                        apiKey={import.meta.env.VITE_COINLEY_API_KEY}
-                        apiSecret={import.meta.env.VITE_COINLEY_API_SECRET}
-                        apiUrl={import.meta.env.VITE_COINLEY_API_URL}
+                        publicKey={MERCHANT_PUBLIC_KEY}
+                        apiUrl={API_URL}
                         config={sdkConfig}
                         onSuccess={handlePaymentSuccess}
                         onError={handlePaymentError}
