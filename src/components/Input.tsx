@@ -11,7 +11,7 @@ const BillInput = React.forwardRef<HTMLInputElement, React.ComponentProps<"input
         ref={ref}
         {...props}
         className={cn(
-          "flex py-[13px] px-[14.82px] gap-[7.412px] self-stretch flex-col rounded-lg focus-visible:ring-blue-500 focus-visible:ring-2  outline-0 h-11 focus-visible:border-transparent placeholder:text-xs md:placeholder:text-sm text-[#4E515880]",
+          "flex py-3 px-4 gap-[7.412px] self-stretch flex-col rounded-lg focus-visible:ring-blue-500 focus-visible:ring-2  outline-0 h-12 focus-visible:border-transparent placeholder:text-xs md:placeholder:text-sm text-[#4E515880]",
           className ?? ""
         )}
       />

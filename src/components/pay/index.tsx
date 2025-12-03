@@ -19,6 +19,7 @@ interface PaySectionProps {
     text: string;
     disableInput?: boolean;
     swap?: boolean;
+    showMinAmount?: boolean;
 }
 
 export default function PaySection({
@@ -26,6 +27,7 @@ export default function PaySection({
     text,
     disableInput = false,
     swap = true,
+    showMinAmount = false,
 }: PaySectionProps) {
     const { watch, control, setValue } = useFormContext();
     const [dialogOpen, setDialogOpen] = useState(false);
@@ -85,29 +87,34 @@ export default function PaySection({
 
     const UsdtCurrency = useMemo(
         () => (
-            <div className='bg-white flex gap-1 items-center py-1 pr-1.5 pl-1 rounded-[100px] border border-gray-100'>
-                <img
-                    src={selectedToken?.logo ?? '/icons/usdt.svg'}
-                    alt={selectedToken?.symbol ?? 'usdt'}
-                    width={20}
-                    height={20}
-                />
-                <span className='font-medium leading-snug text-xs'>
-                    {'USDT'}
-                </span>
-                /
-                <img
-                    src={selectedToken?.logo ?? '/icons/usdc.svg'}
-                    alt={selectedToken?.symbol ?? 'usdt'}
-                    width={20}
-                    height={20}
-                />
-                <span className='text-xs font-medium leading-snug'>
-                    {'USDC'}
-                </span>
+            <div className='flex flex-col items-end gap-1'>
+                <div className='bg-white flex gap-1 items-center py-1 pr-1.5 pl-1 rounded-[100px] border border-gray-100'>
+                    <img
+                        src={selectedToken?.logo ?? '/icons/usdt.svg'}
+                        alt={selectedToken?.symbol ?? 'usdt'}
+                        width={20}
+                        height={20}
+                    />
+                    <span className='font-medium leading-snug text-xs'>
+                        {'USDT'}
+                    </span>
+                    /
+                    <img
+                        src={selectedToken?.logo ?? '/icons/usdc.svg'}
+                        alt={selectedToken?.symbol ?? 'usdt'}
+                        width={20}
+                        height={20}
+                    />
+                    <span className='text-xs font-medium leading-snug'>
+                        {'USDC'}
+                    </span>
+                </div>
+                {showMinAmount && (
+                    <p className='text-[10px] text-gray-500'>MIN: 2000 Naira</p>
+                )}
             </div>
         ),
-        [selectedToken, watch('coin')]
+        [selectedToken, watch('coin'), showMinAmount]
     );
 
     const NgnCurrency = useMemo(
@@ -131,9 +138,9 @@ export default function PaySection({
             <div className='flex flex-col gap-3 self-stretch items-start'>
                 {/* Pay Section */}
                 <div className='flex flex-col gap-1'>
-                    <div className='flex bg-[#F8F8F8] rounded-xl p-3 gap-2 self-stretch relative border-[0.5px] border-solid border-[#E5E5E5]'>
+                    <div className='flex bg-[#F8F8F8] rounded-tl-[28px] rounded-tr-[28px] rounded-bl-[8px] rounded-br-[8px] px-3 py-4 gap-2 self-stretch relative border-[0.5px] border-solid border-[#E5E5E5] h-[110px]'>
                         {/* The Pay container */}
-                        <div className='w-1/2 flex items-start flex-col gap-2 '>
+                        <div className='w-1/2 flex items-start justify-center flex-col gap-2'>
                             <p className='text-xs'>
                                 You pay {isSwapped ? 'NGN' : 'USDT'} worth
                             </p>
@@ -210,10 +217,10 @@ export default function PaySection({
                             />
                         </div>
 
-                        {/* The swap button — centered between both containers */}
+                        {/* The swap button — right side between both containers */}
                         <div
                             onClick={handleSwap}
-                            className='absolute -bottom-5 right-35 md:right-[200px] cursor-pointer'
+                            className='absolute -bottom-5 right-6 md:right-8 cursor-pointer'
                         >
                             <span className='bg-white p-3 flex rounded-full'>
                                 <ArrowUpDown width={20} height={20} />
@@ -225,8 +232,8 @@ export default function PaySection({
                             {isSwapped ? NgnCurrency : UsdtCurrency}
                         </div>
                     </div>
-                    <div className='flex rounded-xl p-3 gap-2 self-stretch bg-[#F8F8F8] border-[0.5px] border-solid border-[#E5E5E5]'>
-                        <div className='w-1/2 flex items-start flex-col gap-2'>
+                    <div className='flex rounded-tl-[8px] rounded-tr-[8px] rounded-bl-[28px] rounded-br-[28px] p-3 gap-2 self-stretch bg-[#F8F8F8] border-[0.5px] border-solid border-[#E5E5E5] h-[110px]'>
+                        <div className='w-1/2 flex items-start justify-center flex-col gap-2'>
                             <p className='text-xs text-gray-400'>
                                 You receive {text} of
                             </p>
@@ -248,7 +255,7 @@ export default function PaySection({
                     <Button
                         type='button'
                         variant='outline'
-                        className='border-blue-500 text-blue-500 cursor-pointer hover:bg-blue-100 hover:text-blue-500  h-11'
+                        className='border-blue-500 !text-blue-500 cursor-pointer hover:bg-blue-100 hover:text-blue-500 h-11'
                     >
                         Cancel
                     </Button>

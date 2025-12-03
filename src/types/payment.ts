@@ -29,3 +29,21 @@ export type GetPaymentsByWalletResponse = {
     status: PaymentStatus;
     createdAt: string;
 };
+
+export type GeneratePaymentReceiptPayload = {
+    amount: number;
+    to: string;
+    txId: string;
+    package?: string;
+    customerName?: string;
+    meterNumber?: string;
+    units?: string;
+    address?: string;
+    category: string;
+    customerId: string;
+    token?: string;
+};
+
+export type GeneratePaymentReceiptResponse = {
+    data: Record<string, unknown>;
+};

@@ -9,18 +9,38 @@ import {
     SelectTrigger,
     SelectValue,
 } from './ui/select';
+import { useEffect } from 'react';
+import { detectNetwork } from '@/helpers/detectPhoneNetwork';
+import { NetworkProvider } from '@/types';
 
 interface NetworkPhoneNumberProps {
     form: any;
 }
 
 export default function NetworkPhoneNumber({ form }: NetworkPhoneNumberProps) {
+    const phone = form.watch('phone');
+
+    useEffect(() => {
+        const provider = detectNetwork(phone);
+
+        if (provider && provider !== form.getValues('network')) {
+            form.setValue('network', provider, { shouldValidate: true });
+        }
+        // Set default network to MTN if phone number is empty
+        if (phone.length === 0) {
+            form.setValue('network', NetworkProvider.MTN, {
+                shouldValidate: true,
+            });
+        }
+    }, [phone]);
+
     return (
         <div className='flex flex-col w-full space-y-2'>
             <div>
                 <Label
                     htmlFor='network'
-                    className='text-sm font-medium text-gray-700'>
+                    className='text-sm font-medium text-gray-700'
+                >
                     Phone Number
                 </Label>
             </div>
@@ -38,7 +58,8 @@ export default function NetworkPhoneNumber({ form }: NetworkPhoneNumberProps) {
                                 <FormItem className='w-full col-span-1'>
                                     <Select
                                         onValueChange={field.onChange}
-                                        value={field.value || ''}>
+                                        value={field.value || ''}
+                                    >
                                         <FormControl>
                                             <SelectTrigger className='focus:border-0 h-12! cursor-pointer focus-visible:ring-0  border-0 w-full !*:data-[slot=select-value]:gap-0 !gap-0'>
                                                 <SelectValue placeholder='Select network...'>
@@ -70,7 +91,8 @@ export default function NetworkPhoneNumber({ form }: NetworkPhoneNumberProps) {
                                                     <SelectItem
                                                         key={network.id}
                                                         value={network.id}
-                                                        className='flex items-center w-full'>
+                                                        className='flex items-center w-full'
+                                                    >
                                                         <span>
                                                             <img
                                                                 alt={`${network} logo`}
@@ -120,6 +142,20 @@ export default function NetworkPhoneNumber({ form }: NetworkPhoneNumberProps) {
                                             type='number'
                                             placeholder="What's your phone number?"
                                             {...field}
+                                            onKeyDown={(e) => {
+                                                // Prevent: e, E, +, -, .
+                                                if (
+                                                    [
+                                                        'e',
+                                                        'E',
+                                                        '+',
+                                                        '-',
+                                                        '.',
+                                                    ].includes(e.key)
+                                                ) {
+                                                    e.preventDefault();
+                                                }
+                                            }}
                                             className='border-0! pl-2 outline-0! focus-visible:ring-0! focus-visible:border-0! focus-visible:outline-0 '
                                         />
                                     </div>

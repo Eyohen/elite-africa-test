@@ -103,9 +103,6 @@ export default function AirtimeTab({
             <Form {...form}>
                 <form
                     onSubmit={(e) => {
-                        console.log('Form submit event triggered');
-                        console.log('Form is valid:', form.formState.isValid);
-                        console.log('Form errors:', form.formState.errors);
                         form.handleSubmit(onSubmit)(e);
                     }}
                     className='flex flex-col gap-6 self-stretch items-start w-full'
