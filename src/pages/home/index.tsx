@@ -14,6 +14,7 @@ export default function Home() {
         '🏠 Home component rendered - NEW VERSION WITH WALLET FETCH LOGGING'
     );
     const [biller, setBiller] = useState({ provider: '', package: '' });
+    const [lastProvider, setLastProvider] = useState('');
     const [activeCategory, setActiveCategory] = useState('airtime');
     const [isOpen, setOpen] = useState(false);
     const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
@@ -131,6 +132,7 @@ export default function Home() {
         try {
             // Store payment data and open SDK modal
             console.log('handleBillPayment called with:', dataObj);
+            setLastProvider(biller.provider);
             const payment = await createPayment({
                 amount: dataObj.amount,
                 customerId: dataObj.customerId,
@@ -225,6 +227,7 @@ export default function Home() {
                 biller={biller}
                 network={''}
                 token={''}
+                provider={lastProvider}
             />
 
             {/* Coinley Payment SDK Modal */}

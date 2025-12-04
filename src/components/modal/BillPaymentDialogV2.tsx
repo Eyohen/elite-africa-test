@@ -22,6 +22,7 @@ interface BillPaymentDialogProps {
     biller: { provider: string; package: string };
     network?: string;
     token?: string;
+    provider: string;
 }
 
 export default function BillPaymentDialogV2({
@@ -37,6 +38,7 @@ export default function BillPaymentDialogV2({
     isPending,
     error,
     biller,
+    provider,
 }: BillPaymentDialogProps) {
     const { mutate: generateReceipt } = useGenerateReceipt();
     const { title, status, statusColor } = useMemo(
@@ -86,7 +88,7 @@ export default function BillPaymentDialogV2({
                                 className='absolute right-0 top-0 px-2 py-1.5 rounded-lg border border-indigo-600! text-indigo-600! text-[10px] md:text-xs flex items-center gap-1 cursor-pointer whitespace-nowrap'
                                 onClick={() =>
                                     generateReceipt({
-                                        to: biller.provider!,
+                                        to: provider,
                                         txId: requestReference,
                                         package: biller.package,
                                         customerName:
@@ -162,7 +164,7 @@ export default function BillPaymentDialogV2({
                                         To
                                     </p>
                                     <p className='text-sm font-medium'>
-                                        {biller.provider}
+                                        {provider}
                                     </p>
                                 </div>
 
