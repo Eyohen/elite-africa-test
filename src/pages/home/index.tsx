@@ -41,7 +41,9 @@ export default function Home() {
 
     // Elite Africa public key for API authentication
     const MERCHANT_PUBLIC_KEY = 'pk_6ed51328523d9bc9d8f69e73271342bd';
-    const API_URL = import.meta.env.VITE_COINLEY_API_URL || 'https://talented-mercy-production.up.railway.app';
+    const API_URL =
+        import.meta.env.VITE_COINLEY_API_URL ||
+        'https://talented-mercy-production.up.railway.app';
 
     // Fetch merchant wallet configuration on component mount
     useEffect(() => {
@@ -54,10 +56,7 @@ export default function Home() {
                 });
 
                 // Create PaymentAPI instance with public key (no secret needed)
-                const paymentAPI = new PaymentAPI(
-                    API_URL,
-                    MERCHANT_PUBLIC_KEY
-                );
+                const paymentAPI = new PaymentAPI(API_URL, MERCHANT_PUBLIC_KEY);
 
                 // Use the PaymentAPI to fetch merchant wallets
                 const walletsResponse = await paymentAPI.api.get(
@@ -162,7 +161,7 @@ export default function Home() {
                 setLoading(false);
             } else {
                 // Don't open the modal in test environment
-            setIsPaymentModalOpen(true);
+                setIsPaymentModalOpen(true);
             }
             console.log('Payment modal state set to true');
         } catch (err) {
