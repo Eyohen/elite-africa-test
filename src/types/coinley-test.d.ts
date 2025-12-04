@@ -12,8 +12,7 @@ declare module 'coinley-test' {
     }
 
     export interface EnhancedSimpleCoinleyPaymentProps {
-        apiKey: string;
-        apiSecret: string;
+        publicKey: string;
         apiUrl: string;
         config: CoinleyPaymentConfig;
         onSuccess?: (paymentId: string, transactionHash: string, paymentDetails: any) => void;
@@ -25,7 +24,7 @@ declare module 'coinley-test' {
 
     export class PaymentAPI {
         api: AxiosInstance;
-        constructor(apiUrl: string, apiKey: string, apiSecret: string);
+        constructor(apiUrl: string, publicKey: string);
     }
 
     export const EnhancedSimpleCoinleyPayment: FC<EnhancedSimpleCoinleyPaymentProps>;
