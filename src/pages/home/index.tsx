@@ -8,6 +8,7 @@ import 'coinley-test/dist/style.css';
 import { useCreateCoinleyPayment } from '@/queries/create-payment';
 import { useVerifyCoinleyPayment } from '@/queries/verify-payment';
 import type { CoinleyVerifyPaymentResponse } from '@/types/coinley';
+import { env } from '@/config/env';
 
 export default function Home() {
     console.log(
@@ -143,7 +144,26 @@ export default function Home() {
 
             setPaymentObj({ ...payment, pkg: dataObj.package });
             setPaymentData(dataObj);
+            if (env.appEnv === 'test') {
+                setLoading(true);
+                const data = await verifyPayment({
+                    paymentId: crypto.randomUUID(),
+                    transactionHash: crypto.randomUUID(),
+                    customerId: payment.customerId,
+                    internalCode: payment.internalCode,
+                    package: dataObj.package,
+                    reference: payment.reference,
+                    category: dataObj.category,
+                    provider: dataObj.provider,
+                });
+                setSuccessData(data);
+                setIsSuccess(true);
+                setData(data);
+                setLoading(false);
+            } else {
+                // Don't open the modal in test environment
             setIsPaymentModalOpen(true);
+            }
             console.log('Payment modal state set to true');
         } catch (err) {
             console.error('payment creation failed', err);
