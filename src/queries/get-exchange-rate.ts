@@ -5,7 +5,7 @@ export function useGetExchangeRate() {
     return useQuery({
         queryKey: ['get-exchange-rate'],
         queryFn: getExchangeRate,
-        staleTime: 4 * 60 * 60 * 1000, // 4 hours
+        staleTime: 2 * 60 * 60 * 1000, // 2 hours
         refetchOnWindowFocus: true,
         retry: true,
     });
