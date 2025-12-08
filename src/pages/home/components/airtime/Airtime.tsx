@@ -112,6 +112,7 @@ export default function AirtimeTab({
                     <PaySection
                         disable={!form.formState.isValid}
                         text='airtime'
+                        minAmountNotice='$0.5'
                     />
                 </form>
             </Form>

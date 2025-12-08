@@ -230,7 +230,11 @@ export default function BettingSection({
                         )}
                     />
 
-                    <PaySection disable={isPending || isError} text='payment' />
+                    <PaySection
+                        disable={isPending || isError}
+                        text='payment'
+                        minAmountNotice='$1'
+                    />
                 </form>
             </Form>
         </div>

@@ -298,7 +298,7 @@ export default function ElectricitySection({
                     <PaySection
                         disable={isPending || isError}
                         text='token'
-                        showMinAmount
+                        minAmountNotice='₦2000'
                     />
                 </form>
             </Form>

@@ -19,7 +19,7 @@ interface PaySectionProps {
     text: string;
     disableInput?: boolean;
     swap?: boolean;
-    showMinAmount?: boolean;
+    minAmountNotice?: string;
 }
 
 export default function PaySection({
@@ -27,7 +27,7 @@ export default function PaySection({
     text,
     disableInput = false,
     swap = true,
-    showMinAmount = false,
+    minAmountNotice = '',
 }: PaySectionProps) {
     const { watch, control, setValue } = useFormContext();
     const [dialogOpen, setDialogOpen] = useState(false);
@@ -115,12 +115,14 @@ export default function PaySection({
                         {'USDC'}
                     </span>
                 </div>
-                {showMinAmount && (
-                    <p className='text-[10px] text-gray-500'>MIN: 2000 Naira</p>
+                {minAmountNotice && (
+                    <p className='text-[10px] text-gray-500'>
+                        MIN: {minAmountNotice}
+                    </p>
                 )}
             </div>
         ),
-        [selectedToken, watch('coin'), showMinAmount]
+        [selectedToken, watch('coin'), minAmountNotice]
     );
 
     const NgnCurrency = useMemo(
