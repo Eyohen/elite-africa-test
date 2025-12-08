@@ -60,7 +60,10 @@ export default function PaySection({
                 2
             );
             setConvertedAmount(Math.round(amountInNaira));
-            setValue('convertedAmount', Math.round(amountInNaira));
+            setValue('convertedAmount', Math.round(amountInNaira), {
+                shouldDirty: true,
+                shouldValidate: true,
+            });
         } else {
             // 💱 Swapped: paying NGN, receiving USDT
             // Convert NGN → USDT, then apply fee
@@ -68,7 +71,10 @@ export default function PaySection({
             amountInUsdt = addPlatformFee(amountInUsdt);
             setConvertedAmount(amountInUsdt);
             setValue('currency', Currency.NGN);
-            setValue('convertedAmount', amountInUsdt);
+            setValue('convertedAmount', amountInUsdt, {
+                shouldDirty: true,
+                shouldValidate: true,
+            });
         }
     }, [amount, isSwapped, exchangeRate, isSuccess]);
 
