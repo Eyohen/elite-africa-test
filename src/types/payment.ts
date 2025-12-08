@@ -47,3 +47,28 @@ export type GeneratePaymentReceiptPayload = {
 export type GeneratePaymentReceiptResponse = {
     data: Record<string, unknown>;
 };
+
+export interface CoinleyModalSuccessData {
+    paymentId: string;
+    transactionHash: string;
+    paymentDetails: {
+        id: string;
+        amount: number;
+        totalAmount: number;
+        currency: string; // USDT, USDC
+        network: string; // 'polygon', 'ethereum', etc
+        status: string;
+        expiresAt: string;
+        paymentMethod: string;
+        splitterPaymentId: string;
+        contractAddress: string;
+        merchantWallet: string;
+        coinleyWallet: string;
+        merchantPercentage: number;
+        coinleyPercentage: number;
+        estimatedGas: string;
+        chainId: number;
+        tokenAddress: string;
+        tokenDecimals: number;
+    };
+}
