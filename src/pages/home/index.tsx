@@ -3,13 +3,14 @@ import { useCoinley } from '../../contexts/coinleyContext';
 import { Card, CardContent } from '@/components/ui/card';
 import BuyTabs from './components/BuyTabs';
 import BillPaymentDialogV2 from '@/components/modal/BillPaymentDialogV2';
-import { EnhancedSimpleCoinleyPayment, PaymentAPI } from 'coinley-test';
 import 'coinley-test/dist/style.css';
 import { useCreateCoinleyPayment } from '@/queries/create-payment';
 import { useVerifyCoinleyPayment } from '@/queries/verify-payment';
 import type { CoinleyVerifyPaymentResponse } from '@/types/coinley';
 import { env } from '@/config/env';
 import type { CoinleyModalSuccessData } from '@/types/payment';
+import CoinleyPaymentModal from '@/components/modal/CoinleyPaymentModal';
+import type { PayBillDataV2 } from '@/types/billingitem';
 
 export default function Home() {
     console.log(
@@ -20,13 +21,10 @@ export default function Home() {
     const [activeCategory, setActiveCategory] = useState('airtime');
     const [isOpen, setOpen] = useState(false);
     const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
-    const [paymentData, setPaymentData] = useState<any>(null);
+    const [paymentData, setPaymentData] = useState<PayBillDataV2 | null>(null);
     const [successData, setSuccessData] = useState<
         CoinleyVerifyPaymentResponse['data'] | null
     >(null);
-    const [merchantWallets, setMerchantWallets] = useState<
-        Record<string, string>
-    >({});
     const [paymentObj, setPaymentObj] = useState<any>(null); // backend payment object
     const { mutateAsync: createPayment } = useCreateCoinleyPayment();
     const { mutateAsync: verifyPayment } = useVerifyCoinleyPayment();
@@ -39,85 +37,6 @@ export default function Home() {
         setData,
         setLoading,
     } = useCoinley();
-
-    // Elite Africa public key for API authentication
-    const MERCHANT_PUBLIC_KEY = 'pk_6ed51328523d9bc9d8f69e73271342bd';
-    const API_URL =
-        import.meta.env.VITE_COINLEY_API_URL ||
-        'https://talented-mercy-production.up.railway.app';
-
-    // Fetch merchant wallet configuration on component mount
-    useEffect(() => {
-        const fetchMerchantConfig = async () => {
-            try {
-                console.log('🔄 Fetching merchant wallets...');
-                console.log('Using credentials:', {
-                    apiUrl: API_URL,
-                    publicKey: MERCHANT_PUBLIC_KEY,
-                });
-
-                // Create PaymentAPI instance with public key (no secret needed)
-                const paymentAPI = new PaymentAPI(API_URL, MERCHANT_PUBLIC_KEY);
-
-                // Use the PaymentAPI to fetch merchant wallets
-                const walletsResponse = await paymentAPI.api.get(
-                    '/api/merchants/wallets'
-                );
-                console.log('📦 Raw wallets response:', walletsResponse);
-                console.log('📦 Response data:', walletsResponse.data);
-
-                if (walletsResponse.data && walletsResponse.data.wallets) {
-                    console.log(
-                        '📦 Wallets array:',
-                        walletsResponse.data.wallets
-                    );
-                    // Transform the wallet data from backend format to simple key-value pairs
-                    const walletMap: Record<string, string> = {};
-                    walletsResponse.data.wallets.forEach((wallet: any) => {
-                        console.log('Processing wallet:', wallet);
-                        if (
-                            wallet.walletAddress &&
-                            wallet.walletAddress.trim() !== ''
-                        ) {
-                            walletMap[wallet.networkShortName] =
-                                wallet.walletAddress;
-                        }
-                    });
-
-                    setMerchantWallets(walletMap);
-                    console.log(
-                        '✅ Merchant wallets loaded from backend:',
-                        walletMap
-                    );
-                    console.log(
-                        '✅ Total wallets configured:',
-                        Object.keys(walletMap).length
-                    );
-                } else {
-                    console.warn(
-                        '⚠️ No wallets found in response. Setting empty wallets.'
-                    );
-                    console.warn('Response structure:', {
-                        hasData: !!walletsResponse.data,
-                        hasWallets: walletsResponse.data?.wallets,
-                    });
-                    setMerchantWallets({}); // Empty if no wallets configured
-                }
-            } catch (error) {
-                console.error(
-                    '❌ Failed to fetch merchant wallet config:',
-                    error
-                );
-                if (error instanceof Error) {
-                    console.error('Error message:', error.message);
-                    console.error('Error stack:', error.stack);
-                }
-                setMerchantWallets({}); // Empty on error
-            }
-        };
-
-        fetchMerchantConfig();
-    }, []);
 
     useEffect(() => {
         if (loading || isSuccess) {
@@ -196,7 +115,7 @@ export default function Home() {
                 package: paymentObj.pkg,
                 reference: paymentObj.reference,
                 category: paymentObj.category,
-                provider: paymentData.provider,
+                provider: paymentData!.provider,
                 userWalletAddress: paymentDetails.senderAddress,
                 token: paymentDetails.currency,
                 network: paymentDetails.network,
@@ -255,74 +174,15 @@ export default function Home() {
             />
 
             {/* Coinley Payment SDK Modal */}
-            {(() => {
-                console.log('Rendering SDK check:', {
-                    paymentData,
-                    isPaymentModalOpen,
-                });
-
-                if (!paymentData) return null;
-
-                // For local development, use a dummy callback URL or undefined since localhost URLs are rejected by backend
-                const isLocalhost =
-                    window.location.hostname === 'localhost' ||
-                    window.location.hostname === '127.0.0.1';
-                const callbackUrl = isLocalhost
-                    ? undefined // Don't send callback URL in local development
-                    : `${window.location.origin}/api/webhooks/payments/coinley`;
-
-                const sdkConfig = {
-                    amount: paymentData.amount,
-                    customerEmail: `${paymentData.customerId
-                        .replace(/\+/g, '')
-                        .replace(/\s/g, '')}@elites.africa`,
-                    merchantName: 'Elite Africa',
-                    ...(callbackUrl && { callbackUrl }), // Only include callbackUrl if it's defined
-                    merchantWalletAddresses: merchantWallets,
-                    metadata: {
-                        customerId: paymentData.customerId,
-                        internalCode: paymentData.internalCode,
-                        category: paymentData.category,
-                        provider: paymentData.provider,
-                        billingItemId: paymentData.billingItemId,
-                    },
-                };
-
-                console.log('🔧 SDK Config being passed:');
-                console.log('  - Amount:', sdkConfig.amount);
-                console.log('  - Customer Email:', sdkConfig.customerEmail);
-                console.log('  - Merchant Name:', sdkConfig.merchantName);
-                console.log(
-                    '  - Callback URL:',
-                    sdkConfig.callbackUrl ||
-                        '(not included - localhost development)'
-                );
-                console.log(
-                    '  - Merchant Wallets Count:',
-                    Object.keys(merchantWallets).length
-                );
-                console.log(
-                    '  - Merchant Wallets:',
-                    JSON.stringify(merchantWallets, null, 2)
-                );
-                console.log('  - Metadata:', sdkConfig.metadata);
-                console.log('  - Public Key:', MERCHANT_PUBLIC_KEY);
-                console.log('  - API URL:', API_URL);
-                console.log('  - Is Localhost:', isLocalhost);
-
-                return (
-                    <EnhancedSimpleCoinleyPayment
-                        publicKey={MERCHANT_PUBLIC_KEY}
-                        apiUrl={API_URL}
-                        config={sdkConfig}
-                        onSuccess={handlePaymentSuccess}
-                        onError={handlePaymentError}
-                        onClose={handleCloseModal}
-                        isOpen={isPaymentModalOpen}
-                        theme='light'
-                    />
-                );
-            })()}
+            {isPaymentModalOpen && (
+                <CoinleyPaymentModal
+                    paymentData={paymentData!}
+                    isOpen={isPaymentModalOpen}
+                    setOpen={handleCloseModal}
+                    onSuccess={handlePaymentSuccess}
+                    onError={handlePaymentError}
+                />
+            )}
         </>
     );
 }
