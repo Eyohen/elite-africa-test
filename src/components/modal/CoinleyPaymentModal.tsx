@@ -2,7 +2,7 @@ import type { PayBillDataV2 } from '@/types/billingitem';
 import type { CoinleyModalSuccessData } from '@/types/payment';
 import { EnhancedSimpleCoinleyPayment, PaymentAPI } from 'coinley-test';
 import 'coinley-test/dist/style.css';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 interface CoinleyPaymentModalProps {
     paymentData: PayBillDataV2;
@@ -11,7 +11,10 @@ interface CoinleyPaymentModalProps {
     onSuccess: (data: CoinleyModalSuccessData) => void;
     onError: (error: string) => void;
 }
-
+const MERCHANT_PUBLIC_KEY = 'pk_6ed51328523d9bc9d8f69e73271342bd';
+const API_URL =
+    import.meta.env.VITE_COINLEY_API_URL ||
+    'https://talented-mercy-production.up.railway.app';
 export default function CoinleyPaymentModal({
     paymentData,
     isOpen,
@@ -22,95 +25,69 @@ export default function CoinleyPaymentModal({
     const [merchantWallets, setMerchantWallets] = useState<
         Record<string, string>
     >({});
-    const MERCHANT_PUBLIC_KEY = 'pk_6ed51328523d9bc9d8f69e73271342bd';
-    const API_URL =
-        import.meta.env.VITE_COINLEY_API_URL ||
-        'https://talented-mercy-production.up.railway.app';
+
+    const fetchMerchantWallets = useCallback(async () => {
+        try {
+            // Create PaymentAPI instance with public key (no secret needed)
+            const paymentAPI = new PaymentAPI(API_URL, MERCHANT_PUBLIC_KEY);
+
+            // Use the PaymentAPI to fetch merchant wallets
+            const { data } = await paymentAPI.api.get('/api/merchants/wallets');
+            const wallets = data?.wallets ?? [];
+            console.log('wallets:', wallets);
+
+            const walletMap: Record<string, string> = {};
+            wallets.forEach((wallet: any) => {
+                if (
+                    wallet.walletAddress &&
+                    wallet.walletAddress.trim() !== ''
+                ) {
+                    walletMap[wallet.networkShortName] = wallet.walletAddress;
+                }
+            });
+
+            setMerchantWallets({});
+        } catch (error) {
+            console.error('❌ Failed to fetch merchant wallet config:', error);
+            if (error instanceof Error) {
+                console.error('Error message:', error.message);
+                console.error('Error stack:', error.stack);
+            }
+            setMerchantWallets({}); // Empty on error
+        }
+    }, []);
 
     useEffect(() => {
-        const fetchMerchantConfig = async () => {
-            try {
-                console.log('🔄 Fetching merchant wallets...');
+        fetchMerchantWallets();
+    }, [fetchMerchantWallets]);
 
-                // Create PaymentAPI instance with public key (no secret needed)
-                const paymentAPI = new PaymentAPI(API_URL, MERCHANT_PUBLIC_KEY);
+    // const callbackUrl = useMemo(() => {
+    //     const isLocalhost =
+    //         window.location.hostname === 'localhost' ||
+    //         window.location.hostname === '127.0.0.1';
 
-                // Use the PaymentAPI to fetch merchant wallets
-                const walletsResponse = await paymentAPI.api.get(
-                    '/api/merchants/wallets'
-                );
-
-                if (walletsResponse.data && walletsResponse.data.wallets) {
-                    console.log(
-                        '📦 Wallets array:',
-                        walletsResponse.data.wallets
-                    );
-                    // Transform the wallet data from backend format to simple key-value pairs
-                    const walletMap: Record<string, string> = {};
-                    walletsResponse.data.wallets.forEach((wallet: any) => {
-                        console.log('Processing wallet:', wallet);
-                        if (
-                            wallet.walletAddress &&
-                            wallet.walletAddress.trim() !== ''
-                        ) {
-                            walletMap[wallet.networkShortName] =
-                                wallet.walletAddress;
-                        }
-                    });
-
-                    setMerchantWallets(walletMap);
-                    console.log(
-                        '✅ Merchant wallets loaded from backend:',
-                        walletMap
-                    );
-                } else {
-                    console.warn(
-                        '⚠️ No wallets found in response. Setting empty wallets.'
-                    );
-                    console.warn('Response structure:', {
-                        hasData: !!walletsResponse.data,
-                        hasWallets: walletsResponse.data?.wallets,
-                    });
-                    setMerchantWallets({}); // Empty if no wallets configured
-                }
-            } catch (error) {
-                console.error(
-                    '❌ Failed to fetch merchant wallet config:',
-                    error
-                );
-                if (error instanceof Error) {
-                    console.error('Error message:', error.message);
-                    console.error('Error stack:', error.stack);
-                }
-                setMerchantWallets({}); // Empty on error
-            }
-        };
-
-        fetchMerchantConfig();
-    }, []);
-    const isLocalhost =
-        window.location.hostname === 'localhost' ||
-        window.location.hostname === '127.0.0.1';
-    const callbackUrl = isLocalhost
-        ? undefined // Don't send callback URL in local development
-        : `${window.location.origin}/api/webhooks/payments/coinley`;
-
-    const sdkConfig = {
-        amount: paymentData.amount,
-        customerEmail: `${paymentData.customerId
+    //     return isLocalhost
+    //         ? undefined
+    //         : `${window.location.origin}/api/webhooks/payments/coinley`;
+    // }, []);
+    const sdkConfig = useMemo(() => {
+        const customerEmail = `${paymentData.customerId
             .replace(/\+/g, '')
-            .replace(/\s/g, '')}@elites.africa`,
-        merchantName: 'Elite Africa',
-        ...(callbackUrl && { callbackUrl }), // Only include callbackUrl if it's defined
-        merchantWalletAddresses: merchantWallets,
-        metadata: {
-            customerId: paymentData.customerId,
-            internalCode: paymentData.internalCode,
-            category: paymentData.category,
-            provider: paymentData.provider,
-            billingItemId: paymentData.billingItemId,
-        },
-    };
+            .replace(/\s/g, '')}@elites.africa`;
+        return {
+            amount: paymentData.amount,
+            customerEmail,
+            merchantName: 'Elite Africa',
+            merchantWalletAddresses: merchantWallets,
+            metadata: {
+                customerId: paymentData.customerId,
+                internalCode: paymentData.internalCode,
+                category: paymentData.category,
+                provider: paymentData.provider,
+                billingItemId: paymentData.billingItemId,
+            },
+        };
+    }, [merchantWallets, paymentData]);
 
     return (
         <EnhancedSimpleCoinleyPayment
