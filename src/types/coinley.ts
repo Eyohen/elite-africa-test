@@ -75,6 +75,8 @@ export type CoinleyVerifyPaymentRequest = {
     category: Category;
     package?: string; //prepaid or postpaid for electricty
     provider?: Providers;
+    userWalletAddress?: string;
+    token?: string;
 };
 
 export type CoinleyNetwork = {

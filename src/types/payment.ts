@@ -70,5 +70,6 @@ export interface CoinleyModalSuccessData {
         chainId: number;
         tokenAddress: string;
         tokenDecimals: number;
+        senderAddress?: string;
     };
 }

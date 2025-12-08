@@ -1,4 +1,5 @@
 declare module 'coinley-test' {
+    import type { CoinleyModalSuccessData } from './payment';
     import { FC } from 'react';
     import { AxiosInstance } from 'axios';
 
@@ -15,7 +16,7 @@ declare module 'coinley-test' {
         publicKey: string;
         apiUrl: string;
         config: CoinleyPaymentConfig;
-        onSuccess?: (paymentId: string, transactionHash: string, paymentDetails: any) => void;
+        onSuccess?: (paymentId: CoinleyModalSuccessData) => void;
         onError?: (error: string) => void;
         onClose?: () => void;
         isOpen: boolean;
