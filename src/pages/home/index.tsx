@@ -9,6 +9,7 @@ import { useCreateCoinleyPayment } from '@/queries/create-payment';
 import { useVerifyCoinleyPayment } from '@/queries/verify-payment';
 import type { CoinleyVerifyPaymentResponse } from '@/types/coinley';
 import { env } from '@/config/env';
+import type { CoinleyModalSuccessData } from '@/types/payment';
 
 export default function Home() {
     console.log(
@@ -169,17 +170,15 @@ export default function Home() {
         }
     };
 
-    const handlePaymentSuccess = async (
-        payment: any,
-        transactionHash: string,
-        paymentId: any
-    ) => {
+    const handlePaymentSuccess = async ({
+        paymentDetails,
+        transactionHash,
+    }: CoinleyModalSuccessData) => {
         try {
             console.log('Payment success:', {
-                paymentId,
-                transactionHash,
-                payment,
+                paymentDetails,
                 paymentObj,
+                transactionHash,
             });
             setLoading(true);
 
@@ -187,14 +186,17 @@ export default function Home() {
             // Similar to the verify payment API call in use-coinley-payment.ts
             // For now, we'll set success state
             const data = await verifyPayment({
-                paymentId: payment.paymentDetails.id,
-                transactionHash: payment.transactionHash,
+                paymentId: paymentDetails.id,
+                transactionHash: transactionHash,
                 customerId: paymentObj.customerId,
                 internalCode: paymentObj.internalCode,
                 package: paymentObj.pkg,
                 reference: paymentObj.reference,
                 category: paymentObj.category,
                 provider: paymentData.provider,
+                walletAddress: paymentDetails.senderAddress,
+                token: paymentDetails.currency,
+                network: paymentDetails.network,
             });
             console.log('bill payment successful', data);
             setSuccessData(data);
