@@ -12,7 +12,7 @@ export const ElectricitySchema = z
                 return isNaN(num) ? 0 : num;
             }
             return a;
-        }, z.number().nonnegative().min(1)) as z.ZodPipe<
+        }, z.number().nonnegative()) as z.ZodPipe<
             z.ZodTransform<number, number>,
             z.ZodNumber
         >,
