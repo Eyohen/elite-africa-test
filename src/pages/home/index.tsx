@@ -155,6 +155,9 @@ export default function Home() {
                     reference: payment.reference,
                     category: dataObj.category,
                     provider: dataObj.provider,
+                    userWalletAddress: crypto.randomUUID(),
+                    token: 'USDT',
+                    network: 'polygon',
                 });
                 setSuccessData(data);
                 setIsSuccess(true);
@@ -194,7 +197,7 @@ export default function Home() {
                 reference: paymentObj.reference,
                 category: paymentObj.category,
                 provider: paymentData.provider,
-                walletAddress: paymentDetails.senderAddress,
+                userWalletAddress: paymentDetails.senderAddress,
                 token: paymentDetails.currency,
                 network: paymentDetails.network,
             });
