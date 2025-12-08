@@ -13,9 +13,6 @@ import CoinleyPaymentModal from '@/components/modal/CoinleyPaymentModal';
 import type { PayBillDataV2 } from '@/types/billingitem';
 
 export default function Home() {
-    console.log(
-        '🏠 Home component rendered - NEW VERSION WITH WALLET FETCH LOGGING'
-    );
     const [biller, setBiller] = useState({ provider: '', package: '' });
     const [lastProvider, setLastProvider] = useState('');
     const [activeCategory, setActiveCategory] = useState('airtime');

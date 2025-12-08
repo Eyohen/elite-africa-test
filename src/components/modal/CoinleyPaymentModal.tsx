@@ -19,7 +19,6 @@ export default function CoinleyPaymentModal({
     onSuccess,
     onError,
 }: CoinleyPaymentModalProps) {
-    console.log('paymentData', paymentData);
     const [merchantWallets, setMerchantWallets] = useState<
         Record<string, string>
     >({});
@@ -32,10 +31,6 @@ export default function CoinleyPaymentModal({
         const fetchMerchantConfig = async () => {
             try {
                 console.log('🔄 Fetching merchant wallets...');
-                console.log('Using credentials:', {
-                    apiUrl: API_URL,
-                    publicKey: MERCHANT_PUBLIC_KEY,
-                });
 
                 // Create PaymentAPI instance with public key (no secret needed)
                 const paymentAPI = new PaymentAPI(API_URL, MERCHANT_PUBLIC_KEY);
@@ -44,8 +39,6 @@ export default function CoinleyPaymentModal({
                 const walletsResponse = await paymentAPI.api.get(
                     '/api/merchants/wallets'
                 );
-                console.log('📦 Raw wallets response:', walletsResponse);
-                console.log('📦 Response data:', walletsResponse.data);
 
                 if (walletsResponse.data && walletsResponse.data.wallets) {
                     console.log(
@@ -69,10 +62,6 @@ export default function CoinleyPaymentModal({
                     console.log(
                         '✅ Merchant wallets loaded from backend:',
                         walletMap
-                    );
-                    console.log(
-                        '✅ Total wallets configured:',
-                        Object.keys(walletMap).length
                     );
                 } else {
                     console.warn(

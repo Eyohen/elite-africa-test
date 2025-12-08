@@ -73,18 +73,6 @@ export default function AirtimeTab({
             throw new Error('convertedAmount cannot be zero');
         }
 
-        console.log('Calling handleBillPayment with:', {
-            customerId: data.phone,
-            amount:
-                data.currency === Currency.USDT
-                    ? data.amount
-                    : data.convertedAmount,
-            internalCode: item.internalCode,
-            provider: item.provider.name,
-            billingItemId: item.id,
-            category: Category.AIRTIME,
-        });
-
         handleBillPayment({
             customerId: data.phone,
             amount:
