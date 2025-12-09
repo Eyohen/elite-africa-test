@@ -98,9 +98,9 @@ export default function AirtimeTab({
                     <NetworkPhoneNumber form={form} />
 
                     <PaySection
-                        disable={!form.formState.isValid}
                         text='airtime'
                         minAmountNotice='$0.5'
+                        disable={false}
                     />
                 </form>
             </Form>
