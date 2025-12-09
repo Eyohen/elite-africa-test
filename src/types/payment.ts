@@ -73,3 +73,44 @@ export interface CoinleyModalSuccessData {
         senderAddress?: string;
     };
 }
+
+export type GetBanksResponse = {
+    statusCode: number;
+    message: string;
+    data: {
+        bankCode: string;
+        bankName: string;
+    };
+};
+
+export type ValidateAccountNumberResponse = {
+    statusCode: number;
+    message: string;
+    data: {
+        accountName: string;
+        accountNumber: string;
+        bankCode: string;
+        fees: number | null;
+    };
+};
+
+export type TransferNairaResponse = {
+    statusCode: number;
+    message: string;
+    data: {
+        reference: string;
+        amount: number;
+    };
+};
+
+export type ValidateAccountNumberPayload = {
+    accountNumber: string;
+    bankCode: string;
+};
+
+export type TransferNairaPayload = {
+    amount: number;
+    accountNumber: string;
+    bankCode: string;
+    accountName: string;
+};
