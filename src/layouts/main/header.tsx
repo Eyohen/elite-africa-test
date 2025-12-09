@@ -7,6 +7,7 @@ export default function Header() {
     const [activeTab, setActiveTab] = useState('/pay-bills');
     const navs = [
         { name: 'Pay bills', href: '/' },
+        { name: 'About', href: '/about' },
         // { name: 'History', href: '/history' }, // Temporarily hidden - page not functional
     ];
 
