@@ -12,14 +12,11 @@ import {
 import { useEffect } from 'react';
 import { detectNetwork } from '@/helpers/detectPhoneNetwork';
 import { NetworkProvider } from '@/types';
-import type { UseFormReturn } from 'react-hook-form';
+import { useFormContext } from 'react-hook-form';
 import type { AirtimeForm } from '@/pages/home/components/airtime/airtime.schema';
 
-interface NetworkPhoneNumberProps {
-    form: UseFormReturn<AirtimeForm>;
-}
-
-export default function NetworkPhoneNumber({ form }: NetworkPhoneNumberProps) {
+export default function NetworkPhoneNumber() {
+    const form = useFormContext<AirtimeForm>();
     const phone = form.watch('phone');
     const errors = form.formState.errors;
 

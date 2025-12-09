@@ -132,7 +132,7 @@ export default function DataTab({
                     onSubmit={handleSubmit(onSubmit)}
                     className='flex flex-col gap-6 self-stretch items-start w-full'
                 >
-                    <NetworkPhoneNumber form={form} />
+                    <NetworkPhoneNumber />
                     <FormField
                         control={form.control}
                         name='planId'

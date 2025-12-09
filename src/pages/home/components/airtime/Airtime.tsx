@@ -95,7 +95,7 @@ export default function AirtimeTab({
                     }}
                     className='flex flex-col gap-6 self-stretch items-start w-full'
                 >
-                    <NetworkPhoneNumber form={form} />
+                    <NetworkPhoneNumber />
 
                     <PaySection
                         text='airtime'
