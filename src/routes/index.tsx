@@ -5,6 +5,7 @@ import { Route, Routes } from 'react-router';
 
 const History = lazy(() => import('@/pages/history'));
 const About = lazy(() => import('@/pages/about'));
+const Transfer = lazy(() => import('@/pages/transfer'));
 export default function AppRoutes() {
     return (
         <Suspense fallback={<div>Loading...</div>}>
@@ -13,6 +14,7 @@ export default function AppRoutes() {
                     <Route index element={<Home />} />
                     <Route path='history' element={<History />} />
                     <Route path='about' element={<About />} />
+                    <Route path='transfer' element={<Transfer />} />
                 </Route>
             </Routes>
         </Suspense>

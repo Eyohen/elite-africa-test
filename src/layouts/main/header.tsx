@@ -7,6 +7,7 @@ export default function Header() {
     const [activeTab, setActiveTab] = useState('/pay-bills');
     const navs = [
         { name: 'Pay bills', href: '/' },
+        { name: 'Transfer', href: '/transfer' },
         { name: 'About', href: '/about' },
         // { name: 'History', href: '/history' }, // Temporarily hidden - page not functional
     ];
@@ -15,7 +16,6 @@ export default function Header() {
         if (pathname) {
             setActiveTab(pathname);
         }
-        
     }, []);
 
     return (
@@ -44,8 +44,10 @@ export default function Header() {
                         href={href}
                         className={cn(
                             'px-4 py-2 rounded-lg border border-neutral-200 text-neutral-400 text-sm font-medium bg-white cursor-pointer',
-                            activeTab === href && 'bg-blue-600 text-white font-bold'
-                        )}>
+                            activeTab === href &&
+                                'bg-blue-600 text-white font-bold'
+                        )}
+                    >
                         {name}
                     </a>
                 ))}
