@@ -1,6 +1,6 @@
 import { SUPPORTED_NETWORKS } from '@/constants';
 import BillInput from './Input';
-import { FormControl, FormField, FormItem, FormMessage } from './ui/form';
+import { FormControl, FormField, FormItem } from './ui/form';
 import { Label } from './ui/label';
 import {
     Select,
@@ -12,13 +12,16 @@ import {
 import { useEffect } from 'react';
 import { detectNetwork } from '@/helpers/detectPhoneNetwork';
 import { NetworkProvider } from '@/types';
+import type { UseFormReturn } from 'react-hook-form';
+import type { AirtimeForm } from '@/pages/home/components/airtime/airtime.schema';
 
 interface NetworkPhoneNumberProps {
-    form: any;
+    form: UseFormReturn<AirtimeForm>;
 }
 
 export default function NetworkPhoneNumber({ form }: NetworkPhoneNumberProps) {
     const phone = form.watch('phone');
+    const errors = form.formState.errors;
 
     useEffect(() => {
         const provider = detectNetwork(phone);
@@ -124,7 +127,6 @@ export default function NetworkPhoneNumber({ form }: NetworkPhoneNumberProps) {
                                             </SelectItem>
                                         </SelectContent>
                                     </Select>
-                                    <FormMessage />
                                 </FormItem>
                             );
                         }}
@@ -160,12 +162,16 @@ export default function NetworkPhoneNumber({ form }: NetworkPhoneNumberProps) {
                                         />
                                     </div>
                                 </FormControl>
-                                <FormMessage />
                             </FormItem>
                         )}
                     />
                 </div>
             </div>
+            {(errors.phone || errors.network) && (
+                <div className='text-red-500 text-sm'>
+                    {errors.phone?.message ?? errors.network?.message}
+                </div>
+            )}
         </div>
     );
 }
