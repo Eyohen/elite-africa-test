@@ -44,7 +44,7 @@ export const AirtimeFormSchema = z.object({
             return isNaN(num) ? 0 : num;
         }
         return a;
-    }, z.number().nonnegative().min(minimumAmount)) as z.ZodPipe<
+    }, z.number().nonnegative().min(minimumAmount, { message: 'Too small: expected amount to be >= $0.5' })) as z.ZodPipe<
         z.ZodTransform<number, number>,
         z.ZodNumber
     >,
