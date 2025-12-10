@@ -1,6 +1,6 @@
 import { env } from '@/config/env';
 import { useGetExchangeRate } from '@/queries/get-exchange-rate';
-import { ArrowUpDown, ChevronDown } from 'lucide-react';
+import { ArrowUpDown } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { Currency } from '@/types';
@@ -20,11 +20,14 @@ interface PaySectionProps {
 
 const UsdtCurrency = () => (
     <div className='flex flex-col items-end gap-1'>
-        <div className='bg-white flex gap-2 items-center py-1 pr-1.5 pl-1 rounded-[100px] border border-gray-100'>
-            <img src='/icons/usdt.svg' alt='usdt' width={30} height={30} />
-            <span className='font-medium leading-snug'>{'USDT'}</span>
-            <ChevronDown className='text-gray-400 text-sm h-5 w-5' />
+        <div className='bg-white flex gap-1 items-center py-1 pr-1.5 pl-1 rounded-[100px] border border-gray-100'>
+            <img src='/icons/usdt.svg' alt='usdt' width={20} height={20} />
+            <span className='font-medium leading-snug text-xs'>{'USDT'}</span>
+            /
+            <img src='/icons/usdc.svg' alt='usdc' width={20} height={20} />
+            <span className='text-xs font-medium leading-snug'>USDC</span>
         </div>
+        <p className='text-[10px] text-gray-500'>MIN: $10</p>
     </div>
 );
 
