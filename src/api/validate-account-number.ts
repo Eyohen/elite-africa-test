@@ -8,7 +8,7 @@ import type {
 export async function validateAccountNumber(
     data: ValidateAccountNumberPayload
 ): Promise<ValidateAccountNumberResponse['data']> {
-    const res = await fetch(`${URL}/api/v2/payments/banks/validate`, {
+    const res = await fetch(`${URL}/api/v1/payments/banks/validate`, {
         method: 'POST',
         body: JSON.stringify(data),
         headers: {

@@ -8,7 +8,7 @@ import type {
 export async function transferNaira(
     data: TransferNairaPayload
 ): Promise<TransferNairaResponse['data']> {
-    const res = await fetch(`${URL}/api/v2/payments/transfer`, {
+    const res = await fetch(`${URL}/api/v1/payments/transfer`, {
         method: 'POST',
         body: JSON.stringify(data),
         headers: {
