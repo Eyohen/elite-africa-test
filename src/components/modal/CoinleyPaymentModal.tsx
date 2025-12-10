@@ -1,11 +1,11 @@
-import type { PayBillDataV2 } from '@/types/billingitem';
+import type { CoinleyModalProps } from '@/types/coinley';
 import type { CoinleyModalSuccessData } from '@/types/payment';
 import { EnhancedSimpleCoinleyPayment, PaymentAPI } from 'coinley-test';
 import 'coinley-test/dist/style.css';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 interface CoinleyPaymentModalProps {
-    paymentData: PayBillDataV2;
+    paymentData: CoinleyModalProps;
     isOpen: boolean;
     setOpen: () => void;
     onSuccess: (data: CoinleyModalSuccessData) => void;
@@ -61,31 +61,13 @@ export default function CoinleyPaymentModal({
         fetchMerchantWallets();
     }, [fetchMerchantWallets]);
 
-    // const callbackUrl = useMemo(() => {
-    //     const isLocalhost =
-    //         window.location.hostname === 'localhost' ||
-    //         window.location.hostname === '127.0.0.1';
-
-    //     return isLocalhost
-    //         ? undefined
-    //         : `${window.location.origin}/api/webhooks/payments/coinley`;
-    // }, []);
     const sdkConfig = useMemo(() => {
-        const customerEmail = `${paymentData.customerId
-            .replace(/\+/g, '')
-            .replace(/\s/g, '')}@elites.africa`;
         return {
             amount: paymentData.amount,
-            customerEmail,
+            customerEmail: 'falabs@elites.africa',
             merchantName: 'Elite Africa',
             merchantWalletAddresses: merchantWallets,
-            metadata: {
-                customerId: paymentData.customerId,
-                internalCode: paymentData.internalCode,
-                category: paymentData.category,
-                provider: paymentData.provider,
-                billingItemId: paymentData.billingItemId,
-            },
+            metadata: paymentData.metadata,
         };
     }, [merchantWallets, paymentData]);
 
