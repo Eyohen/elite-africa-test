@@ -1,6 +1,9 @@
 import { z } from 'zod';
 import { Coin, Currency } from '@/types';
+import { env } from '@/config/env';
 
+const minimumAmount =
+    env.appEnv === 'test' || env.appEnv === 'staging' ? 0.007 : 1;
 export const TransferFormSchema = z.object({
     bank: z.string().min(5, { message: 'Bank name is required' }),
     accountNumber: z
@@ -12,7 +15,7 @@ export const TransferFormSchema = z.object({
             return isNaN(num) ? 0 : num;
         }
         return a;
-    }, z.number().nonnegative().min(0.1)) as z.ZodPipe<
+    }, z.number().nonnegative().min(minimumAmount)) as z.ZodPipe<
         z.ZodTransform<number, number>,
         z.ZodNumber
     >,
