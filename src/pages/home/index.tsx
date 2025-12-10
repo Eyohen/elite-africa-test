@@ -6,7 +6,10 @@ import BillPaymentDialogV2 from '@/components/modal/BillPaymentDialogV2';
 import 'coinley-test/dist/style.css';
 import { useCreateCoinleyPayment } from '@/queries/create-payment';
 import { useVerifyCoinleyPayment } from '@/queries/verify-payment';
-import type { CoinleyVerifyPaymentResponse } from '@/types/coinley';
+import type {
+    CoinleyModalProps,
+    CoinleyVerifyPaymentResponse,
+} from '@/types/coinley';
 import { env } from '@/config/env';
 import type { CoinleyModalSuccessData } from '@/types/payment';
 import CoinleyPaymentModal from '@/components/modal/CoinleyPaymentModal';
@@ -18,7 +21,8 @@ export default function Home() {
     const [activeCategory, setActiveCategory] = useState('airtime');
     const [isOpen, setOpen] = useState(false);
     const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
-    const [paymentData, setPaymentData] = useState<PayBillDataV2 | null>(null);
+    const [coinleyPaymentData, setCoinleyPaymentData] =
+        useState<CoinleyModalProps | null>(null);
     const [successData, setSuccessData] = useState<
         CoinleyVerifyPaymentResponse['data'] | null
     >(null);
@@ -45,7 +49,7 @@ export default function Home() {
         }
     }, [loading, isSuccess]);
 
-    const handleBillPayment = async (dataObj: any) => {
+    const handleBillPayment = async (dataObj: PayBillDataV2) => {
         try {
             // Store payment data and open SDK modal
             console.log('handleBillPayment called with:', dataObj);
@@ -59,7 +63,10 @@ export default function Home() {
             });
 
             setPaymentObj({ ...payment, pkg: dataObj.package });
-            setPaymentData(dataObj);
+            setCoinleyPaymentData({
+                amount: dataObj.amount,
+                metadata: dataObj,
+            });
             if (env.appEnv === 'test') {
                 setLoading(true);
                 const data = await verifyPayment({
@@ -112,7 +119,7 @@ export default function Home() {
                 package: paymentObj.pkg,
                 reference: paymentObj.reference,
                 category: paymentObj.category,
-                provider: paymentData!.provider,
+                provider: coinleyPaymentData?.metadata?.provider,
                 userWalletAddress: paymentDetails.senderAddress,
                 token: paymentDetails.currency,
                 network: paymentDetails.network,
@@ -173,7 +180,7 @@ export default function Home() {
             {/* Coinley Payment SDK Modal */}
             {isPaymentModalOpen && (
                 <CoinleyPaymentModal
-                    paymentData={paymentData!}
+                    paymentData={coinleyPaymentData!}
                     isOpen={isPaymentModalOpen}
                     setOpen={handleCloseModal}
                     onSuccess={handlePaymentSuccess}
