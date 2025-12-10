@@ -30,6 +30,7 @@ import { useGetBanks } from '@/queries/get-banks';
 import { useTransferNaira } from '@/queries/transfer-naira';
 import { toast } from 'sonner';
 import { LoaderTree } from '@/components/icons/loader';
+import TransferSuccessfulModal from './components/TransferSuccessfulModal';
 
 const defaultCoinleyModalData = {
     amount: 0,
@@ -40,6 +41,9 @@ const defaultCoinleyModalData = {
     },
 };
 export default function TransferPage() {
+    const [token, setToken] = useState('');
+    const [network, setNetwork] = useState('');
+    const [isEliteModalOpen, setIsEliteModalOpen] = useState(false);
     const [isPaymentModalOpen, setIsPaymentModalOpen] = useState(false);
     const [coinleyModalData, setCoinleyModalData] = useState<CoinleyModalProps>(
         defaultCoinleyModalData
@@ -63,13 +67,17 @@ export default function TransferPage() {
     useEffect(() => {
         if (transferQueryData.isSuccess) {
             setIsPaymentModalOpen(false);
-            setCoinleyModalData(defaultCoinleyModalData);
-            form.reset();
-            transferQueryData.reset();
-            validateAccountNumberQueryData.reset();
+            setIsEliteModalOpen(true);
         }
     }, [transferQueryData.isSuccess]);
 
+    const handleEliteModalClose = (open: boolean) => {
+        setIsEliteModalOpen(!open);
+        setCoinleyModalData(defaultCoinleyModalData);
+        form.reset();
+        transferQueryData.reset();
+        validateAccountNumberQueryData.reset();
+    };
     const onSubmit = (data: TransferForm) => {
         console.log('Form submitted with data:', data);
         if (
@@ -109,7 +117,8 @@ export default function TransferPage() {
             paymentDetails,
             transactionHash,
         });
-
+        setToken(paymentDetails.currency);
+        setNetwork(paymentDetails.network);
         transfer({
             amount: coinleyModalData.amount,
             accountNumber: coinleyModalData.metadata!.accountNumber,
@@ -277,6 +286,37 @@ export default function TransferPage() {
                     setOpen={handleCloseModal}
                     onSuccess={handlePaymentSuccess}
                     onError={handlePaymentError}
+                />
+            )}
+
+            {!transferQueryData.isIdle && (
+                <TransferSuccessfulModal
+                    open={isEliteModalOpen}
+                    setOpen={handleEliteModalClose}
+                    {...(transferQueryData.status === 'success'
+                        ? {
+                              status: 'success' as const,
+                              data: {
+                                  amount: coinleyModalData.amount,
+                                  amountInNaira: form.watch('convertedAmount'),
+                                  bank: coinleyModalData.metadata!.bank,
+                                  reference: transferQueryData.data.reference,
+                                  accountNumber:
+                                      coinleyModalData.metadata!.accountNumber,
+                                  accountName:
+                                      coinleyModalData.metadata!.accountName,
+                                  network,
+                                  token,
+                              },
+                          }
+                        : transferQueryData.status === 'error'
+                        ? {
+                              status: 'error' as const,
+                              data: { error: '' },
+                          }
+                        : {
+                              status: 'pending' as const,
+                          })}
                 />
             )}
         </>
