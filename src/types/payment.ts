@@ -80,7 +80,7 @@ export type GetBanksResponse = {
     data: {
         bankCode: string;
         bankName: string;
-    };
+    }[];
 };
 
 export type ValidateAccountNumberResponse = {

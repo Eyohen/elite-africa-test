@@ -98,3 +98,9 @@ export type CoinleyToken = {
     logo: string;
     isStablecoin: boolean;
 };
+
+export type CoinleyModalProps = {
+    amount: number;
+    email?: string;
+    metadata?: Record<string, any>;
+};
