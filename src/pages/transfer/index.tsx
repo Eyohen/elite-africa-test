@@ -21,7 +21,7 @@ import {
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Check, ShieldCheck } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 import CoinleyPaymentModal from '@/components/modal/CoinleyPaymentModal';
 import type { CoinleyModalSuccessData } from '@/types/payment';
 import type { CoinleyModalProps } from '@/types/coinley';
@@ -36,8 +36,9 @@ const defaultCoinleyModalData = {
     amount: 0,
     metadata: {
         accountNumber: '',
-        bank: '',
+        bankName: '',
         accountName: '',
+        bankCode: '',
     },
 };
 export default function TransferPage() {
@@ -78,6 +79,13 @@ export default function TransferPage() {
         transferQueryData.reset();
         validateAccountNumberQueryData.reset();
     };
+    const bankCode = form.watch('bank');
+    const bankName = useMemo(() => {
+        if (bankCode && getBankQueryData.isSuccess) {
+            return getBankQueryData.data.find((b) => b.bankCode === bankCode)
+                ?.bankName;
+        }
+    }, [bankCode, getBankQueryData.isSuccess]);
     const onSubmit = (data: TransferForm) => {
         console.log('Form submitted with data:', data);
         if (
@@ -102,7 +110,8 @@ export default function TransferPage() {
                     : data.convertedAmount,
             metadata: {
                 accountNumber: data.accountNumber,
-                bank: data.bank,
+                bankName: bankName,
+                bankCode: bankCode,
                 accountName: validateAccountNumberQueryData.data.accountName,
             },
         });
@@ -122,7 +131,7 @@ export default function TransferPage() {
         transfer({
             amount: coinleyModalData.amount,
             accountNumber: coinleyModalData.metadata!.accountNumber,
-            bankCode: coinleyModalData.metadata!.bank,
+            bankCode: bankCode,
             accountName: validateAccountNumberQueryData.data!.accountName,
         });
     };
