@@ -7,6 +7,8 @@ import {
     DialogTitle,
 } from '@/components/ui/dialog';
 import { Loader2, X } from 'lucide-react';
+import { useMemo } from 'react';
+import { getPaymentStatusData } from '../helpers/getPaymentStatus';
 interface BaseProps {
     open: boolean;
     setOpen: (open: boolean) => void;
@@ -44,7 +46,9 @@ export default function TransferSuccessfulModal({
     data,
 }: TransferSuccessfulModalProps) {
     //const { mutate: generateReceipt } = useGenerateReceipt();
-
+    const statusData = useMemo(getPaymentStatusData.bind(null, status), [
+        status,
+    ]);
     return (
         <Dialog open={open} onOpenChange={setOpen}>
             <DialogContent
@@ -56,8 +60,7 @@ export default function TransferSuccessfulModal({
                 <div className='w-full flex justify-between items-center self-stretch  py-1.5'>
                     <DialogHeader>
                         <DialogTitle className='text-xl font-medium text-black'>
-                            Transfer{' '}
-                            {status === 'success' ? 'Successful' : 'Pending'}
+                            {statusData.title}
                         </DialogTitle>
                     </DialogHeader>
                     <DialogClose asChild>
@@ -73,10 +76,10 @@ export default function TransferSuccessfulModal({
                         {/* Amount + Download receipt */}
                         <div className='flex flex-col gap-2 relative'>
                             <p className='text-zinc-500 text-xs font-medium'>
-                                Amount Paid
+                                Amount Sent
                             </p>
                             <p className='text-2xl md:text-4xl font-bold'>
-                                ₦{data.amount}
+                                ₦{data.amountInNaira}
                             </p>
 
                             <button
@@ -126,20 +129,26 @@ export default function TransferSuccessfulModal({
                                         Status
                                     </p>
                                     <p
-                                        className={`text-xs font-gilroy-regular text-${
-                                            status === 'success'
-                                                ? 'green-500'
-                                                : 'yellow-500'
-                                        }`}
+                                        className={`text-md font-gilroy-regular text-${statusData.statusColor}`}
                                     >
                                         {status}
                                     </p>
                                 </div>
 
-                                {/* To */}
+                                {/* Recipient Name */}
                                 <div className='flex justify-between items-center'>
                                     <p className='text-zinc-500 text-[13px]'>
-                                        To
+                                        Recipient Name
+                                    </p>
+                                    <p className='text-sm font-medium'>
+                                        {data.accountName}
+                                    </p>
+                                </div>
+
+                                {/* Recipient Bank */}
+                                <div className='flex justify-between items-center'>
+                                    <p className='text-zinc-500 text-[13px]'>
+                                        Recipient Bank
                                     </p>
                                     <p className='text-sm font-medium'>
                                         {data.bank}
@@ -212,11 +221,11 @@ export default function TransferSuccessfulModal({
                         <Loader2 className='w-20 h-20 animate-spin text-blue-500' />
                     </div>
                 )}
-                {/* {error && (
-          <div className="flex justify-center items-center w-full min-h-100">
-            <p className="text-red-500 text-center">{error}</p>
-          </div>
-        )} */}
+                {status === 'error' && (
+                    <div className='flex justify-center items-center w-full min-h-100'>
+                        <p className='text-red-500 text-center'>{data.error}</p>
+                    </div>
+                )}
             </DialogContent>
         </Dialog>
     );
