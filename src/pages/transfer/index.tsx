@@ -31,6 +31,7 @@ import { useTransferNaira } from '@/queries/transfer-naira';
 import { toast } from 'sonner';
 import { LoaderTree } from '@/components/icons/loader';
 import TransferSuccessfulModal from './components/TransferSuccessfulModal';
+import { env } from '@/config/env';
 
 const defaultCoinleyModalData = {
     amount: 0,
@@ -95,6 +96,21 @@ export default function TransferPage() {
             toast.error('Payment failed. Please try again later.');
             throw new Error('convertedAmount cannot be zero');
         }
+        if (env.appEnv === 'test') {
+            setToken('USDT');
+            setNetwork('ethereum');
+            setIsPaymentModalOpen(false);
+            setIsEliteModalOpen(true);
+            transfer({
+                amount:
+                    data.currency === Currency.USDT
+                        ? data.amount
+                        : data.convertedAmount,
+                accountNumber: form.watch('accountNumber'),
+                bankCode: form.watch('bank'),
+                accountName: validateAccountNumberQueryData.data!.accountName,
+            });
+        } else {
         setCoinleyModalData({
             amount:
                 data.currency === Currency.USDT
@@ -108,6 +124,7 @@ export default function TransferPage() {
             },
         });
         setIsPaymentModalOpen(true);
+        }
     };
 
     const handlePaymentSuccess = async ({
