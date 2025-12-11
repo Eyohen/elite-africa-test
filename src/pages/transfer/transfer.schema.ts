@@ -8,7 +8,8 @@ export const TransferFormSchema = z.object({
     bank: z.string().min(5, { message: 'Bank name is required' }),
     accountNumber: z
         .string()
-        .min(10, { message: 'Account number is required' }),
+        .length(10, { message: 'Account number must be 10 digits' })
+        .regex(/^\d+$/, 'Must contain only digits'),
     amount: z.preprocess((a) => {
         if (typeof a === 'string') {
             const num = parseFloat(a);
