@@ -246,6 +246,13 @@ export default function TransferPage() {
                                                             type='number'
                                                             placeholder="What's your account number?"
                                                             {...field}
+                                                            onChange={(e) => {
+                                                                field.onChange(
+                                                                    e
+                                                                );
+
+                                                                validateAccountNumberQueryData.reset();
+                                                            }}
                                                         />
                                                         <div className='absolute top-4 right-2'>
                                                             {validateAccountNumberQueryData.isSuccess && (
