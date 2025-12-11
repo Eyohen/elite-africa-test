@@ -12,6 +12,7 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
+    "serve": "npx serve dist",
     "start:prod": "serve -s dist"
   },
   "dependencies": {
