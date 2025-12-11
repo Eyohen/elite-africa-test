@@ -80,7 +80,6 @@ export default function TransferPage() {
         }
     }, [bankCode, getBankQueryData.isSuccess]);
     const onSubmit = (data: TransferForm) => {
-        console.log('Form submitted with data:', data);
         if (
             validateAccountNumberQueryData.isIdle ||
             !validateAccountNumberQueryData.isSuccess
@@ -298,13 +297,16 @@ export default function TransferPage() {
                 <TransferSuccessfulModal
                     open={isEliteModalOpen}
                     setOpen={handleEliteModalClose}
-                    {...(transferQueryData.status === 'success'
+                    {...(transferQueryData.isSuccess
                         ? {
                               status: 'success' as const,
                               data: {
                                   amount: coinleyModalData.amount,
-                                  amountInNaira: form.watch('convertedAmount'),
-                                  bank: coinleyModalData.metadata!.bank,
+                                  amountInNaira:
+                                      form.watch('currency') === Currency.NGN
+                                          ? form.watch('amount')
+                                          : form.watch('convertedAmount'),
+                                  bank: bankName!,
                                   reference: transferQueryData.data.reference,
                                   accountNumber:
                                       coinleyModalData.metadata!.accountNumber,
@@ -314,10 +316,10 @@ export default function TransferPage() {
                                   token,
                               },
                           }
-                        : transferQueryData.status === 'error'
+                        : transferQueryData.isError
                         ? {
                               status: 'error' as const,
-                              data: { error: '' },
+                              data: { error: transferQueryData.error?.message },
                           }
                         : {
                               status: 'pending' as const,
