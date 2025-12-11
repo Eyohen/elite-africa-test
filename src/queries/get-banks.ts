@@ -5,6 +5,7 @@ export function useGetBanks() {
     return useQuery({
         queryKey: ['get-banks'],
         queryFn: getBanks,
+        retry: true,
         staleTime: Infinity,
     });
 }
