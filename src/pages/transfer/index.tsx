@@ -11,14 +11,6 @@ import {
 } from '@/components/ui/form';
 import TransferAmount from './components/TransferAmount';
 import BillInput from '@/components/Input';
-import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
-} from '@/components/ui/select';
-import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { Check, ShieldCheck } from 'lucide-react';
 import { useMemo, useState } from 'react';
@@ -32,6 +24,7 @@ import { toast } from 'sonner';
 import { LoaderTree } from '@/components/icons/loader';
 import TransferSuccessfulModal from './components/TransferSuccessfulModal';
 import { env } from '@/config/env';
+import BankSelectBox from './components/BankSelectBox';
 
 const defaultCoinleyModalData = {
     amount: 0,
@@ -42,6 +35,7 @@ const defaultCoinleyModalData = {
         bankCode: '',
     },
 };
+
 export default function TransferPage() {
     const [token, setToken] = useState('');
     const [network, setNetwork] = useState('');
@@ -127,7 +121,6 @@ export default function TransferPage() {
             setIsPaymentModalOpen(true);
         }
     };
-
     const handlePaymentSuccess = async ({
         paymentDetails,
         transactionHash,
@@ -158,6 +151,7 @@ export default function TransferPage() {
         console.log('Payment modal closed');
         setIsPaymentModalOpen(false);
     };
+
     return (
         <>
             <div className='w-full flex items-center justify-center'>
@@ -189,53 +183,6 @@ export default function TransferPage() {
                                 </div>
 
                                 <div className='self-stretch flex flex-col justify-start items-start gap-1'>
-                                    <FormField
-                                        control={form.control}
-                                        name='bank'
-                                        render={({ field }) => (
-                                            <FormItem className='w-full'>
-                                                <Select
-                                                    onValueChange={
-                                                        field.onChange
-                                                    }
-                                                    value={field.value}
-                                                >
-                                                    <FormControl>
-                                                        <SelectTrigger className='border-gray-200 focus:border-blue-500 focus:ring-blue-500 w-full h-12! cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500'>
-                                                            <SelectValue placeholder='Select a bank' />
-                                                        </SelectTrigger>
-                                                    </FormControl>
-                                                    <SelectContent className='border-0'>
-                                                        {getBankQueryData.isSuccess &&
-                                                            getBankQueryData.data.map(
-                                                                (b) => (
-                                                                    <SelectItem
-                                                                        key={
-                                                                            b.bankCode
-                                                                        }
-                                                                        value={
-                                                                            b.bankCode
-                                                                        }
-                                                                        className={cn(
-                                                                            field.value ===
-                                                                                b.bankCode &&
-                                                                                'bg-blue-100! opacity-50'
-                                                                        )}
-                                                                    >
-                                                                        <div className='flex items-center space-x-3 w-full'>
-                                                                            {
-                                                                                b.bankName
-                                                                            }
-                                                                        </div>
-                                                                    </SelectItem>
-                                                                )
-                                                            )}
-                                                    </SelectContent>
-                                                </Select>
-                                                <FormMessage />
-                                            </FormItem>
-                                        )}
-                                    />
                                     <FormField
                                         control={form.control}
                                         name='accountNumber'
@@ -287,6 +234,26 @@ export default function TransferPage() {
                                                         }
                                                     </div>
                                                 )}
+                                            </FormItem>
+                                        )}
+                                    />
+
+                                    <FormField
+                                        control={form.control}
+                                        name='bank'
+                                        render={({ field }) => (
+                                            <FormItem className='w-full'>
+                                                <FormControl>
+                                                    <BankSelectBox
+                                                        field={field}
+                                                        banks={
+                                                            getBankQueryData.isSuccess
+                                                                ? getBankQueryData.data
+                                                                : []
+                                                        }
+                                                    />
+                                                </FormControl>
+                                                <FormMessage />
                                             </FormItem>
                                         )}
                                     />
