@@ -111,19 +111,20 @@ export default function TransferPage() {
                 accountName: validateAccountNumberQueryData.data!.accountName,
             });
         } else {
-        setCoinleyModalData({
-            amount:
-                data.currency === Currency.USDT
-                    ? data.amount
-                    : data.convertedAmount,
-            metadata: {
-                accountNumber: data.accountNumber,
-                bankName: bankName,
-                bankCode: bankCode,
-                accountName: validateAccountNumberQueryData.data.accountName,
-            },
-        });
-        setIsPaymentModalOpen(true);
+            setCoinleyModalData({
+                amount:
+                    data.currency === Currency.USDT
+                        ? data.amount
+                        : data.convertedAmount,
+                metadata: {
+                    accountNumber: data.accountNumber,
+                    bankName: bankName,
+                    bankCode: bankCode,
+                    accountName:
+                        validateAccountNumberQueryData.data.accountName,
+                },
+            });
+            setIsPaymentModalOpen(true);
         }
     };
 
@@ -295,6 +296,11 @@ export default function TransferPage() {
                                 <Button
                                     type='submit'
                                     className='flex-2 bg-[#4648FF]! hover:bg-indigo-900 text-white font-medium cursor-pointer w-full h-10!'
+                                    disabled={
+                                        validateAccountNumberQueryData.isPending ||
+                                        transferQueryData.isPending ||
+                                        validateAccountNumberQueryData.isError
+                                    }
                                 >
                                     <span className='text-sm leading-[140%]'>
                                         Swap & Send to Bank
