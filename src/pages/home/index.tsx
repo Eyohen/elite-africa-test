@@ -90,21 +90,26 @@ export default function Home() {
                 // Don't open the modal in test environment
                 setIsPaymentModalOpen(true);
             }
-            console.log('Payment modal state set to true');
         } catch (err) {
             console.error('payment creation failed', err);
         }
     };
 
     const handlePaymentSuccess = async ({
-        paymentDetails,
         transactionHash,
+        senderAddress,
+        network,
+        currency,
+        paymentId,
     }: CoinleyModalSuccessData) => {
         try {
             console.log('Payment success:', {
-                paymentDetails,
                 paymentObj,
                 transactionHash,
+                senderAddress,
+                paymentId,
+                network,
+                currency,
             });
             setLoading(true);
 
@@ -112,7 +117,7 @@ export default function Home() {
             // Similar to the verify payment API call in use-coinley-payment.ts
             // For now, we'll set success state
             const data = await verifyPayment({
-                paymentId: paymentDetails.id,
+                paymentId: paymentId,
                 transactionHash: transactionHash,
                 customerId: paymentObj.customerId,
                 internalCode: paymentObj.internalCode,
@@ -120,9 +125,9 @@ export default function Home() {
                 reference: paymentObj.reference,
                 category: paymentObj.category,
                 provider: coinleyPaymentData?.metadata?.provider,
-                userWalletAddress: paymentDetails.senderAddress,
-                token: paymentDetails.currency,
-                network: paymentDetails.network,
+                userWalletAddress: senderAddress,
+                token: currency,
+                network: network,
             });
             console.log('bill payment successful', data);
             setSuccessData(data);

@@ -51,6 +51,9 @@ export type GeneratePaymentReceiptResponse = {
 export interface CoinleyModalSuccessData {
     paymentId: string;
     transactionHash: string;
+    senderAddress: string;
+    network: string;
+    currency: string;
     paymentDetails: {
         id: string;
         amount: number;
