@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { Coin, Currency } from '@/types';
-import { env } from '@/config/env';
+import { minimumAmount } from './transfer.constant';
 
 export const TransferFormSchema = z.object({
     bank: z.string().min(5, { message: 'Bank name is required' }),

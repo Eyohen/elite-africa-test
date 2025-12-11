@@ -13,6 +13,7 @@ import {
     FormMessage,
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
+import { minimumAmount } from '../transfer.constant';
 
 interface PaySectionProps {
     swap?: boolean;
@@ -27,7 +28,7 @@ const UsdtCurrency = () => (
             <img src='/icons/usdc.svg' alt='usdc' width={20} height={20} />
             <span className='text-xs font-medium leading-snug'>USDC</span>
         </div>
-        <p className='text-[10px] text-gray-500'>MIN: $10</p>
+        <p className='text-[10px] text-gray-500'>MIN: ${minimumAmount}</p>
     </div>
 );
 
