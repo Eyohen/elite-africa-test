@@ -65,13 +65,6 @@ export default function TransferPage() {
         },
     });
 
-    useEffect(() => {
-        if (transferQueryData.isSuccess) {
-            setIsPaymentModalOpen(false);
-            setIsEliteModalOpen(true);
-        }
-    }, [transferQueryData.isSuccess]);
-
     const handleEliteModalClose = (open: boolean) => {
         setIsEliteModalOpen(!open);
         setCoinleyModalData(defaultCoinleyModalData);
@@ -128,6 +121,9 @@ export default function TransferPage() {
         });
         setToken(paymentDetails.currency);
         setNetwork(paymentDetails.network);
+        setIsPaymentModalOpen(false);
+        setIsEliteModalOpen(true);
+
         transfer({
             amount: coinleyModalData.amount,
             accountNumber: coinleyModalData.metadata!.accountNumber,
