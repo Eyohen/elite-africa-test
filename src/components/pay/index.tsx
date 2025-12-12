@@ -263,7 +263,7 @@ export default function PaySection({
                     <Button
                         type='button'
                         variant='outline'
-                        className='border-blue-500 !text-blue-500 cursor-pointer hover:bg-blue-100 hover:text-blue-500 h-11'
+                        className='border-blue-500 text-blue-500! cursor-pointer hover:bg-blue-100 hover:text-blue-500 h-11'
                     >
                         Cancel
                     </Button>

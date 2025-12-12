@@ -39,9 +39,9 @@ export default function HistoryPage() {
     }, [isSuccess, payments]);
 
     return (
-        <>
-            <div className='flex flex-col items-center grow-1 shrink-0 basis-0 self-stretch py-1 px-0'>
-                <div className='flex flex-col w-full md:w-[800px] gap-10 items-start'>
+        <div className='w-full flex items-center justify-center'>
+            <div className='flex flex-col items-center grow shrink-0 basis-0 self-stretch py-1 px-0'>
+                <div className='flex flex-col w-full md:w-[800px]! gap-10 items-start bg-white'>
                     <div className='flex flex-col gap-8 self-stretch items-start'>
                         <div className='self-stretch justify-start text-black text-2xl font-normal leading-relaxed'>
                             <div>
@@ -62,7 +62,7 @@ export default function HistoryPage() {
                         </div>
 
                         {/* Transaction for desktop */}
-                        <Table className='rounded-2xl hidden md:block w-full'>
+                        <Table className='rounded-2xl hidden md:block! w-full'>
                             <TableHeader className='border-0 w-full'>
                                 <TableRow className='bg-[#2563EB0D] font-gilroy-regular text-sm color-black leading-5 border-0! w-full'>
                                     <TableHead className='font-bold w-[200px] pl-5'>
@@ -159,7 +159,7 @@ export default function HistoryPage() {
                         </Table>
 
                         {/* Transactions for mobile */}
-                        <div className='w-[358px] flex flex-col items-start gap-4 rounded-4xl bg-white md:hidden'>
+                        <div className='w-[358px] flex flex-col items-start gap-4 rounded-4xl bg-white md:hidden!'>
                             {isSuccess &&
                                 payments.map((p) => (
                                     <div
@@ -267,6 +267,6 @@ export default function HistoryPage() {
                     </div>
                 </DialogContent>
             </Dialog>
-        </>
+        </div>
     );
 }
