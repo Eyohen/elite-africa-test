@@ -19,24 +19,23 @@ export default function Header() {
     }, []);
 
     return (
-        <div className='w-full max-w-[500px] h-14 bg-white rounded-2xl border border-neutral-200 flex items-center justify-between px-2 py-4 self-center mt-2'>
+        <div className='w-full max-w-[500px] md:h-14 md:bg-white rounded-2xl md:border border-neutral-200 flex items-start md:items-center justify-between md:px-2 py-0 md:py-4 md:self-center mt-2 gap-2 flex-col md:flex-row!'>
             {/* Left: Brand */}
-            <div className='flex items-center gap-2'>
+            <div className='flex items-center md:gap-2'>
                 <div className='flex items-center justify-center bg-white rounded-lg p-2'>
                     <img
                         src='/icons/logo.svg'
                         alt='Elites Africa'
-                        width={19}
-                        height={20}
+                        className='w-6 md:w-5 h-6 md:h-5'
                     />
                 </div>
-                <span className='text-gray-900 text-sm font-semibold'>
+                <span className='text-gray-900 text-md md:text-sm font-semibold'>
                     ELITES AFRICA
                 </span>
             </div>
 
             {/* Right: Action Buttons */}
-            <div className='flex items-center gap-2 bg-white/5 rounded-2xl p-1'>
+            <div className='hidden md:flex! items-center gap-2 bg-white/5 rounded-2xl p-1 '>
                 {/* Active tab */}
                 {navs.map(({ name, href }) => (
                     <a
@@ -46,6 +45,24 @@ export default function Header() {
                             'px-2 py-2 rounded-lg border border-neutral-200 text-neutral-400 text-sm font-medium bg-white cursor-pointer',
                             activeTab === href &&
                                 'bg-blue-600 text-white font-bold'
+                        )}
+                    >
+                        {name}
+                    </a>
+                ))}
+            </div>
+
+            {/* Mobile nav */}
+            <div className='flex md:hidden! items-start self-stretch gap-2 rounded-2xl p-1 bg-white w-full'>
+                {/* Active tab */}
+                {navs.map(({ name, href }) => (
+                    <a
+                        key={name}
+                        href={href}
+                        className={cn(
+                            'px-3! py-2! rounded-lg border border-neutral-200 text-neutral-400 text-sm! bg-white cursor-pointer leading-[120%] tracking[-0.42px] flex-1',
+                            activeTab === href &&
+                                'bg-blue-600 text-white md:font-bold'
                         )}
                     >
                         {name}
