@@ -1,5 +1,6 @@
 import { Currency } from '@/types';
 import { z } from 'zod';
+import { minimumAmount } from './electricity.constant';
 
 export const ElectricitySchema = z
     .object({
@@ -23,15 +24,15 @@ export const ElectricitySchema = z
     .refine(
         (data) => {
             if (data.currency === Currency.USDT) {
-                return data.convertedAmount >= 2000;
+                return data.convertedAmount >= minimumAmount;
             }
             if (data.currency === Currency.NGN) {
-                return data.amount >= 2000;
+                return data.amount >= minimumAmount;
             }
             return true;
         },
         {
-            message: 'Minimum amount is 2000 Naira',
+            message: `Minimum amount is ${minimumAmount} Naira`,
             path: ['amount'],
         }
     );

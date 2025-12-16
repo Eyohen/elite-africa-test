@@ -1,8 +1,7 @@
 import { z } from 'zod';
 import { NetworkProvider, Coin, Currency } from '@/types';
-import { env } from '@/config/env';
+import { minimumAmount } from './airtime.constant';
 
-const minimumAmount = env.appEnv === 'test' ? 0 : 0.5;
 export const AirtimeFormSchema = z.object({
     phone: z
         .string()
@@ -38,16 +37,21 @@ export const AirtimeFormSchema = z.object({
         .enum(NetworkProvider)
         .refine((val) => !!val, { message: 'Network is required' }),
 
-    amount: z.preprocess((a) => {
-        if (typeof a === 'string') {
-            const num = parseFloat(a);
-            return isNaN(num) ? 0 : num;
-        }
-        return a;
-    }, z.number().nonnegative().min(minimumAmount, { message: 'Too small: expected amount to be >= $0.5' })) as z.ZodPipe<
-        z.ZodTransform<number, number>,
-        z.ZodNumber
-    >,
+    amount: z.preprocess(
+        (a) => {
+            if (typeof a === 'string') {
+                const num = parseFloat(a);
+                return isNaN(num) ? 0 : num;
+            }
+            return a;
+        },
+        z
+            .number()
+            .nonnegative()
+            .min(minimumAmount, {
+                message: `Too small: expected amount to be >= $${minimumAmount}`,
+            })
+    ) as z.ZodPipe<z.ZodTransform<number, number>, z.ZodNumber>,
     coin: z.enum(Coin),
     currency: z.enum(Currency),
     convertedAmount: z.number(),

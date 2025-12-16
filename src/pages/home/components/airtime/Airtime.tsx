@@ -10,6 +10,7 @@ import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { AirtimeFormSchema, type AirtimeForm } from './airtime.schema';
 import { Coin, Currency, NetworkProvider } from '@/types';
+import { minimumAmount } from './airtime.constant';
 
 interface AirtimeTabProps {
     setBiller: (biller: { provider: string; package: string }) => void;
@@ -99,7 +100,7 @@ export default function AirtimeTab({
 
                     <PaySection
                         text='airtime'
-                        minAmountNotice='$0.5'
+                        minAmountNotice={`$${minimumAmount}`}
                         disable={false}
                     />
                 </form>

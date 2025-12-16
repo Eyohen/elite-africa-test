@@ -32,6 +32,7 @@ import { toast } from 'sonner';
 import { BettingSchema, type BettingForm } from './betting.schema';
 import { Currency } from '@/types';
 import { LoaderTree } from '@/components/icons/loader';
+import { minimumAmount } from './betting.constant';
 
 interface BettingProps {
     handleBillPayment: (data: PayBillDataV2) => void;
@@ -233,7 +234,7 @@ export default function BettingSection({
                     <PaySection
                         disable={isPending || isError}
                         text='payment'
-                        minAmountNotice='$1'
+                        minAmountNotice={`$${minimumAmount}`}
                     />
                 </form>
             </Form>

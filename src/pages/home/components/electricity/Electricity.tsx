@@ -34,6 +34,7 @@ import { ElectricitySchema, type ElectricityForm } from './electricity.schema';
 import { useCoinley } from '@/contexts/coinleyContext';
 import { Currency } from '@/types';
 import { LoaderTree } from '@/components/icons/loader';
+import { minimumAmount } from './electricity.constant';
 
 interface ElectricityProps {
     handleBillPayment: (data: PayBillDataV2) => void;
@@ -298,7 +299,7 @@ export default function ElectricitySection({
                     <PaySection
                         disable={isPending || isError}
                         text='token'
-                        minAmountNotice='₦2000'
+                        minAmountNotice={`₦${minimumAmount}`}
                     />
                 </form>
             </Form>
