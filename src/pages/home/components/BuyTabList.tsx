@@ -6,7 +6,6 @@ const tabs = [
     { id: 'electricity', name: 'Electricity' },
     { id: 'tv', name: 'Cable & TV' },
     { id: 'betting', name: 'Betting' },
-    { id: 'chowdeck', name: 'Chowdeck' },
 ];
 interface BuyTabListProps {
     setActiveCategory: (category: string) => void;
@@ -22,15 +21,35 @@ export default function BuyTabList({ setActiveCategory }: BuyTabListProps) {
             data-[state=active]:text-primary!
             data-[state=active]:border!
             data-[state=active]:border-primary!
+            data-[state=active]:bg-[#E3E9F7]!
+            data-[state=active]:opacity-100 
+            data-[state=active]:font-bold!
             border-0!
             rounded-lg bg-transparent
             data-[state=active]:shadow-none
-            cursor-pointer opacity-30 data-[state=active]:bg-transparent data-[state=active]:opacity-100 data-[state=active]:font-bold! font-gilroy-regular'
+            cursor-pointer opacity-30   font-gilroy-regular'
                     onClick={() => setActiveCategory(tab.id)}
                 >
                     {tab.name}
                 </TabsTrigger>
             ))}
+            <TabsTrigger
+                value='chowd'
+                className='md:px-2.5! py-2! text-sm font-medium
+            data-[state=active]:text-primary!
+            data-[state=active]:border!
+            data-[state=active]:border-primary!
+            data-[state=active]:bg-[#E3E9F7]!
+            data-[state=active]:opacity-100 
+            data-[state=active]:font-bold! 
+            data-[state=active]:shadow-none
+            border-0!
+            rounded-lg bg-transparent
+            cursor-pointer opacity-30 font-gilroy-regular hidden md:flex!'
+                onClick={() => setActiveCategory('chowdeck')}
+            >
+                Chowdeck
+            </TabsTrigger>
         </TabsList>
     );
 }
