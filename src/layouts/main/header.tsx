@@ -19,7 +19,7 @@ export default function Header() {
     }, []);
 
     return (
-        <div className='w-full max-w-[500px] md:h-14 md:bg-white rounded-2xl md:border border-neutral-200 flex items-start md:items-center justify-between md:px-2 py-0 md:py-4 md:self-center mt-2 gap-2 flex-col md:flex-row!'>
+        <div className='w-full md:h-14! md:bg-white rounded-2xl md:border border-neutral-200 flex items-start md:items-center! justify-between md:px-2 py-0 md:py-4 md:self-center mt-2 gap-2 flex-col md:flex-row!'>
             {/* Left: Brand */}
             <div className='flex items-center md:gap-2'>
                 <div className='flex items-center justify-center bg-white rounded-lg p-2'>
