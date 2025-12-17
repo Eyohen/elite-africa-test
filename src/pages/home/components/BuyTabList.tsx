@@ -34,7 +34,7 @@ export default function BuyTabList({ setActiveCategory }: BuyTabListProps) {
                 </TabsTrigger>
             ))}
             <TabsTrigger
-                value='chowd'
+                value='chowdeck'
                 className='md:px-2.5! py-2! text-sm font-medium
             data-[state=active]:text-primary!
             data-[state=active]:border!

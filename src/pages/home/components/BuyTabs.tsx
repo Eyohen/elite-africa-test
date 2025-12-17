@@ -4,6 +4,7 @@ import type { PayBillDataV2 } from '@/types/billingitem';
 import AirtimeTab from './airtime';
 import DataTab from './data';
 import { BettingTab, ElectricityTab, TVTab } from '.';
+import Chowdeck from './chowdeck';
 
 interface BuyTabsProps {
     setBiller: (biller: { provider: string; package: string }) => void;
@@ -36,7 +37,8 @@ export default function BuyTabs({
 
             <TabsContent
                 value='electricity'
-                className='mt-6 text-sm text-gray-500'>
+                className='mt-6 text-sm text-gray-500'
+            >
                 <ElectricityTab
                     setBiller={setBiller}
                     handleBillPayment={handleBillPayment}
@@ -55,6 +57,13 @@ export default function BuyTabs({
                     setBiller={setBiller}
                     handleBillPayment={handleBillPayment}
                 />
+            </TabsContent>
+
+            <TabsContent
+                value='chowdeck'
+                className='mt-6 text-sm text-gray-500'
+            >
+                <Chowdeck />
             </TabsContent>
         </Tabs>
     );
