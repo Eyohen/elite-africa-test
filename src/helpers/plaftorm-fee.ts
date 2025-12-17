@@ -45,7 +45,7 @@ export const addPlatformFee = (amountInUsdt: number, category: Category) => {
 };
 
 export const getPlatformFeeRate = (category: Category) => {
-    return category === Category.GAMING
+    return category === Category.GAMING || category === Category.TRANSFER
         ? BETTING_TRANSFER_PLATFORM_RATE
         : TOTAL_FEE_RATE;
 };
