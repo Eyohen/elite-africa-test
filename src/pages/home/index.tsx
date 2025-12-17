@@ -14,6 +14,7 @@ import { env } from '@/config/env';
 import type { CoinleyModalSuccessData } from '@/types/payment';
 import CoinleyPaymentModal from '@/components/modal/CoinleyPaymentModal';
 import type { PayBillDataV2 } from '@/types/billingitem';
+import FundWalletBanner from '@/components/FundWalletBanner';
 
 export default function Home() {
     const [biller, setBiller] = useState({ provider: '', package: '' });
@@ -157,6 +158,11 @@ export default function Home() {
 
     return (
         <>
+            <FundWalletBanner
+                handleFundWallet={() => {
+                    setActiveCategory('airtime');
+                }}
+            />
             <main className='flex flex-col items-center'>
                 <Card className='w-full max-w-[500px] bg-white rounded-2xl shadow-sm border-0 pt-3'>
                     <CardContent className='px-2 md:px-3! py-0'>
