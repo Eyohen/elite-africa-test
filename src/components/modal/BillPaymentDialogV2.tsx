@@ -2,10 +2,11 @@ import {
     Dialog,
     DialogClose,
     DialogContent,
+    DialogFooter,
     DialogHeader,
     DialogTitle,
 } from '@/components/ui/dialog';
-import { Loader2, X } from 'lucide-react';
+import { CheckCircle2, Loader, X } from 'lucide-react';
 import { useMemo } from 'react';
 import CopyIconButton from '../CopyButton';
 import { getPaymentStatusData } from './getPaymentStatusData';
@@ -230,9 +231,16 @@ export default function BillPaymentDialogV2({
                         </button>
                     </div>
                 )}
-                {isPending && (
-                    <div className='flex justify-center items-center w-full min-h-100'>
-                        <Loader2 className='w-20 h-20 animate-spin text-blue-500' />
+                {true && (
+                    <div className='flex flex-col justify-center items-start w-full min-h-100 gap-2'>
+                        <Loader className='w-12 h-12 animate-[spin_3s_linear_infinite] text-blue-500' />
+                        <h2 className='font-bold font-gilroy-light text-2xl'>
+                            Processing Your Payment...
+                        </h2>
+                        <p className='opacity-40'>
+                            Hi there, please do not close this window, this may
+                            take a few seconds.
+                        </p>
                     </div>
                 )}
                 {/* {error && (
@@ -240,6 +248,13 @@ export default function BillPaymentDialogV2({
             <p className="text-red-500 text-center">{error}</p>
           </div>
         )} */}
+                <div className='border-t-2! border-dashed! border-gray-500 w-full'></div>
+                <DialogFooter className='flex flex-row items-center w-full'>
+                    <p className='w-full flex flex-row items-center justify-center gap-2'>
+                        Thank You For using Elite Africa!
+                        <CheckCircle2 className='w-6 h-6 text-green-500' />
+                    </p>
+                </DialogFooter>
             </DialogContent>
         </Dialog>
     );
