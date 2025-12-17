@@ -24,20 +24,28 @@
  * console.log(result); // 1470
  */
 
-import { TOTAL_FEE_RATE } from "@/constants";
+import { BETTING_TRANSFER_PLATFORM_RATE, TOTAL_FEE_RATE } from '@/constants';
+import { Category } from '@/types/billingitem';
 
 export const applyPlatformFee = (
-  amountInUsdt: number,
-  rate: number,
-  decimals = 6
+    amountInUsdt: number,
+    rate: number,
+    category: Category,
+    decimals = 6
 ) => {
-  const rateAfterFee = rate - rate * TOTAL_FEE_RATE;
-  return Number((amountInUsdt * rateAfterFee).toFixed(decimals));
+    const rateAfterFee = rate - rate * getPlatformFeeRate(category);
+    return Number((amountInUsdt * rateAfterFee).toFixed(decimals));
 };
 
-export const addPlatformFee = (amountInUsdt: number) => {
-  const amountWithFee = amountInUsdt * (1 + TOTAL_FEE_RATE);
+export const addPlatformFee = (amountInUsdt: number, category: Category) => {
+    const amountWithFee = amountInUsdt * (1 + getPlatformFeeRate(category));
 
-  // ✅ Round to 6 decimals (USDT precision)
-  return Number(amountWithFee.toFixed(6));
+    // ✅ Round to 6 decimals (USDT precision)
+    return Number(amountWithFee.toFixed(6));
+};
+
+export const getPlatformFeeRate = (category: Category) => {
+    return category === Category.GAMING
+        ? BETTING_TRANSFER_PLATFORM_RATE
+        : TOTAL_FEE_RATE;
 };
