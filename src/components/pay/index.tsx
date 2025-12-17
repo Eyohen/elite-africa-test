@@ -13,10 +13,12 @@ import ChooseNetworkDialog from '../modal/NetworkModal';
 import { Currency } from '@/types';
 import { addPlatformFee, applyPlatformFee } from '@/helpers/plaftorm-fee';
 import { convertNairaToUsdt } from '@/helpers/convertNairaToUsdt';
+import type { Category } from '@/types/billingitem';
 
 interface PaySectionProps {
     disable: boolean;
     text: string;
+    category: Category;
     disableInput?: boolean;
     swap?: boolean;
     minAmountNotice?: string;
@@ -25,6 +27,7 @@ interface PaySectionProps {
 export default function PaySection({
     disable,
     text,
+    category,
     disableInput = false,
     swap = true,
     minAmountNotice = '',
@@ -57,6 +60,7 @@ export default function PaySection({
             const amountInNaira = applyPlatformFee(
                 amount,
                 exchangeRate.price,
+                category,
                 2
             );
             setConvertedAmount(Math.round(amountInNaira));
@@ -68,7 +72,7 @@ export default function PaySection({
             // 💱 Swapped: paying NGN, receiving USDT
             // Convert NGN → USDT, then apply fee
             let amountInUsdt = convertNairaToUsdt(amount, exchangeRate.price);
-            amountInUsdt = addPlatformFee(amountInUsdt);
+            amountInUsdt = addPlatformFee(amountInUsdt, category);
             setConvertedAmount(amountInUsdt);
             setValue('currency', Currency.NGN);
             setValue('convertedAmount', amountInUsdt, {
