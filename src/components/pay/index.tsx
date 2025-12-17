@@ -3,7 +3,7 @@ import { env } from '@/config/env';
 import { useGetExchangeRate } from '@/queries/get-exchange-rate';
 import { useGetNetworks } from '@/queries/get-network';
 import { useGetTokens } from '@/queries/get-tokens';
-import { ArrowUpDown } from 'lucide-react';
+import { ArrowUpDown, ShieldCheck } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { FormControl, FormField, FormItem, FormMessage } from '../ui/form';
@@ -267,7 +267,7 @@ export default function PaySection({
                     <Button
                         type='button'
                         variant='outline'
-                        className='border-0 text-blue-500! cursor-pointer hover:bg-blue-100 hover:text-blue-500 h-11'
+                        className='border-0 text-blue-500! cursor-pointer hover:bg-blue-100 hover:text-blue-500 h-11 hidden md:block!'
                     >
                         Cancel
                     </Button>
@@ -277,6 +277,7 @@ export default function PaySection({
                         disabled={disable}
                     >
                         Proceed to Pay
+                        <ShieldCheck className='w-5 h-5' />
                     </Button>
                 </div>
             </div>
