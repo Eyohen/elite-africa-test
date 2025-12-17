@@ -238,7 +238,7 @@ export default function TransferSuccessfulModal({
                 <div className='border-t-2! border-dashed! border-gray-500 w-full'></div>
                 <DialogFooter className='flex flex-row items-center w-full'>
                     <p className='w-full flex flex-row items-center justify-center gap-2'>
-                        Thank You For using Elite Africa!
+                        Thank You For Choosing Elite Africa!
                         <CheckCircle2 className='w-6 h-6 text-green-500' />
                     </p>
                 </DialogFooter>
