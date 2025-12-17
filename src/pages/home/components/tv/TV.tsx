@@ -131,7 +131,7 @@ export default function CableTVSection({
                     amountInNaira,
                     exchangeRate?.price || 0
                 );
-                amountInUsdt = addPlatformFee(amountInUsdt);
+                amountInUsdt = addPlatformFee(amountInUsdt, Category.TV);
                 form.setValue('amount', amountInUsdt); // convert amount to naira
             }
             setBiller({ provider, package: pkg });
@@ -327,6 +327,7 @@ export default function CableTVSection({
                         disableInput={true}
                         text='tv subscription'
                         swap={false}
+                        category={Category.TV}
                     />
                 </form>
             </Form>

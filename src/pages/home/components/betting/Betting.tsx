@@ -235,6 +235,7 @@ export default function BettingSection({
                         disable={isPending || isError}
                         text='payment'
                         minAmountNotice={`$${minimumAmount}`}
+                        category={Category.GAMING}
                     />
                 </form>
             </Form>

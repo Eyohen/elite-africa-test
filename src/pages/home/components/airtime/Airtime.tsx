@@ -102,6 +102,7 @@ export default function AirtimeTab({
                         text='airtime'
                         minAmountNotice={`$${minimumAmount}`}
                         disable={false}
+                        category={Category.AIRTIME}
                     />
                 </form>
             </Form>

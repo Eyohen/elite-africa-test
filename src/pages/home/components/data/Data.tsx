@@ -76,7 +76,7 @@ export default function DataTab({
                     amountInNaira,
                     exchangeRate?.price || 0
                 );
-                amountInUsdt = addPlatformFee(amountInUsdt);
+                amountInUsdt = addPlatformFee(amountInUsdt, Category.DATA);
                 form.setValue('amount', amountInUsdt); // convert amount to naira
             }
 
@@ -174,6 +174,7 @@ export default function DataTab({
                         disableInput={true}
                         text='data worth'
                         swap={false}
+                        category={Category.DATA}
                     />
                 </form>
             </Form>

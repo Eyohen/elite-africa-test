@@ -300,6 +300,7 @@ export default function ElectricitySection({
                         disable={isPending || isError}
                         text='token'
                         minAmountNotice={`₦${minimumAmount}`}
+                        category={Category.ELECTRICITY}
                     />
                 </form>
             </Form>
