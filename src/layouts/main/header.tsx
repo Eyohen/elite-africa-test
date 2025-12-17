@@ -7,7 +7,7 @@ export default function Header() {
     const [activeTab, setActiveTab] = useState('/pay-bills');
     const navs = [
         { name: 'Pay bills', href: '/' },
-        { name: 'Transfer', href: '/transfer' },
+        // { name: 'Transfer', href: '/transfer' },
         { name: 'History', href: '/history' },
         { name: 'About', href: '/about' },
     ];
@@ -60,7 +60,7 @@ export default function Header() {
                         key={name}
                         href={href}
                         className={cn(
-                            'px-3! py-2! rounded-lg border border-neutral-200 text-neutral-400 text-sm! bg-white cursor-pointer leading-[120%] tracking[-0.42px] flex-1',
+                            'px-3! py-2! rounded-lg border border-gray-100  text-sm! bg-white cursor-pointer leading-[120%] tracking[-0.42px] flex-1 text-center text-gray-300!',
                             activeTab === href &&
                                 'bg-blue-600 text-white md:font-bold'
                         )}
