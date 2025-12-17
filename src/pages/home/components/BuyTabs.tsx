@@ -10,15 +10,24 @@ interface BuyTabsProps {
     setBiller: (biller: { provider: string; package: string }) => void;
     handleBillPayment: (data: PayBillDataV2) => void;
     setActiveCategory: (category: string) => void;
+    activeCategory: string;
 }
 export default function BuyTabs({
     setBiller,
     handleBillPayment,
     setActiveCategory,
+    activeCategory,
 }: BuyTabsProps) {
     return (
-        <Tabs defaultValue='airtime' className='w-full p-1'>
-            <BuyTabList setActiveCategory={setActiveCategory} />
+        <Tabs
+            value={activeCategory}
+            onValueChange={setActiveCategory}
+            className='w-full p-1'
+        >
+            <BuyTabList
+                setActiveCategory={setActiveCategory}
+                activeCategory={activeCategory}
+            />
 
             {/* Tab Contents */}
             <TabsContent value='airtime' className='mt-6 space-y-6'>
@@ -61,7 +70,7 @@ export default function BuyTabs({
 
             <TabsContent
                 value='chowdeck'
-                className='mt-6 text-sm text-gray-500'
+                className='md:mt-6 text-sm text-gray-500'
             >
                 <Chowdeck />
             </TabsContent>

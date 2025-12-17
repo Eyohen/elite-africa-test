@@ -15,6 +15,8 @@ import type { CoinleyModalSuccessData } from '@/types/payment';
 import CoinleyPaymentModal from '@/components/modal/CoinleyPaymentModal';
 import type { PayBillDataV2 } from '@/types/billingitem';
 import FundWalletBanner from '@/components/FundWalletBanner';
+import { useIsMobile } from '@/hooks/use-mobile';
+import { Button } from '@/components/ui/button';
 
 export default function Home() {
     const [biller, setBiller] = useState({ provider: '', package: '' });
@@ -155,8 +157,40 @@ export default function Home() {
         console.log('Payment modal closed');
         setIsPaymentModalOpen(false);
     };
+    const isMobile = useIsMobile();
     return (
         <>
+            {activeCategory === 'chowdeck' && isMobile && (
+                <div className='inline-flex items-end bg-gray-50 relative'>
+                    <Button
+                        type='button'
+                        variant='ghost'
+                        className='flex items-center gap-1 p-0 h-auto absolute bottom-1'
+                        onClick={() => setActiveCategory('airtime')}
+                    >
+                        <svg
+                            xmlns='http://www.w3.org/2000/svg'
+                            width='20'
+                            height='20'
+                            viewBox='0 0 20 20'
+                            fill='none'
+                        >
+                            <path
+                                d='M5.625 13.125L2.5 10M2.5 10L5.625 6.875M2.5 10H17.5'
+                                stroke='#0F172A'
+                                stroke-width='1.5'
+                                stroke-linecap='round'
+                                stroke-linejoin='round'
+                            />
+                        </svg>
+
+                        <span className='text-sm font-bold leading-4'>
+                            Fund Chowdeck
+                        </span>
+                    </Button>
+                </div>
+            )}
+
             {activeCategory !== 'chowdeck' && (
                 <FundWalletBanner
                     handleFundWallet={() => {
@@ -164,6 +198,7 @@ export default function Home() {
                     }}
                 />
             )}
+
             <main className='flex flex-col items-center'>
                 <Card className='w-full bg-white rounded-2xl shadow-sm border-0 pt-3'>
                     <CardContent className='px-2 md:px-3! py-0'>
@@ -171,6 +206,7 @@ export default function Home() {
                             setBiller={setBiller}
                             handleBillPayment={handleBillPayment}
                             setActiveCategory={setActiveCategory}
+                            activeCategory={activeCategory}
                         />
                     </CardContent>
                 </Card>

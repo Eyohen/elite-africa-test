@@ -1,4 +1,6 @@
 import { TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { useIsMobile } from '@/hooks/use-mobile';
+import { cn } from '@/lib/utils';
 
 const tabs = [
     { id: 'airtime', name: 'Airtime' },
@@ -9,10 +11,22 @@ const tabs = [
 ];
 interface BuyTabListProps {
     setActiveCategory: (category: string) => void;
+    activeCategory: string;
 }
-export default function BuyTabList({ setActiveCategory }: BuyTabListProps) {
+
+export default function BuyTabList({
+    setActiveCategory,
+    activeCategory,
+}: BuyTabListProps) {
+    const isMobile = useIsMobile();
+
     return (
-        <TabsList className='flex w-full justify-start rounded-[12px] bg-[#FAFAFA] items-center border border-solid  p-1 h-auto'>
+        <TabsList
+            className={cn(
+                'w-full justify-start rounded-[12px] bg-[#FAFAFA] items-center border border-solid  p-1 h-auto',
+                activeCategory === 'chowdeck' && isMobile ? 'hidden!' : 'flex'
+            )}
+        >
             {tabs.map((tab) => (
                 <TabsTrigger
                     key={tab.id}
@@ -42,6 +56,7 @@ export default function BuyTabList({ setActiveCategory }: BuyTabListProps) {
             data-[state=active]:bg-[#E3E9F7]!
             data-[state=active]:opacity-100 
             data-[state=active]:font-bold! 
+            data-[state=active]:mt-0!
             data-[state=active]:shadow-none
             border-0!
             rounded-lg bg-transparent
