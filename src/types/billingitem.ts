@@ -83,6 +83,7 @@ export const Category = {
     TV: 'TV',
     ELECTRICITY: 'ELECTRICITY',
     GAMING: 'GAMING',
+    TRANSFER: 'TRANSFER',
 } as const;
 export type Category = (typeof Category)[keyof typeof Category];
 
