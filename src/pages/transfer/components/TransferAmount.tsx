@@ -14,9 +14,11 @@ import {
 } from '@/components/ui/form';
 import { Input } from '@/components/ui/input';
 import { minimumAmount } from '../transfer.constant';
+import type { Category } from '@/types/billingitem';
 
 interface PaySectionProps {
     swap?: boolean;
+    category: Category;
 }
 
 const UsdtCurrency = () => (
@@ -45,7 +47,10 @@ const NgnCurrency = () => (
     </div>
 );
 
-export default function TransferAmount({ swap = true }: PaySectionProps) {
+export default function TransferAmount({
+    swap = true,
+    category,
+}: PaySectionProps) {
     const { watch, control, setValue } = useFormContext();
     const [convertedAmount, setConvertedAmount] = useState(0);
     const { data: exchangeRate, isSuccess } = useGetExchangeRate();
@@ -66,6 +71,7 @@ export default function TransferAmount({ swap = true }: PaySectionProps) {
             const amountInNaira = applyPlatformFee(
                 amount,
                 exchangeRate.price,
+                category,
                 2
             );
             setConvertedAmount(Math.round(amountInNaira));
@@ -74,7 +80,7 @@ export default function TransferAmount({ swap = true }: PaySectionProps) {
             // 💱 Swapped: paying NGN, receiving USDT
             // Convert NGN → USDT, then apply fee
             let amountInUsdt = convertNairaToUsdt(amount, exchangeRate.price);
-            amountInUsdt = addPlatformFee(amountInUsdt);
+            amountInUsdt = addPlatformFee(amountInUsdt, category);
             setConvertedAmount(amountInUsdt);
             setValue('currency', Currency.NGN);
             setValue('convertedAmount', amountInUsdt);

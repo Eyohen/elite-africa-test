@@ -25,6 +25,7 @@ import { LoaderTree } from '@/components/icons/loader';
 import TransferSuccessfulModal from './components/TransferSuccessfulModal';
 import { env } from '@/config/env';
 import BankSelectBox from './components/BankSelectBox';
+import { Category } from '@/types/billingitem';
 
 const defaultCoinleyModalData = {
     amount: 0,
@@ -171,7 +172,7 @@ export default function TransferPage() {
                             }}
                             className='flex flex-col gap-6 self-stretch items-start w-full'
                         >
-                            <TransferAmount />
+                            <TransferAmount category={Category.TRANSFER} />
                             <div className='self-stretch p-1 rounded-xl  inline-flex flex-col justify-center items-center gap-3'>
                                 <div className='self-stretch inline-flex justify-between items-start'>
                                     <div className='justify-start text-black text-xs font-normal'>
