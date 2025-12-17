@@ -33,7 +33,7 @@ export default function FundWalletBanner({
                     <Button
                         type='button'
                         variant='default'
-                        className='text-white text-xs font-normal font-gilroy-medium leading-4 h-auto px-1'
+                        className='text-white text-xs font-normal font-gilroy-medium leading-4 h-auto px-1 py-0'
                         onClick={() => handleFundWallet?.()}
                     >
                         Fund my Wallet
