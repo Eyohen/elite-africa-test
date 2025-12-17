@@ -231,7 +231,7 @@ export default function BillPaymentDialogV2({
                         </button>
                     </div>
                 )}
-                {true && (
+                {isPending && (
                     <div className='flex flex-col justify-center items-start w-full min-h-100 gap-2'>
                         <Loader className='w-12 h-12 animate-[spin_3s_linear_infinite] text-blue-500' />
                         <h2 className='font-bold font-gilroy-light text-2xl'>
