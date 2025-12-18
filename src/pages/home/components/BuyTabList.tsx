@@ -31,7 +31,7 @@ export default function BuyTabList({
                 <TabsTrigger
                     key={tab.id}
                     value={tab.id}
-                    className='md:px-2.5! py-2! text-sm font-medium
+                    className='md:px-2.5! py-2! text-xs md:text-sm! font-medium
             data-[state=active]:text-primary!
             data-[state=active]:border!
             data-[state=active]:border-primary!
