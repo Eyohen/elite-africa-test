@@ -19,7 +19,7 @@ import type { CoinleyModalSuccessData } from '@/types/payment';
 import type { CoinleyModalProps } from '@/types/coinley';
 import { useValidateAccountNumber } from '@/queries/validate-account-number';
 import { useGetBanks } from '@/queries/get-banks';
-import { useTransferNaira } from '@/queries/transfer-naira';
+import { useInitiateTransfer, useTransfer } from '@/queries/transfer';
 import { toast } from 'sonner';
 import { LoaderTree } from '@/components/icons/loader';
 import TransferSuccessfulModal from './components/TransferSuccessfulModal';
@@ -45,10 +45,13 @@ export default function TransferPage() {
     const [coinleyModalData, setCoinleyModalData] = useState<CoinleyModalProps>(
         defaultCoinleyModalData
     );
+    const [paymentReference, setPaymentReference] = useState('');
+
     const getBankQueryData = useGetBanks();
     const { mutate: validateAccountNumber, ...validateAccountNumberQueryData } =
         useValidateAccountNumber();
-    const { mutate: transfer, ...transferQueryData } = useTransferNaira();
+    const { mutate: transfer, ...transferQueryData } = useTransfer();
+    const { mutateAsync: initiateTransferAsync } = useInitiateTransfer();
     const form = useForm<TransferForm>({
         resolver: zodResolver(TransferFormSchema),
         defaultValues: {
@@ -75,7 +78,7 @@ export default function TransferPage() {
                 ?.bankName;
         }
     }, [bankCode, getBankQueryData.isSuccess]);
-    const onSubmit = (data: TransferForm) => {
+    const onSubmit = async (data: TransferForm) => {
         if (
             validateAccountNumberQueryData.isIdle ||
             !validateAccountNumberQueryData.isSuccess
@@ -91,40 +94,59 @@ export default function TransferPage() {
             toast.error('Payment failed. Please try again later.');
             throw new Error('convertedAmount cannot be zero');
         }
-        if (env.appEnv === 'test') {
-            setToken('USDT');
-            setNetwork('ethereum');
-            setIsPaymentModalOpen(false);
-            setIsEliteModalOpen(true);
-            transfer({
+
+        try {
+            const res = await initiateTransferAsync({
                 amount:
                     data.currency === Currency.USDT
                         ? data.amount
                         : data.convertedAmount,
-                accountNumber: form.watch('accountNumber'),
-                bankCode: form.watch('bank'),
-                accountName: validateAccountNumberQueryData.data!.accountName,
+                recipientAccountNumber: data.accountNumber,
+                recipientName: validateAccountNumberQueryData.data!.accountName,
+                recipientBankName: bankName!,
             });
-        } else {
-            setCoinleyModalData({
-                amount:
-                    data.currency === Currency.USDT
-                        ? data.amount
-                        : data.convertedAmount,
-                metadata: {
-                    accountNumber: data.accountNumber,
-                    bankName: bankName,
-                    bankCode: bankCode,
-                    accountName:
-                        validateAccountNumberQueryData.data.accountName,
-                },
-            });
-            setIsPaymentModalOpen(true);
+            setPaymentReference(res.reference);
+            if (env.appEnv === 'test') {
+                setToken('USDT');
+                setNetwork('ethereum');
+                setIsPaymentModalOpen(false);
+                setIsEliteModalOpen(true);
+                transfer({
+                    reference: res.reference,
+                    walletAddress: crypto.randomUUID(),
+                    bankCode: form.watch('bank'),
+                    coinleyPaymentId: crypto.randomUUID(),
+                    network: network,
+                    token: token,
+                    transactionHash: crypto.randomUUID(),
+                });
+            } else {
+                setCoinleyModalData({
+                    amount:
+                        data.currency === Currency.USDT
+                            ? data.amount
+                            : data.convertedAmount,
+                    metadata: {
+                        accountNumber: data.accountNumber,
+                        bankName: bankName,
+                        bankCode: bankCode,
+                        accountName:
+                            validateAccountNumberQueryData.data.accountName,
+                    },
+                });
+                setIsPaymentModalOpen(true);
+            }
+        } catch (err) {
+            console.error('Transfer initiation failed', err);
+            throw new Error('Transfer initiation failed');
         }
     };
     const handlePaymentSuccess = async ({
         paymentDetails,
         transactionHash,
+        currency,
+        paymentId,
+        senderAddress,
     }: CoinleyModalSuccessData) => {
         console.log('Payment success:', {
             paymentDetails,
@@ -136,10 +158,13 @@ export default function TransferPage() {
         setIsEliteModalOpen(true);
 
         transfer({
-            amount: coinleyModalData.amount,
-            accountNumber: coinleyModalData.metadata!.accountNumber,
             bankCode: bankCode,
-            accountName: validateAccountNumberQueryData.data!.accountName,
+            reference: paymentReference,
+            token: currency,
+            network,
+            transactionHash,
+            walletAddress: senderAddress,
+            coinleyPaymentId: paymentId,
         });
     };
 
