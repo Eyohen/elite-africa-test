@@ -54,7 +54,7 @@ export default function Chowdeck() {
     const form = useForm<TransferForm>({
         resolver: zodResolver(TransferFormSchema),
         defaultValues: {
-            bank: '12345',
+            bank: '100039', // paystack titan code
             accountNumber: '',
             amount: 0,
             coin: Coin.USDT,
@@ -113,27 +113,27 @@ export default function Chowdeck() {
                 transfer({
                     reference: res.reference,
                     walletAddress: crypto.randomUUID(),
-                bankCode: form.watch('bank'),
+                    bankCode: form.watch('bank'),
                     coinleyPaymentId: crypto.randomUUID(),
                     network: network,
                     token: token,
                     transactionHash: crypto.randomUUID(),
-            });
-        } else {
-            setCoinleyModalData({
-                amount:
-                    data.currency === Currency.USDT
-                        ? data.amount
-                        : data.convertedAmount,
-                metadata: {
-                    accountNumber: data.accountNumber,
-                    bankName: bankName,
-                    bankCode: bankCode,
-                    accountName:
-                        validateAccountNumberQueryData.data.accountName,
-                },
-            });
-            setIsPaymentModalOpen(true);
+                });
+            } else {
+                setCoinleyModalData({
+                    amount:
+                        data.currency === Currency.USDT
+                            ? data.amount
+                            : data.convertedAmount,
+                    metadata: {
+                        accountNumber: data.accountNumber,
+                        bankName: bankName,
+                        bankCode: bankCode,
+                        accountName:
+                            validateAccountNumberQueryData.data.accountName,
+                    },
+                });
+                setIsPaymentModalOpen(true);
             }
         } catch (err) {
             console.error('Transfer initiation failed', err);
@@ -143,6 +143,10 @@ export default function Chowdeck() {
     const handlePaymentSuccess = async ({
         paymentDetails,
         transactionHash,
+        senderAddress,
+        network,
+        currency,
+        paymentId,
     }: CoinleyModalSuccessData) => {
         console.log('Payment success:', {
             paymentDetails,
@@ -154,10 +158,13 @@ export default function Chowdeck() {
         setIsEliteModalOpen(true);
 
         transfer({
-            amount: coinleyModalData.amount,
-            accountNumber: coinleyModalData.metadata!.accountNumber,
             bankCode: bankCode,
-            accountName: validateAccountNumberQueryData.data!.accountName,
+            reference: paymentReference,
+            token: currency,
+            network,
+            transactionHash,
+            walletAddress: senderAddress,
+            coinleyPaymentId: paymentId,
         });
     };
 
