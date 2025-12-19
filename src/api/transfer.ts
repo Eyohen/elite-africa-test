@@ -1,12 +1,13 @@
 import { URL } from '@/url';
 
 import type {
-    TransferNairaPayload,
+    InitiateTransferPayload,
+    TransferPaymentPayload,
     TransferNairaResponse,
 } from '@/types/payment';
 
-export async function transferNaira(
-    data: TransferNairaPayload
+export async function transferPayment(
+    data: TransferPaymentPayload
 ): Promise<TransferNairaResponse['data']> {
     const res = await fetch(`${URL}/api/v1/payments/transfer`, {
         method: 'POST',
