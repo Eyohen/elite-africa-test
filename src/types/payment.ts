@@ -111,9 +111,43 @@ export type ValidateAccountNumberPayload = {
     bankCode: string;
 };
 
-export type TransferNairaPayload = {
-    amount: number;
-    accountNumber: string;
+export type TransferPaymentPayload = {
+    reference: string;
+    walletAddress: string;
     bankCode: string;
-    accountName: string;
+    coinleyPaymentId: string;
+    network: string;
+    token: string;
+    transactionHash: string;
+};
+
+export type InitiateTransferPayload = {
+    amount: number;
+    recipientAccountNumber: string;
+    recipientName: string;
+    recipientBankName: string;
+};
+
+export type CreatePaymentResponse = {
+    data: {
+        amount: number;
+        currency: string;
+        internalCode: string;
+        customerId: string;
+        id: string;
+        reference: string;
+        walletAddress: string;
+        contractAddress: string;
+        coinleyPaymentId?: string;
+        phoneNumber?: string;
+        email?: string;
+        initialBillingItemId: string;
+        transactionHash: string;
+        status: 'SUCCESS' | 'PENDING' | 'FAILED';
+        merchantWallet: string;
+        coinleyWallet: string;
+        merchantPercentage: number;
+        coinleyPercentage: number;
+        splitterPaymentId: string;
+    };
 };
