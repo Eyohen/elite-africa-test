@@ -16,7 +16,7 @@ export default function FundWalletBanner({
                 backgroundImage: `url(${backgroundImage})`,
             }}
         >
-            <div className='flex-1 inline-flex flex-col justify-center items-start gap-2'>
+            <div className='flex-1 inline-flex flex-col justify-center items-start gap-2 leading-[120%]'>
                 <div className='w-80 justify-start text-primary'>
                     <span className='text-Text-Tokens-Text-primary-Blue text-sm font-bold leading-4'>
                         Chowdeck Stan? No Worries!
