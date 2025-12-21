@@ -1,7 +1,7 @@
 import { NetworkProvider } from '@/types';
 
-export const TOTAL_FEE_RATE = 0.005; // 0.5%
-export const BETTING_TRANSFER_PLATFORM_RATE = 0.02; // 2%
+export const TOTAL_FEE_RATE = 0.01; // 1%
+export const BETTING_TRANSFER_PLATFORM_RATE = 0.01; // 1%
 
 export const SUPPORTED_NETWORKS = [
     { id: 'mtn', name: 'MTN', logo: '/icons/mtn.svg' },
