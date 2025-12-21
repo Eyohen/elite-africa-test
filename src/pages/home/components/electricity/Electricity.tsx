@@ -216,7 +216,7 @@ export default function ElectricitySection({
                                     value={field.value}
                                 >
                                     <FormControl>
-                                        <SelectTrigger className='border-gray-200 focus:border-blue-500 focus:ring-blue-500 w-full h-12! cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500'>
+                                        <SelectTrigger className='border-gray-200 focus:border-blue-500 focus:ring-blue-500 w-full h-12! cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 rounded-lg!'>
                                             <SelectValue placeholder='Select provider...' />
                                         </SelectTrigger>
                                     </FormControl>
