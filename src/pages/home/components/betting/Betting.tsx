@@ -137,40 +137,39 @@ export default function BettingSection({
     };
 
     return (
-        <div className='flex flex-col gap-4'>
-            <Form {...form}>
-                <form
-                    onSubmit={form.handleSubmit(onSubmit)}
-                    className='flex flex-col gap-6 self-stretch billingItems-start w-full'
-                >
-                    {/* Provider Selection */}
-                    <FormField
-                        control={form.control}
-                        name='provider'
-                        render={({ field }) => (
-                            <FormItem className='w-full'>
-                                <EliteLabel>Select service provider</EliteLabel>
-                                <Select
-                                    onValueChange={field.onChange}
-                                    value={field.value}
-                                >
-                                    <FormControl>
-                                        <SelectTrigger className='border-gray-200 focus:border-blue-500 focus:ring-blue-500 w-full h-12! cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 rounded-lg!'>
-                                            <SelectValue placeholder='Select service provider...' />
-                                        </SelectTrigger>
-                                    </FormControl>
-                                    <SelectContent className='border-0'>
-                                        {items.map((i) => (
-                                            <SelectItem
-                                                key={i.name}
-                                                value={i.name}
-                                                className={cn(
-                                                    field.value === i.name &&
-                                                        'bg-blue-100! opacity-50'
-                                                )}
-                                            >
-                                                <div className='flex billingItems-center space-x-3 w-full'>
-                                                    {/* <span>
+        <Form {...form}>
+            <form
+                onSubmit={form.handleSubmit(onSubmit)}
+                className='flex flex-col gap-6 self-stretch billingItems-start w-full'
+            >
+                {/* Provider Selection */}
+                <FormField
+                    control={form.control}
+                    name='provider'
+                    render={({ field }) => (
+                        <FormItem className='w-full'>
+                            <EliteLabel>Select service provider</EliteLabel>
+                            <Select
+                                onValueChange={field.onChange}
+                                value={field.value}
+                            >
+                                <FormControl>
+                                    <SelectTrigger className='border-gray-200 focus:border-blue-500 focus:ring-blue-500 w-full h-12! cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 rounded-lg!'>
+                                        <SelectValue placeholder='Select service provider...' />
+                                    </SelectTrigger>
+                                </FormControl>
+                                <SelectContent className='border-0'>
+                                    {items.map((i) => (
+                                        <SelectItem
+                                            key={i.name}
+                                            value={i.name}
+                                            className={cn(
+                                                field.value === i.name &&
+                                                    'bg-blue-100! opacity-50'
+                                            )}
+                                        >
+                                            <div className='flex billingItems-center space-x-3 w-full'>
+                                                {/* <span>
                             <Image
                               alt={`${p.providerName} logo`}
                               src={""}
@@ -178,63 +177,62 @@ export default function BettingSection({
                               width={25}
                             />
                           </span> */}
-                                                    <span>{i.name}</span>
-                                                </div>
-                                            </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
-                                <FormMessage />
-                            </FormItem>
-                        )}
-                    />
+                                                <span>{i.name}</span>
+                                            </div>
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
 
-                    {/* User ID */}
-                    <FormField
-                        control={form.control}
-                        name='userId'
-                        render={({ field }) => (
-                            <FormItem className='w-full'>
-                                <EliteLabel>User ID</EliteLabel>
-                                <FormControl>
-                                    <div className='relative'>
-                                        <BillInput
-                                            type='number'
-                                            placeholder="What's your user ID?"
-                                            {...field}
-                                            disabled={!form.watch('provider')}
-                                            onChange={(e) => {
-                                                field.onChange(e);
-                                                reset();
-                                            }}
-                                        />
-                                    </div>
-                                </FormControl>
-                                {isSuccess && (
-                                    <span className='text-blue-700 flex gap-1 text-[13px] billingItems-center'>
-                                        <Check className='w-4 h-4' />
-                                        {data.FullName}
-                                    </span>
-                                )}
-                                {isPending && (
-                                    <span className='text-red-500 flex gap-2 text-xs'>
-                                        <LoaderTree className='animate-spin' />{' '}
-                                        Validating...
-                                    </span>
-                                )}
-                                <FormMessage />
-                            </FormItem>
-                        )}
-                    />
+                {/* User ID */}
+                <FormField
+                    control={form.control}
+                    name='userId'
+                    render={({ field }) => (
+                        <FormItem className='w-full'>
+                            <EliteLabel>User ID</EliteLabel>
+                            <FormControl>
+                                <div className='relative'>
+                                    <BillInput
+                                        type='number'
+                                        placeholder="What's your user ID?"
+                                        {...field}
+                                        disabled={!form.watch('provider')}
+                                        onChange={(e) => {
+                                            field.onChange(e);
+                                            reset();
+                                        }}
+                                    />
+                                </div>
+                            </FormControl>
+                            {isSuccess && (
+                                <span className='text-blue-700 flex gap-1 text-[13px] billingItems-center'>
+                                    <Check className='w-4 h-4' />
+                                    {data.FullName}
+                                </span>
+                            )}
+                            {isPending && (
+                                <span className='text-red-500 flex gap-2 text-xs'>
+                                    <LoaderTree className='animate-spin' />{' '}
+                                    Validating...
+                                </span>
+                            )}
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
 
-                    <PaySection
-                        disable={isPending || isError}
-                        text='payment'
-                        minAmountNotice={`$${minimumAmount}`}
-                        category={Category.GAMING}
-                    />
-                </form>
-            </Form>
-        </div>
+                <PaySection
+                    disable={isPending || isError}
+                    text='payment'
+                    minAmountNotice={`$${minimumAmount}`}
+                    category={Category.GAMING}
+                />
+            </form>
+        </Form>
     );
 }

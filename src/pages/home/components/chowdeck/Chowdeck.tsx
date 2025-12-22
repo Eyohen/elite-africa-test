@@ -179,98 +179,96 @@ export default function Chowdeck() {
     };
     return (
         <>
-            <div className='flex flex-col bg-white gap-4 rounded-2xl'>
-                <Form {...form}>
-                    <form
-                        onSubmit={(e) => {
-                            form.handleSubmit(onSubmit)(e);
-                        }}
-                        className='flex flex-col gap-6 self-stretch items-start w-full'
-                    >
-                        <div className='self-stretch flex flex-col justify-start items-start gap-1'>
-                            <FormField
-                                control={form.control}
-                                name='accountNumber'
-                                render={({ field }) => (
-                                    <FormItem className='w-full col-span-5'>
-                                        <EliteLabel className='text-base font-bold text-black!'>
-                                            Chowdeck Funding Account Details
-                                        </EliteLabel>
-                                        <FormControl>
-                                            <div className='relative'>
-                                                <BillInput
-                                                    type='number'
-                                                    placeholder="What's your account number?"
-                                                    {...field}
-                                                    onChange={(e) => {
-                                                        field.onChange(e);
+            <Form {...form}>
+                <form
+                    onSubmit={(e) => {
+                        form.handleSubmit(onSubmit)(e);
+                    }}
+                    className='flex flex-col gap-6 self-stretch items-start w-full'
+                >
+                    <div className='self-stretch flex flex-col justify-start items-start gap-1'>
+                        <FormField
+                            control={form.control}
+                            name='accountNumber'
+                            render={({ field }) => (
+                                <FormItem className='w-full col-span-5'>
+                                    <EliteLabel className='text-base font-bold text-black!'>
+                                        Chowdeck Funding Account Details
+                                    </EliteLabel>
+                                    <FormControl>
+                                        <div className='relative'>
+                                            <BillInput
+                                                type='number'
+                                                placeholder="What's your account number?"
+                                                {...field}
+                                                onChange={(e) => {
+                                                    field.onChange(e);
 
-                                                        validateAccountNumberQueryData.reset();
-                                                    }}
-                                                    className='border-0 ring-[0.2px]! ring-[#E5E5E580! rounded-xl'
-                                                />
-                                                <div className='absolute top-4 right-2'>
-                                                    {validateAccountNumberQueryData.isSuccess && (
-                                                        <span className='text-blue-700 flex gap-0 text-[13px] billingItems-center justify-center items-center'>
-                                                            <Check className='w-4 h-4' />
-                                                            {
-                                                                validateAccountNumberQueryData
-                                                                    .data
-                                                                    .accountName
-                                                            }
-                                                        </span>
-                                                    )}
+                                                    validateAccountNumberQueryData.reset();
+                                                }}
+                                                className='border-0 ring-[0.2px]! ring-[#E5E5E580! rounded-xl'
+                                            />
+                                            <div className='absolute top-4 right-2'>
+                                                {validateAccountNumberQueryData.isSuccess && (
+                                                    <span className='text-blue-700 flex gap-0 text-[13px] billingItems-center justify-center items-center'>
+                                                        <Check className='w-4 h-4' />
+                                                        {
+                                                            validateAccountNumberQueryData
+                                                                .data
+                                                                .accountName
+                                                        }
+                                                    </span>
+                                                )}
 
-                                                    {validateAccountNumberQueryData.isPending && (
-                                                        <span className='text-red-500 flex gap-1 text-xs'>
-                                                            <LoaderTree className='animate-spin' />{' '}
-                                                            Validating Account
-                                                            Number
-                                                        </span>
-                                                    )}
-                                                </div>
+                                                {validateAccountNumberQueryData.isPending && (
+                                                    <span className='text-red-500 flex gap-1 text-xs'>
+                                                        <LoaderTree className='animate-spin' />{' '}
+                                                        Validating Account
+                                                        Number
+                                                    </span>
+                                                )}
                                             </div>
-                                        </FormControl>
-                                        <FormMessage />
-                                        {validateAccountNumberQueryData.isError && (
-                                            <div className='text-red-500 flex gap-1 text-xs'>
-                                                {
-                                                    validateAccountNumberQueryData
-                                                        .error.message
-                                                }
-                                            </div>
-                                        )}
-                                    </FormItem>
-                                )}
-                            />
-                        </div>
-                        <TransferAmount category={Category.TRANSFER} />
+                                        </div>
+                                    </FormControl>
+                                    <FormMessage />
+                                    {validateAccountNumberQueryData.isError && (
+                                        <div className='text-red-500 flex gap-1 text-xs'>
+                                            {
+                                                validateAccountNumberQueryData
+                                                    .error.message
+                                            }
+                                        </div>
+                                    )}
+                                </FormItem>
+                            )}
+                        />
+                    </div>
+                    <TransferAmount category={Category.TRANSFER} />
 
-                        {/* Payment button */}
-                        <div className='flex justify-end items-center gap-3 self-stretch'>
-                            <Button
-                                type='button'
-                                variant='outline'
-                                className='border-0 text-primary! cursor-pointer hover:bg-blue-100 hover:text-blue-500 h-11 hidden md:block!'
-                            >
-                                Cancel
-                            </Button>
-                            <Button
-                                type='submit'
-                                className='flex-2 bg-primary! hover:bg-indigo-900 text-white font-medium cursor-pointer w-full h-11'
-                                disabled={
-                                    validateAccountNumberQueryData.isPending ||
-                                    transferQueryData.isPending ||
-                                    validateAccountNumberQueryData.isError
-                                }
-                            >
-                                Proceed to Pay
-                                <ShieldCheck className='w-5 h-5' />
-                            </Button>
-                        </div>
-                    </form>
-                </Form>
-            </div>
+                    {/* Payment button */}
+                    <div className='flex justify-end items-center gap-3 self-stretch'>
+                        <Button
+                            type='button'
+                            variant='outline'
+                            className='border-0 text-primary! cursor-pointer hover:bg-blue-100 hover:text-blue-500 h-11 hidden md:block!'
+                        >
+                            Cancel
+                        </Button>
+                        <Button
+                            type='submit'
+                            className='flex-2 bg-primary! hover:bg-indigo-900 text-white font-medium cursor-pointer w-full h-11'
+                            disabled={
+                                validateAccountNumberQueryData.isPending ||
+                                transferQueryData.isPending ||
+                                validateAccountNumberQueryData.isError
+                            }
+                        >
+                            Proceed to Pay
+                            <ShieldCheck className='w-5 h-5' />
+                        </Button>
+                    </div>
+                </form>
+            </Form>
 
             {isPaymentModalOpen && (
                 <CoinleyPaymentModal

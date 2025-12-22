@@ -88,24 +88,22 @@ export default function AirtimeTab({
     };
 
     return (
-        <div className='flex flex-col gap-4'>
-            <Form {...form}>
-                <form
-                    onSubmit={(e) => {
-                        form.handleSubmit(onSubmit)(e);
-                    }}
-                    className='flex flex-col gap-6 self-stretch items-start w-full'
-                >
-                    <NetworkPhoneNumber />
+        <Form {...form}>
+            <form
+                onSubmit={(e) => {
+                    form.handleSubmit(onSubmit)(e);
+                }}
+                className='flex flex-col gap-6 self-stretch items-start w-full'
+            >
+                <NetworkPhoneNumber />
 
-                    <PaySection
-                        text='airtime'
-                        minAmountNotice={`$${minimumAmount}`}
-                        disable={false}
-                        category={Category.AIRTIME}
-                    />
-                </form>
-            </Form>
-        </div>
+                <PaySection
+                    text='airtime'
+                    minAmountNotice={`$${minimumAmount}`}
+                    disable={false}
+                    category={Category.AIRTIME}
+                />
+            </form>
+        </Form>
     );
 }

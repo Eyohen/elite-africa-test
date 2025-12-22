@@ -126,56 +126,54 @@ export default function DataTab({
     };
 
     return (
-        <div className='flex flex-col gap-4'>
-            <Form {...form}>
-                <form
-                    onSubmit={handleSubmit(onSubmit)}
-                    className='flex flex-col gap-6 self-stretch items-start w-full'
-                >
-                    <NetworkPhoneNumber />
-                    <FormField
-                        control={form.control}
-                        name='planId'
-                        render={({ field }) => (
-                            <FormItem className='w-full'>
-                                <EliteLabel>Select your plan</EliteLabel>
-                                <Select
-                                    onValueChange={field.onChange}
-                                    value={field.value || ''}
-                                >
-                                    <FormControl>
-                                        <SelectTrigger className='border-gray-200 focus:border-blue-500 focus:ring-blue-500 w-full h-12! cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 rounded-lg!'>
-                                            <SelectValue placeholder='Select plan...' />
-                                        </SelectTrigger>
-                                    </FormControl>
-                                    <SelectContent className='w-[var(--radix-select-trigger-width)]'>
-                                        {items.map((i) => (
-                                            <SelectItem
-                                                key={i.name}
-                                                value={i.id}
-                                                className='hover:bg-blue-100!'
-                                            >
-                                                <div className='flex items-center space-x-3 w-full'>
-                                                    <span>{i.name}</span>
-                                                </div>
-                                            </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
-                                <FormMessage />
-                            </FormItem>
-                        )}
-                    />
+        <Form {...form}>
+            <form
+                onSubmit={handleSubmit(onSubmit)}
+                className='flex flex-col gap-6 self-stretch items-start w-full'
+            >
+                <NetworkPhoneNumber />
+                <FormField
+                    control={form.control}
+                    name='planId'
+                    render={({ field }) => (
+                        <FormItem className='w-full'>
+                            <EliteLabel>Select your plan</EliteLabel>
+                            <Select
+                                onValueChange={field.onChange}
+                                value={field.value || ''}
+                            >
+                                <FormControl>
+                                    <SelectTrigger className='border-gray-200 focus:border-blue-500 focus:ring-blue-500 w-full h-12! cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 rounded-lg!'>
+                                        <SelectValue placeholder='Select plan...' />
+                                    </SelectTrigger>
+                                </FormControl>
+                                <SelectContent className='w-[var(--radix-select-trigger-width)]'>
+                                    {items.map((i) => (
+                                        <SelectItem
+                                            key={i.name}
+                                            value={i.id}
+                                            className='hover:bg-blue-100!'
+                                        >
+                                            <div className='flex items-center space-x-3 w-full'>
+                                                <span>{i.name}</span>
+                                            </div>
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
 
-                    <PaySection
-                        disable={!form.formState.isValid}
-                        disableInput={true}
-                        text='data worth'
-                        swap={false}
-                        category={Category.DATA}
-                    />
-                </form>
-            </Form>
-        </div>
+                <PaySection
+                    disable={!form.formState.isValid}
+                    disableInput={true}
+                    text='data worth'
+                    swap={false}
+                    category={Category.DATA}
+                />
+            </form>
+        </Form>
     );
 }

@@ -142,162 +142,159 @@ export default function ElectricitySection({
         });
     };
     return (
-        <div className='flex flex-col gap-4 font-gilroy'>
-            <Form {...form}>
-                <form
-                    onSubmit={form.handleSubmit(onSubmit)}
-                    className='flex flex-col gap-6 self-stretch items-start w-full'
-                >
-                    {/* Package Selection */}
-                    <FormField
-                        control={form.control}
-                        name='package'
-                        render={({ field }) => (
-                            <FormItem className='w-full'>
-                                <EliteLabel>Select a Package</EliteLabel>
-                                <FormControl>
-                                    <RadioGroup
-                                        onValueChange={field.onChange}
-                                        value={field.value}
-                                    >
-                                        <div className='flex items-start gap-1.5 self-stretch w-full'>
-                                            <Label
-                                                htmlFor='r1'
-                                                className={cn(
-                                                    'flex p-3 items-center gap-[7.412px] self-stretch border border-[#E5E5E5] rounded-[11.859px] shadow-right-bottom w-1/2 cursor-pointer bg-white',
-                                                    field.value === 'Prepaid' &&
-                                                        'border-[#2563EB]! bg-blue-50'
-                                                )}
-                                            >
-                                                <RadioGroupItem
-                                                    value='Prepaid'
-                                                    id='r1'
-                                                    className='data-[state=checked]:bg-blue-500! [&_svg]:fill-white [&_svg]:left-[28%] [&_svg]:-top-1'
-                                                />
-                                                <span>Prepaid</span>
-                                            </Label>
-                                            <Label
-                                                htmlFor='r2'
-                                                className={cn(
-                                                    'flex p-3 items-center gap-[7.412px] self-stretch border border-[#E5E5E5] rounded-[11.859px] shadow-right-bottom w-1/2 cursor-pointer bg-white',
-                                                    field.value ===
-                                                        'Postpaid' &&
-                                                        'border-[#2563EB]! bg-blue-50'
-                                                )}
-                                            >
-                                                <RadioGroupItem
-                                                    value='Postpaid'
-                                                    id='r2'
-                                                    className='data-[state=checked]:bg-blue-500! [&_svg]:fill-white [&_svg]:left-[28%] [&_svg]:-top-1'
-                                                />
-                                                <span>Postpaid</span>
-                                            </Label>
-                                        </div>
-                                    </RadioGroup>
-                                </FormControl>
-                                <FormMessage />
-                            </FormItem>
-                        )}
-                    />
-
-                    {/* Provider Selection */}
-                    <FormField
-                        control={form.control}
-                        name='provider'
-                        render={({ field }) => (
-                            <FormItem className='w-full'>
-                                <EliteLabel>Select service provider</EliteLabel>
-                                <Select
+        <Form {...form}>
+            <form
+                onSubmit={form.handleSubmit(onSubmit)}
+                className='flex flex-col gap-6 self-stretch items-start w-full'
+            >
+                {/* Package Selection */}
+                <FormField
+                    control={form.control}
+                    name='package'
+                    render={({ field }) => (
+                        <FormItem className='w-full'>
+                            <EliteLabel>Select a Package</EliteLabel>
+                            <FormControl>
+                                <RadioGroup
                                     onValueChange={field.onChange}
                                     value={field.value}
                                 >
-                                    <FormControl>
-                                        <SelectTrigger className='border-gray-200 focus:border-blue-500 focus:ring-blue-500 w-full h-12! cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 rounded-lg!'>
-                                            <SelectValue placeholder='Select provider...' />
-                                        </SelectTrigger>
-                                    </FormControl>
-                                    <SelectContent className='border-0'>
-                                        {items.map((i) => (
-                                            <SelectItem
-                                                key={i.name}
-                                                value={i.name}
-                                                className={cn(
-                                                    field.value === i.name &&
-                                                        'bg-blue-100! opacity-50'
-                                                )}
-                                            >
-                                                <div className='flex items-center space-x-3 w-full'>
-                                                    <span>
-                                                        <img
-                                                            alt={`${i.name} logo`}
-                                                            src={
-                                                                i.image ||
-                                                                'logos/ibedc.png'
-                                                            }
-                                                            height={25}
-                                                            width={25}
-                                                            onError={(e) => {
-                                                                e.currentTarget.src =
-                                                                    'logos/ibedc.png';
-                                                            }}
-                                                        />
-                                                    </span>
-                                                    <span>{i.name}</span>
-                                                </div>
-                                            </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
-                                <FormMessage />
-                            </FormItem>
-                        )}
-                    />
-
-                    {/* Meter Number */}
-                    <FormField
-                        control={form.control}
-                        name='meterNo'
-                        render={({ field }) => (
-                            <FormItem className='w-full'>
-                                <EliteLabel>Meter Number</EliteLabel>
-                                <FormControl>
-                                    <div className='relative'>
-                                        <BillInput
-                                            type='number'
-                                            placeholder="What's your meter number?"
-                                            {...field}
-                                            onChange={(e) => {
-                                                field.onChange(e);
-                                                reset();
-                                            }}
-                                        />
+                                    <div className='flex items-start gap-1.5 self-stretch w-full'>
+                                        <Label
+                                            htmlFor='r1'
+                                            className={cn(
+                                                'flex p-3 items-center gap-[7.412px] self-stretch border border-[#E5E5E5] rounded-[11.859px] shadow-right-bottom w-1/2 cursor-pointer bg-white',
+                                                field.value === 'Prepaid' &&
+                                                    'border-[#2563EB]! bg-blue-50'
+                                            )}
+                                        >
+                                            <RadioGroupItem
+                                                value='Prepaid'
+                                                id='r1'
+                                                className='data-[state=checked]:bg-blue-500! [&_svg]:fill-white [&_svg]:left-[28%] [&_svg]:-top-1'
+                                            />
+                                            <span>Prepaid</span>
+                                        </Label>
+                                        <Label
+                                            htmlFor='r2'
+                                            className={cn(
+                                                'flex p-3 items-center gap-[7.412px] self-stretch border border-[#E5E5E5] rounded-[11.859px] shadow-right-bottom w-1/2 cursor-pointer bg-white',
+                                                field.value === 'Postpaid' &&
+                                                    'border-[#2563EB]! bg-blue-50'
+                                            )}
+                                        >
+                                            <RadioGroupItem
+                                                value='Postpaid'
+                                                id='r2'
+                                                className='data-[state=checked]:bg-blue-500! [&_svg]:fill-white [&_svg]:left-[28%] [&_svg]:-top-1'
+                                            />
+                                            <span>Postpaid</span>
+                                        </Label>
                                     </div>
-                                </FormControl>
-                                {isSuccess && (
-                                    <span className='text-blue-700 flex gap-1 text-[13px] items-center'>
-                                        <Check className='w-4 h-4' />
-                                        {data.FullName}
-                                    </span>
-                                )}
-                                {isPending && (
-                                    <span className='text-red-500 flex gap-2 text-xs'>
-                                        <LoaderTree className='animate-spin' />{' '}
-                                        Validating...
-                                    </span>
-                                )}
-                                <FormMessage />
-                            </FormItem>
-                        )}
-                    />
+                                </RadioGroup>
+                            </FormControl>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
 
-                    <PaySection
-                        disable={isPending || isError}
-                        text='token'
-                        minAmountNotice={`₦${minimumAmount}`}
-                        category={Category.ELECTRICITY}
-                    />
-                </form>
-            </Form>
-        </div>
+                {/* Provider Selection */}
+                <FormField
+                    control={form.control}
+                    name='provider'
+                    render={({ field }) => (
+                        <FormItem className='w-full'>
+                            <EliteLabel>Select service provider</EliteLabel>
+                            <Select
+                                onValueChange={field.onChange}
+                                value={field.value}
+                            >
+                                <FormControl>
+                                    <SelectTrigger className='border-gray-200 focus:border-blue-500 focus:ring-blue-500 w-full h-12! cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 rounded-lg!'>
+                                        <SelectValue placeholder='Select provider...' />
+                                    </SelectTrigger>
+                                </FormControl>
+                                <SelectContent className='border-0'>
+                                    {items.map((i) => (
+                                        <SelectItem
+                                            key={i.name}
+                                            value={i.name}
+                                            className={cn(
+                                                field.value === i.name &&
+                                                    'bg-blue-100! opacity-50'
+                                            )}
+                                        >
+                                            <div className='flex items-center space-x-3 w-full'>
+                                                <span>
+                                                    <img
+                                                        alt={`${i.name} logo`}
+                                                        src={
+                                                            i.image ||
+                                                            'logos/ibedc.png'
+                                                        }
+                                                        height={25}
+                                                        width={25}
+                                                        onError={(e) => {
+                                                            e.currentTarget.src =
+                                                                'logos/ibedc.png';
+                                                        }}
+                                                    />
+                                                </span>
+                                                <span>{i.name}</span>
+                                            </div>
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+
+                {/* Meter Number */}
+                <FormField
+                    control={form.control}
+                    name='meterNo'
+                    render={({ field }) => (
+                        <FormItem className='w-full'>
+                            <EliteLabel>Meter Number</EliteLabel>
+                            <FormControl>
+                                <div className='relative'>
+                                    <BillInput
+                                        type='number'
+                                        placeholder="What's your meter number?"
+                                        {...field}
+                                        onChange={(e) => {
+                                            field.onChange(e);
+                                            reset();
+                                        }}
+                                    />
+                                </div>
+                            </FormControl>
+                            {isSuccess && (
+                                <span className='text-blue-700 flex gap-1 text-[13px] items-center'>
+                                    <Check className='w-4 h-4' />
+                                    {data.FullName}
+                                </span>
+                            )}
+                            {isPending && (
+                                <span className='text-red-500 flex gap-2 text-xs'>
+                                    <LoaderTree className='animate-spin' />{' '}
+                                    Validating...
+                                </span>
+                            )}
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+
+                <PaySection
+                    disable={isPending || isError}
+                    text='token'
+                    minAmountNotice={`₦${minimumAmount}`}
+                    category={Category.ELECTRICITY}
+                />
+            </form>
+        </Form>
     );
 }

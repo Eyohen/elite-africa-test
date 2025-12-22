@@ -177,154 +177,152 @@ export default function CableTVSection({
     };
 
     return (
-        <div className='flex flex-col gap-4'>
-            <Form {...form}>
-                <form
-                    onSubmit={form.handleSubmit(onSubmit)}
-                    className='flex flex-col gap-4 self-stretch items-start w-full'
-                >
-                    {/* Provider Selection */}
-                    <FormField
-                        control={form.control}
-                        name='provider'
-                        render={({ field }) => (
-                            <FormItem className='w-full'>
-                                <EliteLabel>Select service provider</EliteLabel>
-                                <Select
-                                    onValueChange={field.onChange}
-                                    value={field.value}
-                                >
-                                    <FormControl>
-                                        <SelectTrigger className='border-gray-200 focus:border-blue-500 focus:ring-blue-500 w-full h-12! cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 rounded-lg!'>
-                                            <SelectValue placeholder='Select service provider...' />
-                                        </SelectTrigger>
-                                    </FormControl>
-                                    <SelectContent className='border-0'>
-                                        {providers.map((p) => (
-                                            <SelectItem
-                                                key={p}
-                                                value={p}
-                                                className={cn(
-                                                    field.value === p &&
-                                                        'bg-blue-100! opacity-50'
-                                                )}
-                                            >
-                                                <div className='flex items-center space-x-3 w-full'>
-                                                    {/* <span>
-                            <Image
-                              alt={`${p.providerName} logo`}
-                              src={""}
-                              height={25}
-                              width={25}
-                            />
-                          </span> */}
-                                                    <span>{p}</span>
-                                                </div>
-                                            </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
-                                <FormMessage />
-                            </FormItem>
-                        )}
-                    />
-
-                    {/* Package Selection */}
-                    <FormField
-                        control={form.control}
-                        name='package'
-                        render={({ field }) => (
-                            <FormItem className='w-full'>
-                                <EliteLabel>Package</EliteLabel>
-                                <Select
-                                    onValueChange={field.onChange}
-                                    value={field.value}
-                                >
-                                    <FormControl>
-                                        <SelectTrigger className='border-gray-200 focus:border-blue-500 focus:ring-blue-500 w-full h-12! cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 rounded-lg!'>
-                                            <SelectValue placeholder='Select a package...' />
-                                        </SelectTrigger>
-                                    </FormControl>
-                                    <SelectContent className='border-0'>
-                                        {packages.map((p) => (
-                                            <SelectItem
-                                                key={p.name}
-                                                value={p.name}
-                                                className={cn(
-                                                    field.value === p.name &&
-                                                        'bg-blue-100! opacity-50'
-                                                )}
-                                            >
-                                                <div className='flex items-center space-x-3 w-full'>
-                                                    {/* <span>
-                            <Image
-                              alt={`${p.providerName} logo`}
-                              src={""}
-                              height={25}
-                              width={25}
-                            />
-                          </span> */}
-                                                    <span>{`${
-                                                        p.name
-                                                    } (₦${Math.round(
-                                                        p.amount / 100
-                                                    )})`}</span>
-                                                </div>
-                                            </SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
-                                <FormMessage />
-                            </FormItem>
-                        )}
-                    />
-
-                    {/* Meter Number */}
-                    <FormField
-                        control={form.control}
-                        name='smartCardNumber'
-                        render={({ field }) => (
-                            <FormItem className='w-full'>
-                                <EliteLabel>Smart Card Number</EliteLabel>
+        <Form {...form}>
+            <form
+                onSubmit={form.handleSubmit(onSubmit)}
+                className='flex flex-col gap-4 self-stretch items-start w-full'
+            >
+                {/* Provider Selection */}
+                <FormField
+                    control={form.control}
+                    name='provider'
+                    render={({ field }) => (
+                        <FormItem className='w-full'>
+                            <EliteLabel>Select service provider</EliteLabel>
+                            <Select
+                                onValueChange={field.onChange}
+                                value={field.value}
+                            >
                                 <FormControl>
-                                    <div className='relative'>
-                                        <BillInput
-                                            type='number'
-                                            placeholder="What's your smart card number?"
-                                            {...field}
-                                            onChange={(e) => {
-                                                field.onChange(e);
-                                                reset();
-                                            }}
-                                        />
-                                    </div>
+                                    <SelectTrigger className='border-gray-200 focus:border-blue-500 focus:ring-blue-500 w-full h-12! cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 rounded-lg!'>
+                                        <SelectValue placeholder='Select service provider...' />
+                                    </SelectTrigger>
                                 </FormControl>
-                                {isSuccess && (
-                                    <span className='text-blue-700 flex gap-1 text-[13px] items-center'>
-                                        <Check className='w-4 h-4' />
-                                        {data.FullName}
-                                    </span>
-                                )}
-                                {isPending && (
-                                    <span className='text-red-500 flex gap-2 text-xs'>
-                                        <LoaderTree className='animate-spin' />{' '}
-                                        Validating...
-                                    </span>
-                                )}
-                                <FormMessage />
-                            </FormItem>
-                        )}
-                    />
+                                <SelectContent className='border-0'>
+                                    {providers.map((p) => (
+                                        <SelectItem
+                                            key={p}
+                                            value={p}
+                                            className={cn(
+                                                field.value === p &&
+                                                    'bg-blue-100! opacity-50'
+                                            )}
+                                        >
+                                            <div className='flex items-center space-x-3 w-full'>
+                                                {/* <span>
+                            <Image
+                              alt={`${p.providerName} logo`}
+                              src={""}
+                              height={25}
+                              width={25}
+                            />
+                          </span> */}
+                                                <span>{p}</span>
+                                            </div>
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
 
-                    <PaySection
-                        disable={isPending || isError}
-                        disableInput={true}
-                        text='tv subscription'
-                        swap={false}
-                        category={Category.TV}
-                    />
-                </form>
-            </Form>
-        </div>
+                {/* Package Selection */}
+                <FormField
+                    control={form.control}
+                    name='package'
+                    render={({ field }) => (
+                        <FormItem className='w-full'>
+                            <EliteLabel>Package</EliteLabel>
+                            <Select
+                                onValueChange={field.onChange}
+                                value={field.value}
+                            >
+                                <FormControl>
+                                    <SelectTrigger className='border-gray-200 focus:border-blue-500 focus:ring-blue-500 w-full h-12! cursor-pointer focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:border-blue-500 rounded-lg!'>
+                                        <SelectValue placeholder='Select a package...' />
+                                    </SelectTrigger>
+                                </FormControl>
+                                <SelectContent className='border-0'>
+                                    {packages.map((p) => (
+                                        <SelectItem
+                                            key={p.name}
+                                            value={p.name}
+                                            className={cn(
+                                                field.value === p.name &&
+                                                    'bg-blue-100! opacity-50'
+                                            )}
+                                        >
+                                            <div className='flex items-center space-x-3 w-full'>
+                                                {/* <span>
+                            <Image
+                              alt={`${p.providerName} logo`}
+                              src={""}
+                              height={25}
+                              width={25}
+                            />
+                          </span> */}
+                                                <span>{`${
+                                                    p.name
+                                                } (₦${Math.round(
+                                                    p.amount / 100
+                                                )})`}</span>
+                                            </div>
+                                        </SelectItem>
+                                    ))}
+                                </SelectContent>
+                            </Select>
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+
+                {/* Meter Number */}
+                <FormField
+                    control={form.control}
+                    name='smartCardNumber'
+                    render={({ field }) => (
+                        <FormItem className='w-full'>
+                            <EliteLabel>Smart Card Number</EliteLabel>
+                            <FormControl>
+                                <div className='relative'>
+                                    <BillInput
+                                        type='number'
+                                        placeholder="What's your smart card number?"
+                                        {...field}
+                                        onChange={(e) => {
+                                            field.onChange(e);
+                                            reset();
+                                        }}
+                                    />
+                                </div>
+                            </FormControl>
+                            {isSuccess && (
+                                <span className='text-blue-700 flex gap-1 text-[13px] items-center'>
+                                    <Check className='w-4 h-4' />
+                                    {data.FullName}
+                                </span>
+                            )}
+                            {isPending && (
+                                <span className='text-red-500 flex gap-2 text-xs'>
+                                    <LoaderTree className='animate-spin' />{' '}
+                                    Validating...
+                                </span>
+                            )}
+                            <FormMessage />
+                        </FormItem>
+                    )}
+                />
+
+                <PaySection
+                    disable={isPending || isError}
+                    disableInput={true}
+                    text='tv subscription'
+                    swap={false}
+                    category={Category.TV}
+                />
+            </form>
+        </Form>
     );
 }
