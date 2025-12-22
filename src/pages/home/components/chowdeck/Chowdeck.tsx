@@ -7,7 +7,6 @@ import {
     FormControl,
     FormField,
     FormItem,
-    FormLabel,
     FormMessage,
 } from '@/components/ui/form';
 import TransferAmount from './components/TransferAmount';
@@ -26,6 +25,7 @@ import { LoaderTree } from '@/components/icons/loader';
 import TransferSuccessfulModal from './components/TransferSuccessfulModal';
 import { env } from '@/config/env';
 import { Category } from '@/types/billingitem';
+import EliteLabel from '@/components/EliteLabel';
 
 const defaultCoinleyModalData = {
     amount: 0,
@@ -193,9 +193,9 @@ export default function Chowdeck() {
                                 name='accountNumber'
                                 render={({ field }) => (
                                     <FormItem className='w-full col-span-5'>
-                                        <FormLabel className='text-base font-bold text-black!'>
+                                        <EliteLabel className='text-base font-bold text-black!'>
                                             Chowdeck Funding Account Details
-                                        </FormLabel>
+                                        </EliteLabel>
                                         <FormControl>
                                             <div className='relative'>
                                                 <BillInput

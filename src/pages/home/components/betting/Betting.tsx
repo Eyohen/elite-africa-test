@@ -5,7 +5,6 @@ import {
     FormControl,
     FormField,
     FormItem,
-    FormLabel,
     FormMessage,
 } from '@/components/ui/form';
 import {
@@ -33,6 +32,7 @@ import { BettingSchema, type BettingForm } from './betting.schema';
 import { Currency } from '@/types';
 import { LoaderTree } from '@/components/icons/loader';
 import { minimumAmount } from './betting.constant';
+import EliteLabel from '@/components/EliteLabel';
 
 interface BettingProps {
     handleBillPayment: (data: PayBillDataV2) => void;
@@ -149,9 +149,7 @@ export default function BettingSection({
                         name='provider'
                         render={({ field }) => (
                             <FormItem className='w-full'>
-                                <FormLabel className='text-sm font-medium text-gray-700'>
-                                    Select service provider
-                                </FormLabel>
+                                <EliteLabel>Select service provider</EliteLabel>
                                 <Select
                                     onValueChange={field.onChange}
                                     value={field.value}
@@ -197,9 +195,7 @@ export default function BettingSection({
                         name='userId'
                         render={({ field }) => (
                             <FormItem className='w-full'>
-                                <FormLabel className='text-sm font-medium text-gray-700'>
-                                    User ID
-                                </FormLabel>
+                                <EliteLabel>User ID</EliteLabel>
                                 <FormControl>
                                     <div className='relative'>
                                         <BillInput

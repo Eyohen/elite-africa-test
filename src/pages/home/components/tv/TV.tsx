@@ -5,7 +5,6 @@ import {
     FormControl,
     FormField,
     FormItem,
-    FormLabel,
     FormMessage,
 } from '@/components/ui/form';
 import {
@@ -36,6 +35,7 @@ import { Currency } from '@/types';
 import { convertNairaToUsdt } from '@/helpers/convertNairaToUsdt';
 import { addPlatformFee } from '@/helpers/plaftorm-fee';
 import { LoaderTree } from '@/components/icons/loader';
+import EliteLabel from '@/components/EliteLabel';
 
 interface cableTVProps {
     handleBillPayment: (data: PayBillDataV2) => void;
@@ -189,9 +189,7 @@ export default function CableTVSection({
                         name='provider'
                         render={({ field }) => (
                             <FormItem className='w-full'>
-                                <FormLabel className='text-sm font-medium text-gray-700'>
-                                    Select service provider
-                                </FormLabel>
+                                <EliteLabel>Select service provider</EliteLabel>
                                 <Select
                                     onValueChange={field.onChange}
                                     value={field.value}
@@ -237,9 +235,7 @@ export default function CableTVSection({
                         name='package'
                         render={({ field }) => (
                             <FormItem className='w-full'>
-                                <FormLabel className='text-sm font-medium text-gray-700'>
-                                    Package
-                                </FormLabel>
+                                <EliteLabel>Package</EliteLabel>
                                 <Select
                                     onValueChange={field.onChange}
                                     value={field.value}
@@ -289,9 +285,7 @@ export default function CableTVSection({
                         name='smartCardNumber'
                         render={({ field }) => (
                             <FormItem className='w-full'>
-                                <FormLabel className='text-sm font-medium text-gray-700'>
-                                    Smart Card Number
-                                </FormLabel>
+                                <EliteLabel>Smart Card Number</EliteLabel>
                                 <FormControl>
                                     <div className='relative'>
                                         <BillInput

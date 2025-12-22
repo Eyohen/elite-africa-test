@@ -5,7 +5,6 @@ import {
     FormControl,
     FormField,
     FormItem,
-    FormLabel,
     FormMessage,
 } from '@/components/ui/form';
 import { Label } from '@/components/ui/label';
@@ -35,6 +34,7 @@ import { useCoinley } from '@/contexts/coinleyContext';
 import { Currency } from '@/types';
 import { LoaderTree } from '@/components/icons/loader';
 import { minimumAmount } from './electricity.constant';
+import EliteLabel from '@/components/EliteLabel';
 
 interface ElectricityProps {
     handleBillPayment: (data: PayBillDataV2) => void;
@@ -154,9 +154,7 @@ export default function ElectricitySection({
                         name='package'
                         render={({ field }) => (
                             <FormItem className='w-full'>
-                                <FormLabel className='text-sm font-medium text-gray-700'>
-                                    Select a Package
-                                </FormLabel>
+                                <EliteLabel>Select a Package</EliteLabel>
                                 <FormControl>
                                     <RadioGroup
                                         onValueChange={field.onChange}
@@ -208,9 +206,7 @@ export default function ElectricitySection({
                         name='provider'
                         render={({ field }) => (
                             <FormItem className='w-full'>
-                                <FormLabel className='text-sm font-medium text-gray-700'>
-                                    Select service provider
-                                </FormLabel>
+                                <EliteLabel>Select service provider</EliteLabel>
                                 <Select
                                     onValueChange={field.onChange}
                                     value={field.value}
@@ -263,9 +259,7 @@ export default function ElectricitySection({
                         name='meterNo'
                         render={({ field }) => (
                             <FormItem className='w-full'>
-                                <FormLabel className='text-sm font-medium text-gray-700'>
-                                    Meter Number
-                                </FormLabel>
+                                <EliteLabel>Meter Number</EliteLabel>
                                 <FormControl>
                                     <div className='relative'>
                                         <BillInput

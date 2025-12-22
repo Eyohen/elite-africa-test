@@ -5,7 +5,6 @@ import {
     FormControl,
     FormField,
     FormItem,
-    FormLabel,
     FormMessage,
 } from '@/components/ui/form';
 import {
@@ -32,6 +31,7 @@ import { toast } from 'sonner';
 import { DataFormSchema, type DataForm } from './data.schema';
 import { convertNairaToUsdt } from '@/helpers/convertNairaToUsdt';
 import { addPlatformFee } from '@/helpers/plaftorm-fee';
+import EliteLabel from '@/components/EliteLabel';
 
 interface DataTabProps {
     setBiller: (biller: { provider: string; package: string }) => void;
@@ -138,9 +138,7 @@ export default function DataTab({
                         name='planId'
                         render={({ field }) => (
                             <FormItem className='w-full'>
-                                <FormLabel className='text-sm font-medium text-gray-700'>
-                                    Select your plan
-                                </FormLabel>
+                                <EliteLabel>Select your plan</EliteLabel>
                                 <Select
                                     onValueChange={field.onChange}
                                     value={field.value || ''}

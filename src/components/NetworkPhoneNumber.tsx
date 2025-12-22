@@ -1,7 +1,6 @@
 import { SUPPORTED_NETWORKS } from '@/constants';
 import BillInput from './Input';
 import { FormControl, FormField, FormItem } from './ui/form';
-import { Label } from './ui/label';
 import {
     Select,
     SelectContent,
@@ -14,6 +13,7 @@ import { detectNetwork } from '@/helpers/detectPhoneNetwork';
 import { NetworkProvider } from '@/types';
 import { useFormContext } from 'react-hook-form';
 import type { AirtimeForm } from '@/pages/home/components/airtime/airtime.schema';
+import EliteLabel from './EliteLabel';
 
 export default function NetworkPhoneNumber() {
     const form = useFormContext<AirtimeForm>();
@@ -35,15 +35,8 @@ export default function NetworkPhoneNumber() {
     }, [phone]);
 
     return (
-        <div className='flex flex-col w-full space-y-2'>
-            <div>
-                <Label
-                    htmlFor='network'
-                    className='text-sm font-medium text-gray-700'
-                >
-                    Phone Number
-                </Label>
-            </div>
+        <div className='flex flex-col w-full space-y-1'>
+            <EliteLabel>Phone Number</EliteLabel>
             <div className='flex items-center gap-3 bg-white rounded-xl shadow-[0px_3px_6px_-3px_rgba(0,0,0,0.04)] outline-[0.75px] outline-neutral-200  py-2.5 h-12 w-full'>
                 {/* Network selector */}
                 <div className='grid grid-cols-6 relative w-full'>
