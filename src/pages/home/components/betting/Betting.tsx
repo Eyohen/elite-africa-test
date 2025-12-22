@@ -37,10 +37,12 @@ import EliteLabel from '@/components/EliteLabel';
 interface BettingProps {
     handleBillPayment: (data: PayBillDataV2) => void;
     setBiller: (biller: { provider: string; package: string }) => void;
+    className: string;
 }
 export default function BettingSection({
     handleBillPayment,
     setBiller,
+    className,
 }: BettingProps) {
     const [items, setItems] = useState<BillingItemV2[]>([]);
     const billingItems = useBillingItems();
@@ -138,10 +140,7 @@ export default function BettingSection({
 
     return (
         <Form {...form}>
-            <form
-                onSubmit={form.handleSubmit(onSubmit)}
-                className='flex flex-col gap-6 self-stretch billingItems-start w-full'
-            >
+            <form onSubmit={form.handleSubmit(onSubmit)} className={className}>
                 {/* Provider Selection */}
                 <FormField
                     control={form.control}

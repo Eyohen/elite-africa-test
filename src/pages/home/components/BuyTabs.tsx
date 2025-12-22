@@ -49,6 +49,7 @@ export default function BuyTabs({
                     <tab.component
                         setBiller={setBiller}
                         handleBillPayment={handleBillPayment}
+                        className='flex flex-col self-stretch items-start w-full gap-4'
                     />
                 </TabsContent>
             ))}

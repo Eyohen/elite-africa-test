@@ -36,11 +36,13 @@ import EliteLabel from '@/components/EliteLabel';
 interface DataTabProps {
     setBiller: (biller: { provider: string; package: string }) => void;
     handleBillPayment: (data: PayBillDataV2) => void;
+    className: string;
 }
 
 export default function DataTab({
     setBiller,
     handleBillPayment,
+    className,
 }: DataTabProps) {
     const { data: exchangeRate } = useGetExchangeRate();
     const { isSuccess } = useCoinley();
@@ -127,10 +129,7 @@ export default function DataTab({
 
     return (
         <Form {...form}>
-            <form
-                onSubmit={handleSubmit(onSubmit)}
-                className='flex flex-col gap-6 self-stretch items-start w-full'
-            >
+            <form onSubmit={handleSubmit(onSubmit)} className={className}>
                 <NetworkPhoneNumber />
                 <FormField
                     control={form.control}

@@ -39,10 +39,12 @@ import EliteLabel from '@/components/EliteLabel';
 interface ElectricityProps {
     handleBillPayment: (data: PayBillDataV2) => void;
     setBiller: (biller: { provider: string; package: string }) => void;
+    className: string;
 }
 export default function ElectricitySection({
     handleBillPayment,
     setBiller,
+    className,
 }: ElectricityProps) {
     const [items, setItems] = useState<BillingItemV2[]>([]);
     const billingItems = useBillingItems();
@@ -143,10 +145,7 @@ export default function ElectricitySection({
     };
     return (
         <Form {...form}>
-            <form
-                onSubmit={form.handleSubmit(onSubmit)}
-                className='flex flex-col gap-6 self-stretch items-start w-full'
-            >
+            <form onSubmit={form.handleSubmit(onSubmit)} className={className}>
                 {/* Package Selection */}
                 <FormField
                     control={form.control}

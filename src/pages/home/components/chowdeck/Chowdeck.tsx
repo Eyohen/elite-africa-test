@@ -36,8 +36,10 @@ const defaultCoinleyModalData = {
         bankCode: '',
     },
 };
-
-export default function Chowdeck() {
+interface ChowdeckProps {
+    className: string;
+}
+export default function Chowdeck({ className }: ChowdeckProps) {
     const [token, setToken] = useState('');
     const [network, setNetwork] = useState('');
     const [isEliteModalOpen, setIsEliteModalOpen] = useState(false);
@@ -184,7 +186,7 @@ export default function Chowdeck() {
                     onSubmit={(e) => {
                         form.handleSubmit(onSubmit)(e);
                     }}
-                    className='flex flex-col gap-6 self-stretch items-start w-full'
+                    className={className}
                 >
                     <div className='self-stretch flex flex-col justify-start items-start gap-1'>
                         <FormField

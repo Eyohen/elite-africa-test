@@ -40,11 +40,13 @@ import EliteLabel from '@/components/EliteLabel';
 interface cableTVProps {
     handleBillPayment: (data: PayBillDataV2) => void;
     setBiller: (biller: { provider: string; package: string }) => void;
+    className: string;
 }
 
 export default function CableTVSection({
     handleBillPayment,
     setBiller,
+    className,
 }: cableTVProps) {
     const [packages, setPackages] = useState<BillingItemV2[]>([]);
     const [providers, setProviders] = useState<string[]>([]);
@@ -178,10 +180,7 @@ export default function CableTVSection({
 
     return (
         <Form {...form}>
-            <form
-                onSubmit={form.handleSubmit(onSubmit)}
-                className='flex flex-col gap-4 self-stretch items-start w-full'
-            >
+            <form onSubmit={form.handleSubmit(onSubmit)} className={className}>
                 {/* Provider Selection */}
                 <FormField
                     control={form.control}

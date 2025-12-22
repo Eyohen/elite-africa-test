@@ -15,11 +15,13 @@ import { minimumAmount } from './airtime.constant';
 interface AirtimeTabProps {
     setBiller: (biller: { provider: string; package: string }) => void;
     handleBillPayment: (data: PayBillDataV2) => void;
+    className: string;
 }
 
 export default function AirtimeTab({
     setBiller,
     handleBillPayment,
+    className,
 }: AirtimeTabProps) {
     const { isSuccess } = useCoinley();
 
@@ -93,7 +95,7 @@ export default function AirtimeTab({
                 onSubmit={(e) => {
                     form.handleSubmit(onSubmit)(e);
                 }}
-                className='flex flex-col gap-6 self-stretch items-start w-full'
+                className={className}
             >
                 <NetworkPhoneNumber />
 
