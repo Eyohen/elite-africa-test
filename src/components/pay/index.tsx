@@ -6,7 +6,7 @@ import { useGetTokens } from '@/queries/get-tokens';
 import { ArrowUpDown, ShieldCheck } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
-import { FormControl, FormField, FormItem, FormMessage } from '../ui/form';
+import { FormControl, FormField, FormItem } from '../ui/form';
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
 import ChooseNetworkDialog from '../modal/NetworkModal';
@@ -223,7 +223,6 @@ export default function PaySection({
                                                 />
                                             </div>
                                         </FormControl>
-                                        <FormMessage />
                                     </FormItem>
                                 )}
                             />
