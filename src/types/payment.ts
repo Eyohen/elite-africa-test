@@ -1,4 +1,4 @@
-import type { Biller } from './billingitem';
+import type { Biller, Category } from './billingitem';
 
 export const PaymentStatus = {
     PENDING: 'PENDING',
@@ -28,6 +28,10 @@ export type GetPaymentsByWalletResponse = {
     amount: number;
     status: PaymentStatus;
     createdAt: string;
+    type: Category;
+    recipientName: string;
+    recipientAccountNumber: string;
+    recipientBankName: string;
 };
 
 export type GeneratePaymentReceiptPayload = {
