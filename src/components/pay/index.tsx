@@ -147,7 +147,7 @@ export default function PaySection({
 
     return (
         <>
-            <div className='flex flex-col gap-6 self-stretch items-start'>
+            <div className='flex flex-col gap-4 self-stretch items-start'>
                 {/* Pay Section */}
                 <div className='flex flex-col gap-1'>
                     <div className='flex bg-[#F8F8F8] rounded-tl-[28px] rounded-tr-[28px] rounded-bl-[8px] rounded-br-[8px] px-3 py-4 gap-2 self-stretch relative border-[0.5px] border-solid border-[#E5E5E5] h-[110px]'>
