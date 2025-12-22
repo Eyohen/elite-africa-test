@@ -4,7 +4,7 @@ import { minimumAmount } from './electricity.constant';
 
 export const ElectricitySchema = z
     .object({
-        meterNo: z.string().min(5, 'Invalid Meter Number'),
+        meterNo: z.string().min(8, 'Invalid Meter Number'),
         provider: z.string().min(1, 'Please select a provider'),
         package: z.enum(['Prepaid', 'Postpaid']),
         amount: z.preprocess((a) => {
