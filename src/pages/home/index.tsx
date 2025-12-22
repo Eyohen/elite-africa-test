@@ -200,7 +200,7 @@ export default function Home() {
             )}
 
             <main className='flex flex-col items-center'>
-                <Card className='w-full bg-white rounded-2xl shadow-sm border-0 pt-3'>
+                <Card className='w-full bg-white rounded-2xl shadow-sm border-0 pt-3 py-4'>
                     <CardContent className='px-2 md:px-3! py-0'>
                         <BuyTabs
                             setBiller={setBiller}
