@@ -315,7 +315,7 @@ export default function CableTVSection({
                 />
 
                 <PaySection
-                    disable={isPending || isError}
+                    disable={isPending || isError || !form.formState.isValid}
                     disableInput={true}
                     text='tv subscription'
                     swap={false}

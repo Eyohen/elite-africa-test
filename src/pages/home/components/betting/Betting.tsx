@@ -226,7 +226,7 @@ export default function BettingSection({
                 />
 
                 <PaySection
-                    disable={isPending || isError}
+                    disable={isPending || isError || !form.formState.isValid}
                     text='payment'
                     minAmountNotice={`$${minimumAmount}`}
                     category={Category.GAMING}

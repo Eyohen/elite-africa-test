@@ -262,7 +262,8 @@ export default function Chowdeck({ className }: ChowdeckProps) {
                             disabled={
                                 validateAccountNumberQueryData.isPending ||
                                 transferQueryData.isPending ||
-                                validateAccountNumberQueryData.isError
+                                validateAccountNumberQueryData.isError ||
+                                !form.formState.isValid
                             }
                         >
                             Proceed to Pay
