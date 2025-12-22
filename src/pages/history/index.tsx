@@ -21,6 +21,7 @@ import { PaymentStatus } from '@/types/payment';
 import { EditIcon, Loader2, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { format } from 'date-fns';
+import { getType } from './helpers/getType';
 
 export default function HistoryPage() {
     const [show, setShowSearch] = useState(true);
@@ -90,15 +91,7 @@ export default function HistoryPage() {
                                                 <div className='flex p-1 gap-3 items-center'>
                                                     <div className='flex flex-col'>
                                                         <span className='font-gilroy-regular leading-5 font-bold'>
-                                                            {`${
-                                                                p
-                                                                    .resolvedBillingItem
-                                                                    ?.biller
-                                                                    ?.name ||
-                                                                p
-                                                                    .initialBillingItem
-                                                                    .biller.name
-                                                            } ${p.category}`}
+                                                            {getType(p.type, p)}
                                                         </span>
                                                         <span className='text-xs text-[#00000080] leading-5 font-gilroy-regular'>
                                                             {format(
@@ -170,14 +163,7 @@ export default function HistoryPage() {
                                             <div className='flex items-center gap-2'>
                                                 <div className='flex flex-col justify-center items-start gap-1 p-3'>
                                                     <span className='font-gilroy-regular text-xs leading-5 font-bold'>
-                                                        {`${
-                                                            p
-                                                                .resolvedBillingItem
-                                                                ?.biller
-                                                                ?.name ||
-                                                            p.initialBillingItem
-                                                                .biller.name
-                                                        } ${p.category}`}
+                                                        {getType(p.type, p)}
                                                     </span>
                                                     <span className='font-gilroy-regular text-xs text-[#00000080]'>
                                                         {format(
