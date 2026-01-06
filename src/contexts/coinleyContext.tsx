@@ -1,26 +1,31 @@
-import { useCoinleyPayment } from '@/hooks/use-coinley-payment';
-import type { CoinleyNetwork, CoinleyToken } from '@/types/coinley';
 import React, { createContext, useContext, useState } from 'react';
 
-const CoinleyContext = createContext<any>(null);
+// 1. Define the Interface
+interface CoinleyContextType {
+    loading: boolean;
+    setLoading: (loading: boolean) => void;
+    error: string;
+    setError: (error: string) => void;
+    isSuccess: boolean;
+    setIsSuccess: (isSuccess: boolean) => void;
+}
+const CoinleyContext = createContext<CoinleyContextType | undefined>(undefined);
 
 export function CoinleyProvider({ children }: { children: React.ReactNode }) {
-    const coinley = useCoinleyPayment();
-    const [selectedNetwork, setSelectedNetwork] =
-        useState<CoinleyNetwork | null>(null);
-    const [selectedToken, setSelectedToken] = useState<CoinleyToken | null>(
-        null
-    );
-
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string>('');
+    const [isSuccess, setIsSuccess] = useState(false);
     return (
         <CoinleyContext.Provider
             value={{
-                ...coinley,
-                selectedNetwork,
-                selectedToken,
-                setSelectedNetwork,
-                setSelectedToken,
-            }}>
+                loading,
+                setLoading,
+                error,
+                setError,
+                isSuccess,
+                setIsSuccess,
+            }}
+        >
             {children}
         </CoinleyContext.Provider>
     );

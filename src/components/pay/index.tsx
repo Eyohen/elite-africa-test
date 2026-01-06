@@ -1,15 +1,11 @@
-import { useCoinley } from '@/contexts/coinleyContext';
 import { env } from '@/config/env';
 import { useGetExchangeRate } from '@/queries/get-exchange-rate';
-import { useGetNetworks } from '@/queries/get-network';
-import { useGetTokens } from '@/queries/get-tokens';
 import { ArrowUpDown, ShieldCheck } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useFormContext } from 'react-hook-form';
 import { FormControl, FormField, FormItem } from '../ui/form';
 import { Input } from '../ui/input';
 import { Button } from '../ui/button';
-import ChooseNetworkDialog from '../modal/NetworkModal';
 import { Currency } from '@/types';
 import { addPlatformFee, applyPlatformFee } from '@/helpers/plaftorm-fee';
 import { convertNairaToUsdt } from '@/helpers/convertNairaToUsdt';
@@ -33,18 +29,9 @@ export default function PaySection({
     minAmountNotice = '',
 }: PaySectionProps) {
     const { watch, control, setValue } = useFormContext();
-    const [dialogOpen, setDialogOpen] = useState(false);
     const [convertedAmount, setConvertedAmount] = useState(0);
     const { data: exchangeRate, isSuccess } = useGetExchangeRate();
     const [isSwapped, setIsSwapped] = useState(false);
-    const {
-        selectedNetwork,
-        selectedToken,
-        setSelectedNetwork,
-        setSelectedToken,
-    } = useCoinley();
-    const { data: networks } = useGetNetworks();
-    const { data: tokens } = useGetTokens(selectedNetwork?.id ?? '');
     const amount = watch('amount');
 
     // 🔁 Convert both ways depending on swap state
@@ -82,14 +69,6 @@ export default function PaySection({
         }
     }, [amount, isSwapped, exchangeRate, isSuccess]);
 
-    // Update selected token logic (no change)
-    useEffect(() => {
-        if (selectedToken) {
-            setValue('coin', selectedToken.symbol);
-            setDialogOpen(false);
-        }
-    }, [selectedToken, setValue]);
-
     const handleSwap = () => {
         if (!swap) return;
         setIsSwapped((prev) => !prev);
@@ -100,8 +79,8 @@ export default function PaySection({
             <div className='flex flex-col items-end gap-1'>
                 <div className='bg-white flex gap-1 items-center py-1 pr-1.5 pl-1 rounded-[100px] border border-gray-100'>
                     <img
-                        src={selectedToken?.logo ?? '/icons/usdt.svg'}
-                        alt={selectedToken?.symbol ?? 'usdt'}
+                        src={'/icons/usdt.svg'}
+                        alt={'usdt'}
                         width={20}
                         height={20}
                     />
@@ -110,8 +89,8 @@ export default function PaySection({
                     </span>
                     /
                     <img
-                        src={selectedToken?.logo ?? '/icons/usdc.svg'}
-                        alt={selectedToken?.symbol ?? 'usdt'}
+                        src={'/icons/usdc.svg'}
+                        alt={'usdt'}
                         width={20}
                         height={20}
                     />
@@ -126,7 +105,7 @@ export default function PaySection({
                 )}
             </div>
         ),
-        [selectedToken, watch('coin'), minAmountNotice]
+        [watch('coin'), minAmountNotice]
     );
 
     const NgnCurrency = useMemo(
@@ -280,18 +259,6 @@ export default function PaySection({
                     </Button>
                 </div>
             </div>
-
-            {/* Choose Network Dialog */}
-            <ChooseNetworkDialog
-                open={dialogOpen}
-                setOpen={setDialogOpen}
-                networks={networks ?? []}
-                tokens={tokens ?? []}
-                selectedNetwork={selectedNetwork}
-                setSelectedNetwork={setSelectedNetwork}
-                selectedToken={selectedToken}
-                setSelectedToken={setSelectedToken}
-            />
         </>
     );
 }

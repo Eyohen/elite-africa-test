@@ -32,15 +32,8 @@ export default function Home() {
     const [paymentObj, setPaymentObj] = useState<any>(null); // backend payment object
     const { mutateAsync: createPayment } = useCreateCoinleyPayment();
     const { mutateAsync: verifyPayment } = useVerifyCoinleyPayment();
-    const {
-        loading,
-        error,
-        isSuccess,
-        setError,
-        setIsSuccess,
-        setData,
-        setLoading,
-    } = useCoinley();
+    const { loading, error, isSuccess, setError, setIsSuccess, setLoading } =
+        useCoinley();
 
     useEffect(() => {
         if (loading || isSuccess) {
@@ -87,7 +80,6 @@ export default function Home() {
                 });
                 setSuccessData(data);
                 setIsSuccess(true);
-                setData(data);
                 setLoading(false);
             } else {
                 // Don't open the modal in test environment
@@ -135,7 +127,6 @@ export default function Home() {
             console.log('bill payment successful', data);
             setSuccessData(data);
             setIsSuccess(true);
-            setData(data);
         } catch (err: any) {
             console.error('Payment update error:', err);
             setError(

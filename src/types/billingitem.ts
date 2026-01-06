@@ -1,23 +1,5 @@
 import type { CoinleyNetwork, CoinleyToken } from './coinley';
 
-export type BillingItem = {
-    id: string;
-    service: string;
-    providerName: string;
-    displayName: string;
-    amount: number;
-    amountType: number;
-    isAmountFixed: boolean;
-    providerMeta: {
-        providerName: string;
-        paymentCode: string;
-        consumerIdField: string;
-        billerId: string;
-        billerCategoryId: string;
-    }[];
-    active: boolean;
-};
-
 export type PayResponse = {
     TransactionRef: string;
     ApprovedAmount: string;
@@ -38,15 +20,6 @@ export type PayBillResponse = {
         paymentCode: string;
         providerResponse: PayResponse;
     };
-};
-
-export type PayBillData = {
-    customerId: string;
-    amount: number;
-    requestReference: string;
-    paymentCode: string;
-    network?: CoinleyNetwork;
-    token?: CoinleyToken;
 };
 
 export type PayBillDataV2 = {
