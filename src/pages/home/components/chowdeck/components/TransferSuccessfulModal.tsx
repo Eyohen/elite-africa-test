@@ -10,6 +10,7 @@ import {
 import { CheckCircle2, Loader, X } from 'lucide-react';
 import { useMemo } from 'react';
 import { getPaymentStatusData } from '../helpers/getPaymentStatus';
+import { useGenerateReceipt } from '@/queries/generate-receipt';
 interface BaseProps {
     open: boolean;
     setOpen: (open: boolean) => void;
@@ -46,7 +47,7 @@ export default function TransferSuccessfulModal({
     status,
     data,
 }: TransferSuccessfulModalProps) {
-    //const { mutate: generateReceipt } = useGenerateReceipt();
+    const { mutate: generateReceipt } = useGenerateReceipt();
     const statusData = useMemo(getPaymentStatusData.bind(null, status), [
         status,
     ]);
@@ -86,19 +87,14 @@ export default function TransferSuccessfulModal({
                             <button
                                 className='absolute right-0 top-0 px-2 py-1.5 rounded-lg border border-indigo-600! text-indigo-600! text-[10px] md:text-xs flex items-center gap-1 cursor-pointer whitespace-nowrap'
                                 onClick={() => {
-                                    // generateReceipt({
-                                    //     to: provider,
-                                    //     txId: requestReference,
-                                    //     package: biller.package,
-                                    //     customerName:
-                                    //         AdditionalInfo.customerName,
-                                    //     units: AdditionalInfo.units,
-                                    //     address: AdditionalInfo.customerAddress,
-                                    //     category: service,
-                                    //     customerId,
-                                    //     amount,
-                                    //     token: AdditionalInfo.token,
-                                    // })
+                                    generateReceipt({
+                                        to: data.bank,
+                                        txId: data.reference,
+                                        customerName: data.accountName,
+                                        category: 'TRANSFER',
+                                        customerId: data.accountNumber,
+                                        amount: data.amountInNaira,
+                                    });
                                 }}
                             >
                                 <svg
