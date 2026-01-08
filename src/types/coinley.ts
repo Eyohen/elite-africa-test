@@ -60,7 +60,7 @@ export type CoinleyVerifyPaymentResponse = {
             ResponseCodeGrouping: string;
         };
         billingItemId: string;
-        status: string;
+        status: 'SUCCESS' | 'PENDING' | 'FAILED';
     };
 };
 
