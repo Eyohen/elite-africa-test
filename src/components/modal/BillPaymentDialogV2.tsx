@@ -35,6 +35,7 @@ export default function BillPaymentDialogV2({
         customerId,
         requestReference,
         providerResponse: { AdditionalInfo },
+        ...rest
     },
     isPending,
     error,
@@ -48,8 +49,9 @@ export default function BillPaymentDialogV2({
                 error,
                 customerId,
                 isPending,
+                status: rest.status,
             }),
-        [error, customerId, isPending]
+        [error, customerId, isPending, rest.status]
     );
 
     return (
