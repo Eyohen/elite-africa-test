@@ -32,8 +32,16 @@ export default function Home() {
     const [paymentObj, setPaymentObj] = useState<any>(null); // backend payment object
     const { mutateAsync: createPayment } = useCreateCoinleyPayment();
     const { mutateAsync: verifyPayment } = useVerifyCoinleyPayment();
-    const { loading, error, isSuccess, setError, setIsSuccess, setLoading } =
-        useCoinley();
+    const {
+        loading,
+        error,
+        isSuccess,
+        setError,
+        setIsSuccess,
+        setLoading,
+        customerName,
+        setCustomerName,
+    } = useCoinley();
 
     useEffect(() => {
         if (loading || isSuccess) {
@@ -214,6 +222,7 @@ export default function Home() {
                 network={''}
                 token={''}
                 provider={lastProvider}
+                customerName={customerName}
             />
 
             {/* Coinley Payment SDK Modal */}
