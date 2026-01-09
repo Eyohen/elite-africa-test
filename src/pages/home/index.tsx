@@ -93,7 +93,8 @@ export default function Home() {
                 // Don't open the modal in test environment
                 setIsPaymentModalOpen(true);
             }
-        } catch (err) {
+        } catch (err: any) {
+            setError(err.message ?? err);
             console.error('payment creation failed', err);
         }
     };
@@ -138,7 +139,7 @@ export default function Home() {
         } catch (err: any) {
             console.error('Payment update error:', err);
             setError(
-                'Payment was received, but we had trouble updating your order. Please contact support.'
+                'Payment was received, but we had trouble processing your bills. Please contact support.'
             );
         } finally {
             setLoading(false);
