@@ -8,6 +8,8 @@ interface CoinleyContextType {
     setError: (error: string) => void;
     isSuccess: boolean;
     setIsSuccess: (isSuccess: boolean) => void;
+    customerName: string;
+    setCustomerName: (customerName: string) => void;
 }
 const CoinleyContext = createContext<CoinleyContextType | undefined>(undefined);
 
@@ -15,6 +17,7 @@ export function CoinleyProvider({ children }: { children: React.ReactNode }) {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string>('');
     const [isSuccess, setIsSuccess] = useState(false);
+    const [customerName, setCustomerName] = useState('');
     return (
         <CoinleyContext.Provider
             value={{
@@ -24,6 +27,8 @@ export function CoinleyProvider({ children }: { children: React.ReactNode }) {
                 setError,
                 isSuccess,
                 setIsSuccess,
+                customerName,
+                setCustomerName,
             }}
         >
             {children}
