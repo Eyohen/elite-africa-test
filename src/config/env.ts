@@ -7,8 +7,10 @@ type EnvVariables = {
     apiBaseUrl: string;
     apiBaseUrlV2: string;
     appEnv: string;
+    isProdEnv: boolean;
 };
 
+const appEnv = import.meta.env.VITE_APP_ENV ?? 'development';
 export const env: EnvVariables = {
     environment: (import.meta.env.APP_ENV as Environment) || 'development',
 
@@ -18,5 +20,7 @@ export const env: EnvVariables = {
     interswitchPayItemId: import.meta.env.VITE_INTERSWITCH_PAY_ITEM_ID!,
     apiBaseUrl: `${import.meta.env.VITE_API_BASE_URL!}/v1`,
     apiBaseUrlV2: `${import.meta.env.VITE_API_BASE_URL!}/v2`,
-    appEnv: import.meta.env.VITE_APP_ENV ?? 'development',
+    appEnv,
+    isProdEnv:
+        appEnv !== 'test' && appEnv !== 'staging' && appEnv !== 'devevelopment', // added this because i don't have access to prod so i can't set the env to prod
 };

@@ -21,6 +21,7 @@ import { cn } from '@/lib/utils';
 import { useValidateCustomer } from '@/queries/validate-customer';
 import {
     Category,
+    Providers,
     type BillingItemV2,
     type PayBillDataV2,
 } from '@/types/billingitem';
@@ -35,6 +36,7 @@ import { Currency } from '@/types';
 import { LoaderTree } from '@/components/icons/loader';
 import { minimumAmount } from './electricity.constant';
 import EliteLabel from '@/components/EliteLabel';
+import { env } from '@/config/env';
 
 interface ElectricityProps {
     handleBillPayment: (data: PayBillDataV2) => void;
@@ -144,7 +146,9 @@ export default function ElectricitySection({
                 data.currency === Currency.USDT
                     ? data.amount
                     : data.convertedAmount,
-            provider: item.provider.name,
+            provider: env.isProdEnv
+                ? item.provider.name
+                : Providers.INTERSWITCH,
             package: data.package.toLowerCase(),
             billingItemId: item.id,
             category: Category.ELECTRICITY,
