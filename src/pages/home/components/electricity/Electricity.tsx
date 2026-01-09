@@ -48,7 +48,7 @@ export default function ElectricitySection({
 }: ElectricityProps) {
     const [items, setItems] = useState<BillingItemV2[]>([]);
     const billingItems = useBillingItems();
-    const { isSuccess: isPaymentSuccessful } = useCoinley();
+    const { isSuccess: isPaymentSuccessful, setCustomerName } = useCoinley();
     const {
         mutate: validateCustomer,
         isPending,
@@ -79,6 +79,13 @@ export default function ElectricitySection({
             reset();
         }
     }, [isPaymentSuccessful, form, setBiller]);
+
+    // set customer name
+    useEffect(() => {
+        if (isSuccess) {
+            setCustomerName(data.FullName);
+        }
+    }, [isSuccess]);
 
     useEffect(() => {
         if (isError) {
