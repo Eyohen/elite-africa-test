@@ -24,6 +24,7 @@ interface BillPaymentDialogProps {
     network?: string;
     token?: string;
     provider: string;
+    customerName?: string;
 }
 
 export default function BillPaymentDialogV2({
@@ -41,6 +42,7 @@ export default function BillPaymentDialogV2({
     error,
     biller,
     provider,
+    customerName,
 }: BillPaymentDialogProps) {
     const { mutate: generateReceipt } = useGenerateReceipt();
     const { title, status, statusColor } = useMemo(
@@ -95,7 +97,8 @@ export default function BillPaymentDialogV2({
                                         txId: requestReference,
                                         package: biller.package,
                                         customerName:
-                                            AdditionalInfo.customerName,
+                                            AdditionalInfo.customerName ||
+                                            customerName,
                                         units: AdditionalInfo.units,
                                         address: AdditionalInfo.customerAddress,
                                         category: service,
@@ -202,6 +205,7 @@ export default function BillPaymentDialogV2({
                                     getElectricityRows({
                                         plan: biller.package,
                                         AdditionalInfo,
+                                        customerName,
                                     })}
 
                                 {/* Token */}
@@ -265,9 +269,11 @@ export default function BillPaymentDialogV2({
 function getElectricityRows({
     plan,
     AdditionalInfo,
+    customerName,
 }: {
     plan: string; // package
     AdditionalInfo: CoinleyVerifyPaymentResponse['data']['providerResponse']['AdditionalInfo'];
+    customerName?: string;
 }) {
     return (
         <>
@@ -281,7 +287,7 @@ function getElectricityRows({
             <div className='flex justify-between items-center'>
                 <p className='text-zinc-500 text-[13px]'>Customer Name</p>
                 <p className='text-sm font-medium'>
-                    {AdditionalInfo.customerName}
+                    {AdditionalInfo.customerName ?? customerName}
                 </p>
             </div>
             {/* Meter Number */}
