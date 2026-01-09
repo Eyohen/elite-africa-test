@@ -208,19 +208,6 @@ export default function BillPaymentDialogV2({
                                         customerName,
                                     })}
 
-                                {/* Token */}
-
-                                {/*<div className="flex justify-between items-center">
-                  <p className="text-zinc-500 text-[13px]">Token</p>
-                  <p className="text-sm font-medium">{token}</p>
-                </div>
-                */}
-                                {/* Network */}
-                                {/*<div className="flex justify-between items-center">
-                  <p className="text-zinc-500 text-[13px]">Network</p>
-                  <p className="text-sm font-medium">{network}</p>
-                </div>*/}
-
                                 {/* View on blockchain */}
                                 <button className='text-blue-600 text-xs underline text-left hidden'>
                                     View transaction on blockchain
@@ -249,11 +236,15 @@ export default function BillPaymentDialogV2({
                         </p>
                     </div>
                 )}
-                {/* {error && (
-          <div className="flex justify-center items-center w-full min-h-100">
-            <p className="text-red-500 text-center">{error}</p>
-          </div>
-        )} */}
+                {error && (
+                    <div className='flex justify-center items-center w-full min-h-100'>
+                        <p className='text-red-500 text-center'>
+                            {typeof error === 'string'
+                                ? error
+                                : JSON.stringify(error)}
+                        </p>
+                    </div>
+                )}
                 <div className='border-t-2! border-dashed! border-gray-500 w-full'></div>
                 <DialogFooter className='flex flex-row items-center w-full'>
                     <p className='w-full flex flex-row items-center justify-center gap-2'>
