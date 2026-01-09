@@ -1,5 +1,5 @@
 export const getPaymentStatusData = ({
-    //error,
+    error,
     customerId,
     isPending,
     status,
@@ -9,13 +9,13 @@ export const getPaymentStatusData = ({
     isPending: boolean;
     status: 'PENDING' | 'SUCCESS' | 'FAILED';
 }) => {
-    //   if (error) {
-    //     return {
-    //       title: "Transaction Details",
-    //       status: "Failed",
-    //       statusColor: "red-500",
-    //     };
-    //   }
+    if (error) {
+        return {
+            title: 'Transaction Details',
+            status: 'Failed',
+            statusColor: 'red-500',
+        };
+    }
 
     if (customerId) {
         return {
