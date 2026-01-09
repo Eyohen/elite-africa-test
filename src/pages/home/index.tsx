@@ -157,6 +157,12 @@ export default function Home() {
         setIsPaymentModalOpen(false);
     };
     const isMobile = useIsMobile();
+    const setBillModalOpen = (open: boolean) => {
+        if (!open) {
+            setCustomerName('');
+        }
+        setOpen(open);
+    };
     return (
         <>
             {activeCategory === 'chowdeck' && isMobile && (
@@ -213,7 +219,7 @@ export default function Home() {
 
             <BillPaymentDialogV2
                 open={isOpen}
-                setOpen={setOpen}
+                setOpen={setBillModalOpen}
                 data={successData ?? ({ providerResponse: {} } as any)}
                 service={activeCategory}
                 isPending={loading}
