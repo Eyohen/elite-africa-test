@@ -3,7 +3,7 @@ import BuyTabList from './BuyTabList';
 import type { PayBillDataV2 } from '@/types/billingitem';
 import AirtimeTab from './airtime';
 import DataTab from './data';
-import { BettingTab, ElectricityTab, TVTab } from '.';
+import { ElectricityTab, TVTab } from '.';
 import Chowdeck from './chowdeck';
 import { cn } from '@/lib/utils';
 
@@ -18,7 +18,6 @@ const TabContents = [
     { name: 'data', component: DataTab },
     { name: 'electricity', component: ElectricityTab },
     { name: 'tv', component: TVTab },
-    { name: 'betting', component: BettingTab },
     { name: 'chowdeck', component: Chowdeck },
 ];
 export default function BuyTabs({

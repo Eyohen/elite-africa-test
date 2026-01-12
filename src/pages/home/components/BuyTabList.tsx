@@ -7,7 +7,6 @@ const tabs = [
     { id: 'data', name: 'Data' },
     { id: 'electricity', name: 'Electricity' },
     { id: 'tv', name: 'Cable & TV' },
-    { id: 'betting', name: 'Betting' },
 ];
 interface BuyTabListProps {
     setActiveCategory: (category: string) => void;
