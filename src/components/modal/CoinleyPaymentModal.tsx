@@ -68,6 +68,8 @@ export default function CoinleyPaymentModal({
             merchantName: 'Elite Africa',
             merchantWalletAddresses: merchantWallets,
             metadata: paymentData.metadata,
+            callbackUrl:
+                'https://4dba7f51465b.ngrok-free.app/api/v1/webhooks/coinley',
         };
     }, [merchantWallets, paymentData]);
 
