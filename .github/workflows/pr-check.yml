@@ -19,10 +19,6 @@ jobs:
           cache: "npm"
           cache-dependency-path: package-lock.json
       - name: Install dependencies
-        run: |
-          cd elite-web
-          npm ci
+        run: npm ci
       - name: Build web
-        run: |
-          cd elite-web
-          npm run build
+        run: npm run build
