@@ -21,7 +21,6 @@ import { PaymentStatus } from '@/types/payment';
 import { EditIcon, Loader2, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { format } from 'date-fns';
-import { getType } from './helpers/getType';
 
 export default function HistoryPage() {
     const [show, setShowSearch] = useState(true);
