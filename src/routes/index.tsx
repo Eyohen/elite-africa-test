@@ -6,6 +6,10 @@ import { Route, Routes } from 'react-router';
 const History = lazy(() => import('@/pages/history'));
 const About = lazy(() => import('@/pages/about'));
 const Transfer = lazy(() => import('@/pages/transfer'));
+const Data = lazy(() => import('@/pages/data'));
+const Electricity = lazy(() => import('@/pages/electricity'));
+const CableTV = lazy(() => import('@/pages/cabletv'));
+const Chowdeck = lazy(() => import('@/pages/chowdeck'));
 export default function AppRoutes() {
     return (
         <Suspense fallback={<div>Loading...</div>}>
@@ -15,6 +19,10 @@ export default function AppRoutes() {
                     <Route path='history' element={<History />} />
                     <Route path='about' element={<About />} />
                     <Route path='transfer' element={<Transfer />} />
+                    <Route path='data' element={<Data />} />
+                    <Route path='electricity' element={<Electricity />} />
+                    <Route path='tv' element={<CableTV />} />
+                    <Route path='chowdeck' element={<Chowdeck />} />
                 </Route>
             </Routes>
         </Suspense>
