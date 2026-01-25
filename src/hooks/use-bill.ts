@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { useLocation, useSearchParams } from 'react-router';
 import { useCreateCoinleyPayment } from '@/queries/create-payment';
 import { useVerifyCoinleyPayment } from '@/queries/verify-payment';
 import type {
@@ -13,6 +14,8 @@ import { useIsMobile } from '@/hooks/use-mobile';
 import { useCoinley } from '@/contexts/coinleyContext';
 
 export function useBill() {
+    const location = useLocation();
+    const [searchParams] = useSearchParams();
     const [biller, setBiller] = useState({ provider: '', package: '' });
     const [lastProvider, setLastProvider] = useState('');
     const [activeCategory, setActiveCategory] = useState('airtime');
@@ -38,6 +41,18 @@ export function useBill() {
         customerName,
         setCustomerName,
     } = useCoinley();
+
+    // Set active category based on URL: use query param on root route, path on others, default to 'airtime'
+    useEffect(() => {
+        let category = 'airtime'; // default
+        if (location.pathname === '/') {
+            const cat = searchParams.get('category');
+            if (cat) category = cat;
+        } else {
+            category = location.pathname.slice(1);
+        }
+        setActiveCategory(category);
+    }, [location.pathname, location.search]);
 
     useEffect(() => {
         if (loading || isSuccess) {
