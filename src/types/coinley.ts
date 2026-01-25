@@ -34,6 +34,7 @@ export type CoinleyCreatePaymentResponse = {
     merchantPercentage: number;
     coinleyPercentage: number;
     splitterPaymentId: string;
+    category: Category;
 };
 
 export type CoinleyVerifyPaymentResponse = {

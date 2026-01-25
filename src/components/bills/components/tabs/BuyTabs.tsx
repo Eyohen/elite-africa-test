@@ -1,10 +1,10 @@
 import { Tabs, TabsContent } from '@/components/ui/tabs';
 import BuyTabList from './BuyTabList';
 import type { PayBillDataV2 } from '@/types/billingitem';
-import AirtimeTab from './airtime';
-import DataTab from './data';
-import { ElectricityTab, TVTab } from '.';
-import Chowdeck from './chowdeck';
+import AirtimeTab from '../airtime';
+import DataTab from '../data';
+import { ElectricityTab, TVTab } from '..';
+import Chowdeck from '../chowdeck';
 import { cn } from '@/lib/utils';
 
 interface BuyTabsProps {

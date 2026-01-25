@@ -4,6 +4,7 @@ import { BrowserRouter } from 'react-router';
 import './index.css';
 import AppRoutes from './routes';
 import AppProvider from './providers';
+import 'coinley-test/dist/style.css';
 
 createRoot(document.getElementById('root')!).render(
     <StrictMode>
