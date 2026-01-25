@@ -12,11 +12,15 @@ import { useEffect } from 'react';
 import { detectNetwork } from '@/helpers/detectPhoneNetwork';
 import { NetworkProvider } from '@/types';
 import { useFormContext } from 'react-hook-form';
-import type { AirtimeForm } from '@/pages/home/components/airtime/airtime.schema';
 import EliteLabel from './EliteLabel';
 
+type NetworkForm = {
+    phone: string;
+    network: 'mtn' | 'glo' | 'airtel' | '9mobile';
+};
+
 export default function NetworkPhoneNumber() {
-    const form = useFormContext<AirtimeForm>();
+    const form = useFormContext<NetworkForm>();
     const phone = form.watch('phone');
     const errors = form.formState.errors;
 
