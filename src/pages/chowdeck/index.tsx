@@ -32,6 +32,10 @@ export default function Chowdeck() {
         <>
             <Helmet>
                 <title>Fund Chowdeck | Elite</title>
+                <meta
+                    name='description'
+                    content='Fund your Chowdeck wallet easily on Elite.'
+                />
             </Helmet>
             {activeCategory === 'chowdeck' && isMobile && (
                 <div className='inline-flex items-end bg-gray-50 relative'>
