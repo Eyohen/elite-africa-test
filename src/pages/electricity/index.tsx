@@ -32,6 +32,10 @@ export default function Electricity() {
         <>
             <Helmet>
                 <title>Pay Electricity Bill | Elite</title>
+                <meta
+                    name='description'
+                    content='Pay your electricity bills instantly on Elite.'
+                />
             </Helmet>
             {activeCategory === 'chowdeck' && isMobile && (
                 <div className='inline-flex items-end bg-gray-50 relative'>
