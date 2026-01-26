@@ -32,6 +32,10 @@ export default function Data() {
         <>
             <Helmet>
                 <title>Buy Data Bundle | Elite</title>
+                <meta
+                    name='description'
+                    content='Buy data bundles for all networks on Elite.'
+                />
             </Helmet>
             {activeCategory === 'chowdeck' && isMobile && (
                 <div className='inline-flex items-end bg-gray-50 relative'>
