@@ -5,6 +5,7 @@ import FundWalletBanner from '@/components/FundWalletBanner';
 import { Button } from '@/components/ui/button';
 import { useBill } from '@/hooks/use-bill';
 import { BuyTabs } from '@/components/bills/components';
+import { Helmet } from 'react-helmet-async';
 
 export default function Chowdeck() {
     const {
@@ -29,6 +30,9 @@ export default function Chowdeck() {
     } = useBill();
     return (
         <>
+            <Helmet>
+                <title>Fund Chowdeck | Elite</title>
+            </Helmet>
             {activeCategory === 'chowdeck' && isMobile && (
                 <div className='inline-flex items-end bg-gray-50 relative'>
                     <Button
