@@ -10,6 +10,8 @@ const Data = lazy(() => import('@/pages/data'));
 const Electricity = lazy(() => import('@/pages/electricity'));
 const CableTV = lazy(() => import('@/pages/cabletv'));
 const Chowdeck = lazy(() => import('@/pages/chowdeck'));
+const Airtime = lazy(() => import('@/pages/airtime'));
+
 export default function AppRoutes() {
     return (
         <Suspense fallback={<div>Loading...</div>}>
@@ -23,6 +25,7 @@ export default function AppRoutes() {
                     <Route path='electricity' element={<Electricity />} />
                     <Route path='tv' element={<CableTV />} />
                     <Route path='chowdeck' element={<Chowdeck />} />
+                    <Route path='airtime' element={<Airtime />} />
                 </Route>
             </Routes>
         </Suspense>
