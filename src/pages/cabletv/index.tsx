@@ -32,6 +32,10 @@ export default function CableTV() {
         <>
             <Helmet>
                 <title>Pay Cable TV | Elite</title>
+                <meta
+                    name='description'
+                    content='Pay for your Cable TV subscriptions on Elite.'
+                />
             </Helmet>
             {activeCategory === 'chowdeck' && isMobile && (
                 <div className='inline-flex items-end bg-gray-50 relative'>
