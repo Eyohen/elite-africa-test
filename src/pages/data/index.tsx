@@ -5,6 +5,7 @@ import FundWalletBanner from '@/components/FundWalletBanner';
 import { Button } from '@/components/ui/button';
 import { useBill } from '@/hooks/use-bill';
 import { BuyTabs } from '@/components/bills/components';
+import { Helmet } from 'react-helmet-async';
 
 export default function Data() {
     const {
@@ -29,6 +30,13 @@ export default function Data() {
     } = useBill();
     return (
         <>
+            <Helmet>
+                <title>Buy Data Bundle | Elite</title>
+                <meta
+                    name='description'
+                    content='Buy data bundles for all networks on Elite.'
+                />
+            </Helmet>
             {activeCategory === 'chowdeck' && isMobile && (
                 <div className='inline-flex items-end bg-gray-50 relative'>
                     <Button
