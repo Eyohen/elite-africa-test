@@ -32,6 +32,10 @@ export default function Home() {
         <>
             <Helmet>
                 <title>Pay Bills | Elite</title>
+                <meta
+                    name='description'
+                    content='Pay all your bills in one place with Elite.'
+                />
             </Helmet>
             {activeCategory === 'chowdeck' && isMobile && (
                 <div className='inline-flex items-end bg-gray-50 relative'>
