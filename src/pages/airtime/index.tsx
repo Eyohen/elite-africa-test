@@ -31,10 +31,10 @@ export default function Airtime() {
     return (
         <>
             <Helmet>
-                <title>Buy Airtime | Elite</title>
+                <title>Buy Airtime with Stablecoins | Elites Africa</title>
                 <meta
                     name='description'
-                    content='Buy airtime for all networks on Elite.'
+                    content='Top up airtime instantly using stablecoins. Elites Africa lets you buy airtime with USDT and USDC across major African networks.'
                 />
             </Helmet>
             {activeCategory === 'chowdeck' && isMobile && (

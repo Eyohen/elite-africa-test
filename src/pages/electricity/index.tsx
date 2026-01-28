@@ -31,10 +31,12 @@ export default function Electricity() {
     return (
         <>
             <Helmet>
-                <title>Pay Electricity Bill | Elite</title>
+                <title>
+                    Pay Electricity Bills with Stablecoins | Elites Africa
+                </title>
                 <meta
                     name='description'
-                    content='Pay your electricity bills instantly on Elite.'
+                    content='Settle electricity bills using stablecoins like USDT and USDC. Elites Africa enables fast and secure electricity payments without fiat conversion.'
                 />
             </Helmet>
             {activeCategory === 'chowdeck' && isMobile && (
