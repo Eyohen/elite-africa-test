@@ -31,10 +31,12 @@ export default function Chowdeck() {
     return (
         <>
             <Helmet>
-                <title>Fund Chowdeck | Elite</title>
+                <title>
+                    Order Food & Groceries with Stablecoins | Elites Africa
+                </title>
                 <meta
                     name='description'
-                    content='Fund your Chowdeck wallet easily on Elite.'
+                    content='Order food and groceries using stablecoins on Chowdeck. Elites Africa lets you use USDT and USDC to place food orders directly.'
                 />
             </Helmet>
             {activeCategory === 'chowdeck' && isMobile && (

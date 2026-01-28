@@ -31,10 +31,10 @@ export default function Data() {
     return (
         <>
             <Helmet>
-                <title>Buy Data Bundle | Elite</title>
+                <title>Buy Mobile Data with Stablecoins | Elites Africa</title>
                 <meta
                     name='description'
-                    content='Buy data bundles for all networks on Elite.'
+                    content='Purchase mobile data instantly using stablecoins like USDT and USDC. Fast, reliable data payments across African networks with Elites Africa.'
                 />
             </Helmet>
             {activeCategory === 'chowdeck' && isMobile && (

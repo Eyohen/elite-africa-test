@@ -31,10 +31,10 @@ export default function CableTV() {
     return (
         <>
             <Helmet>
-                <title>Pay Cable TV | Elite</title>
+                <title>Pay Cable & TV Subscriptions with Stablecoins | Elites Africa</title>
                 <meta
                     name='description'
-                    content='Pay for your Cable TV subscriptions on Elite.'
+                    content='Pay for cable and TV subscriptions using stablecoins. Elites Africa makes it easy to settle DSTV, GOTV, and other TV bills with crypto. '
                 />
             </Helmet>
             {activeCategory === 'chowdeck' && isMobile && (
