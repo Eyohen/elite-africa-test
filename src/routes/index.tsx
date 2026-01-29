@@ -11,6 +11,8 @@ const Electricity = lazy(() => import('@/pages/electricity'));
 const CableTV = lazy(() => import('@/pages/cabletv'));
 const Chowdeck = lazy(() => import('@/pages/chowdeck'));
 const Airtime = lazy(() => import('@/pages/airtime'));
+const Signup = lazy(() => import('@/pages/auth/signup'));
+const Signin = lazy(() => import('@/pages/auth/signin'));
 
 export default function AppRoutes() {
     return (
@@ -26,6 +28,8 @@ export default function AppRoutes() {
                     <Route path='tv' element={<CableTV />} />
                     <Route path='chowdeck' element={<Chowdeck />} />
                     <Route path='airtime' element={<Airtime />} />
+                    <Route path='signup' element={<Signup />} />
+                    <Route path='signin' element={<Signin />} />
                 </Route>
             </Routes>
         </Suspense>
