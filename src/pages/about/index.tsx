@@ -5,10 +5,12 @@ export default function AboutPage() {
     return (
         <>
             <Helmet>
-                <title>About | Elites Africa</title>
+                <title>
+                    About Elites Africa | Spend Stablecoins on Everyday Bills
+                </title>
                 <meta
                     name='description'
-                    content='Pay airtime, data, electricity, cable TV, and food using stablecoins. Elites Africa lets you spend USDT and USDC on everyday bills with ease.'
+                    content='Elites Africa allows individuals to use stablecoins to pay for everyday bills such as airtime, data, electricity, TV subscriptions, and food. '
                 />
             </Helmet>
             <div className='flex flex-col items-center grow-1 shrink-0 basis-0 self-stretch py-6 px-4'>
