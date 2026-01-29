@@ -130,9 +130,12 @@ export default function Signup() {
                 {/* Footer */}
                 <p className='mt-4 text-center text-sm text-neutral-600'>
                     Already have an account?{' '}
-                    <span className='cursor-pointer text-indigo-600 underline'>
+                    <a
+                        className='cursor-pointer text-indigo-600! underline'
+                        href='signin'
+                    >
                         Login
-                    </span>
+                    </a>
                 </p>
             </div>
         </Card>
