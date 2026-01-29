@@ -31,10 +31,12 @@ export default function Home() {
     return (
         <>
             <Helmet>
-                <title>Pay Bills | Elite</title>
+                <title>
+                    Pay Bills with Stablecoins in Africa | Elites Africa
+                </title>
                 <meta
                     name='description'
-                    content='Pay all your bills in one place with Elite.'
+                    content='Pay airtime, data, electricity, cable TV, and food using stablecoins. Elites Africa lets you spend USDT and USDC on everyday bills with ease.'
                 />
             </Helmet>
             {activeCategory === 'chowdeck' && isMobile && (
