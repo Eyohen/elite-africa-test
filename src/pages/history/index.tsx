@@ -84,7 +84,7 @@ export default function HistoryPage() {
                                 {isSuccess &&
                                     payments.map((p, i) => (
                                         <TableRow
-                                            className='border-1 border-[#0000000F]'
+                                            className='border border-[#0000000F]'
                                             key={i}
                                         >
                                             <TableCell className='border-0'>
