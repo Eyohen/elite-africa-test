@@ -1,13 +1,19 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Mail, Lock } from 'lucide-react';
+import { Mail, Lock, Loader } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { GoogleIcon } from '@/components/icons/Google';
 import { signInSchema, type SignInValues } from './schema';
+import { authClient } from '@/helpers/auth';
+import { env } from '@/config/env';
+import { useState } from 'react';
+import { cn } from '@/lib/utils';
 
 export default function Signin() {
+    const [error, setError] = useState<string>('');
+    const [loading, setLoading] = useState<boolean>(false);
     const form = useForm<SignInValues>({
         resolver: zodResolver(signInSchema),
         defaultValues: {
@@ -16,8 +22,20 @@ export default function Signin() {
         },
     });
 
-    const onSubmit = (values: SignInValues) => {
-        console.log(values);
+    const onSubmit = async ({ email, password }: SignInValues) => {
+        setError('');
+        setLoading(true);
+        const { data, error } = await authClient.signIn.email({
+            email,
+            password,
+            callbackURL: env.appUrl,
+        });
+
+        if (error) {
+            setError(error.message!);
+        }
+        setLoading(false);
+        console.log('data', data);
     };
 
     return (
@@ -76,10 +94,21 @@ export default function Signin() {
                     )}
                 </div>
 
-                {/* Submit */}
-                <Button className='w-full bg-indigo-600! hover:bg-indigo-700! text-white px-4 py-2'>
-                    Continue to sign in
-                </Button>
+                <div>
+                    {error && (
+                        <p className='text-sm text-red-500 mb-1'>{error}</p>
+                    )}
+                    {/* Submit */}
+                    <Button
+                        className={cn(
+                            'w-full bg-indigo-600! hover:bg-indigo-700! text-white px-4 py-2',
+                            loading && 'bg-gray-300!'
+                        )}
+                    >
+                        {loading && <Loader className='animate' />}
+                        {!loading && 'Continue to sign in'}
+                    </Button>
+                </div>
             </form>
 
             <div className='space-y-6'>
