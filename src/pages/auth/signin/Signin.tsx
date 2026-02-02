@@ -6,17 +6,16 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { GoogleIcon } from '@/components/icons/Google';
 import { signInSchema, type SignInValues } from './schema';
-import { authClient } from '@/helpers/auth';
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { cn } from '@/lib/utils';
-import { useNavigate, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
 import { toast } from 'sonner';
+import { useAuth } from '@/hooks/use-auth';
 
 export default function Signin() {
-    const [error, setError] = useState<string>('');
-    const [loading, setLoading] = useState<boolean>(false);
     const [searchParams] = useSearchParams();
-    const navigate = useNavigate();
+    const { signInWithGoogle, signin, error, loading } = useAuth();
+
     const form = useForm<SignInValues>({
         resolver: zodResolver(signInSchema),
         defaultValues: {
@@ -40,35 +39,6 @@ export default function Signin() {
         }
     }, []);
 
-    const onSubmit = async ({ email, password }: SignInValues) => {
-        setError('');
-        try {
-            await authClient.signIn.email(
-                {
-                    email,
-                    password,
-                },
-                {
-                    onRequest: () => {
-                        setLoading(true);
-                    },
-                    onError: (ctx) => {
-                        setError(`${ctx.error.message}`);
-                        setLoading(false);
-                    },
-                    onSuccess: () => {
-                        setLoading(false);
-                        navigate('/');
-                    },
-                }
-            );
-        } catch (err: any) {
-            console.log('errr', err);
-            setLoading(false);
-            setError('Something went wrong. Please try again.');
-        }
-    };
-
     return (
         <Card className='w-full max-w-[464px] rounded-[32px] border border-neutral-200 p-8 flex gap-y-1'>
             {/* Header */}
@@ -81,7 +51,7 @@ export default function Signin() {
 
             {/* Form */}
             <form
-                onSubmit={form.handleSubmit(onSubmit)}
+                onSubmit={form.handleSubmit(signin)}
                 className='flex flex-col gap-y-6'
             >
                 {/* Email */}
@@ -155,6 +125,7 @@ export default function Signin() {
                 <Button
                     variant='secondary'
                     className='w-full rounded-lg bg-neutral-50!'
+                    onClick={signInWithGoogle}
                 >
                     <GoogleIcon />
                     Continue with Google
