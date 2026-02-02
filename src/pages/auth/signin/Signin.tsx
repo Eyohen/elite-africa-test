@@ -8,12 +8,15 @@ import { GoogleIcon } from '@/components/icons/Google';
 import { signInSchema, type SignInValues } from './schema';
 import { authClient } from '@/helpers/auth';
 import { env } from '@/config/env';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
+import { useSearchParams } from 'react-router';
+import { toast } from 'sonner';
 
 export default function Signin() {
     const [error, setError] = useState<string>('');
     const [loading, setLoading] = useState<boolean>(false);
+    const [searchParams] = useSearchParams();
     const form = useForm<SignInValues>({
         resolver: zodResolver(signInSchema),
         defaultValues: {
@@ -21,6 +24,13 @@ export default function Signin() {
             password: '',
         },
     });
+
+    useEffect(() => {
+        const loginError = searchParams.get('error');
+        if (loginError) {
+            toast.error('Email verification failed, invalid token');
+        }
+    }, []);
 
     const onSubmit = async ({ email, password }: SignInValues) => {
         setError('');
@@ -105,7 +115,7 @@ export default function Signin() {
                             loading && 'bg-gray-300!'
                         )}
                     >
-                        {loading && <Loader className='animate' />}
+                        {loading && <Loader className='animate-spin' />}
                         {!loading && 'Continue to sign in'}
                     </Button>
                 </div>

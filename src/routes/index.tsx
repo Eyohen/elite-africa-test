@@ -13,6 +13,7 @@ const Chowdeck = lazy(() => import('@/pages/chowdeck'));
 const Airtime = lazy(() => import('@/pages/airtime'));
 const Signup = lazy(() => import('@/pages/auth/signup'));
 const Signin = lazy(() => import('@/pages/auth/signin'));
+const VerifySignupEmail = lazy(() => import('@/pages/auth/verify-email'));
 
 export default function AppRoutes() {
     return (
@@ -30,6 +31,10 @@ export default function AppRoutes() {
                     <Route path='airtime' element={<Airtime />} />
                     <Route path='signup' element={<Signup />} />
                     <Route path='signin' element={<Signin />} />
+                    <Route
+                        path='verify-email'
+                        element={<VerifySignupEmail />}
+                    />
                 </Route>
             </Routes>
         </Suspense>

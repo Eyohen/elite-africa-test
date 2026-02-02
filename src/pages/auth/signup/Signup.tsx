@@ -1,13 +1,20 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Mail, Lock, User } from 'lucide-react';
+import { Mail, Lock, User, Loader } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { signUpSchema, type SignUpValues } from './schema';
 import { GoogleIcon } from '@/components/icons/Google';
+import { authClient } from '@/helpers/auth';
+import { env } from '@/config/env';
+import { cn } from '@/lib/utils';
+import { useState } from 'react';
+import { toast } from 'sonner';
 
 export default function Signup() {
+    const [error, setError] = useState<string>('');
+    const [loading, setLoading] = useState<boolean>(false);
     const form = useForm<SignUpValues>({
         resolver: zodResolver(signUpSchema),
         defaultValues: {
@@ -16,9 +23,32 @@ export default function Signup() {
             password: '',
         },
     });
-
-    const onSubmit = (values: SignUpValues) => {
-        console.log(values);
+    const onSubmit = async ({ email, password, fullName }: SignUpValues) => {
+        setError('');
+        setLoading(true);
+        await authClient.signUp.email(
+            {
+                email,
+                password,
+                name: fullName,
+                callbackURL: `${env.appUrl}/verify-email`,
+            },
+            {
+                onRequest: () => {
+                    setLoading(true);
+                },
+                onSuccess: async () => {
+                    toast.info(
+                        'Thanks for signing up! Check your email to verify your account.'
+                    );
+                    setLoading(false);
+                },
+                onError: (ctx) => {
+                    setError(ctx.error.message);
+                    setLoading(false);
+                },
+            }
+        );
     };
 
     return (
@@ -105,9 +135,21 @@ export default function Signup() {
                 </p>
 
                 {/* Submit */}
-                <Button className='w-full bg-indigo-600! hover:bg-indigo-700! text-white px-4 py-2'>
-                    Create Account
-                </Button>
+                <div>
+                    {error && (
+                        <p className='text-sm text-red-500 mb-1'>{error}</p>
+                    )}
+                    {/* Submit */}
+                    <Button
+                        className={cn(
+                            'w-full bg-indigo-600! hover:bg-indigo-700! text-white px-4 py-2',
+                            loading && 'bg-gray-300!'
+                        )}
+                    >
+                        {loading && <Loader className='animate-spin' />}
+                        {!loading && 'Create Account'}
+                    </Button>
+                </div>
             </form>
 
             <div className='space-y-6'>
