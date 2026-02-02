@@ -34,18 +34,31 @@ export default function Signin() {
 
     const onSubmit = async ({ email, password }: SignInValues) => {
         setError('');
-        setLoading(true);
-        const { data, error } = await authClient.signIn.email({
+        try {
+            await authClient.signIn.email(
+                {
             email,
             password,
-            callbackURL: env.appUrl,
-        });
-
-        if (error) {
-            setError(error.message!);
-        }
+                },
+                {
+                    onRequest: () => {
+                        setLoading(true);
+                    },
+                    onError: (ctx) => {
+                        setError(`${ctx.error.message}`);
+                        setLoading(false);
+                    },
+                    onSuccess: () => {
         setLoading(false);
-        console.log('data', data);
+                        navigate('/');
+                    },
+                }
+            );
+        } catch (err: any) {
+            console.log('errr', err);
+            setLoading(false);
+            setError('Something went wrong. Please try again.');
+        }
     };
 
     return (
