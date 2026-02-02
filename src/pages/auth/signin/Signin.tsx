@@ -7,16 +7,16 @@ import { Input } from '@/components/ui/input';
 import { GoogleIcon } from '@/components/icons/Google';
 import { signInSchema, type SignInValues } from './schema';
 import { authClient } from '@/helpers/auth';
-import { env } from '@/config/env';
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
-import { useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { toast } from 'sonner';
 
 export default function Signin() {
     const [error, setError] = useState<string>('');
     const [loading, setLoading] = useState<boolean>(false);
     const [searchParams] = useSearchParams();
+    const navigate = useNavigate();
     const form = useForm<SignInValues>({
         resolver: zodResolver(signInSchema),
         defaultValues: {
@@ -26,26 +26,47 @@ export default function Signin() {
     });
 
     useEffect(() => {
+        // Show toast on email verification result if `welcome=true`
         const loginError = searchParams.get('error');
+        const isWelcome = searchParams.get('welcome') === 'true';
+        if (!isWelcome) return;
+
         if (loginError) {
-            toast.error('Email verification failed, invalid token');
+            toast.error(`Email verification failed, ${loginError}`);
+        } else {
+            toast.info(
+                'Email verified successfully 🎉 You can now proceed to login.'
+            );
         }
     }, []);
 
     const onSubmit = async ({ email, password }: SignInValues) => {
         setError('');
-        setLoading(true);
-        const { data, error } = await authClient.signIn.email({
-            email,
-            password,
-            callbackURL: env.appUrl,
-        });
-
-        if (error) {
-            setError(error.message!);
+        try {
+            await authClient.signIn.email(
+                {
+                    email,
+                    password,
+                },
+                {
+                    onRequest: () => {
+                        setLoading(true);
+                    },
+                    onError: (ctx) => {
+                        setError(`${ctx.error.message}`);
+                        setLoading(false);
+                    },
+                    onSuccess: () => {
+                        setLoading(false);
+                        navigate('/');
+                    },
+                }
+            );
+        } catch (err: any) {
+            console.log('errr', err);
+            setLoading(false);
+            setError('Something went wrong. Please try again.');
         }
-        setLoading(false);
-        console.log('data', data);
     };
 
     return (
@@ -103,11 +124,7 @@ export default function Signin() {
                         </p>
                     )}
                 </div>
-
                 <div>
-                    {error && (
-                        <p className='text-sm text-red-500 mb-1'>{error}</p>
-                    )}
                     {/* Submit */}
                     <Button
                         className={cn(
@@ -118,6 +135,11 @@ export default function Signin() {
                         {loading && <Loader className='animate-spin' />}
                         {!loading && 'Continue to sign in'}
                     </Button>
+                    {error && (
+                        <p className='text-sm text-red-500 mt-1 text-center'>
+                            {error}
+                        </p>
+                    )}
                 </div>
             </form>
 
