@@ -134,11 +134,7 @@ export default function Signup() {
                     collection and processing of your data.
                 </p>
 
-                {/* Submit */}
                 <div>
-                    {error && (
-                        <p className='text-sm text-red-500 mb-1'>{error}</p>
-                    )}
                     {/* Submit */}
                     <Button
                         className={cn(
@@ -149,6 +145,11 @@ export default function Signup() {
                         {loading && <Loader className='animate-spin' />}
                         {!loading && 'Create Account'}
                     </Button>
+                    {error && (
+                        <p className='text-sm text-red-500 mt-1 text-center'>
+                            {error}
+                        </p>
+                    )}
                 </div>
             </form>
 
