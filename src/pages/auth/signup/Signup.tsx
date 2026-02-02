@@ -7,7 +7,6 @@ import { Input } from '@/components/ui/input';
 import { signUpSchema, type SignUpValues } from './schema';
 import { GoogleIcon } from '@/components/icons/Google';
 import { authClient } from '@/helpers/auth';
-import { env } from '@/config/env';
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
 import { toast } from 'sonner';
@@ -25,30 +24,34 @@ export default function Signup() {
     });
     const onSubmit = async ({ email, password, fullName }: SignUpValues) => {
         setError('');
-        setLoading(true);
-        await authClient.signUp.email(
-            {
-                email,
-                password,
-                name: fullName,
-                callbackURL: `${env.appUrl}/verify-email`,
-            },
-            {
-                onRequest: () => {
-                    setLoading(true);
+
+        try {
+            await authClient.signUp.email(
+                {
+                    email,
+                    password,
+                    name: fullName,
                 },
-                onSuccess: async () => {
-                    toast.info(
-                        'Thanks for signing up! Check your email to verify your account.'
-                    );
-                    setLoading(false);
-                },
-                onError: (ctx) => {
-                    setError(ctx.error.message);
-                    setLoading(false);
-                },
-            }
-        );
+                {
+                    onRequest: () => {
+                        setLoading(true);
+                    },
+                    onSuccess: async () => {
+                        toast.info(
+                            'Thanks for signing up! Check your email to verify your account.'
+                        );
+                        setLoading(false);
+                    },
+                    onError: (ctx) => {
+                        setError(ctx.error.message);
+                        setLoading(false);
+                    },
+                }
+            );
+        } catch (err) {
+            setLoading(false);
+            setError('Something went wrong. Please try again.');
+        }
     };
 
     return (
@@ -134,11 +137,7 @@ export default function Signup() {
                     collection and processing of your data.
                 </p>
 
-                {/* Submit */}
                 <div>
-                    {error && (
-                        <p className='text-sm text-red-500 mb-1'>{error}</p>
-                    )}
                     {/* Submit */}
                     <Button
                         className={cn(
@@ -149,6 +148,11 @@ export default function Signup() {
                         {loading && <Loader className='animate-spin' />}
                         {!loading && 'Create Account'}
                     </Button>
+                    {error && (
+                        <p className='text-sm text-red-500 mt-1 text-center'>
+                            {error}
+                        </p>
+                    )}
                 </div>
             </form>
 
