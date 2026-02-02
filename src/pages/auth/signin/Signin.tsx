@@ -7,16 +7,16 @@ import { Input } from '@/components/ui/input';
 import { GoogleIcon } from '@/components/icons/Google';
 import { signInSchema, type SignInValues } from './schema';
 import { authClient } from '@/helpers/auth';
-import { env } from '@/config/env';
 import { useEffect, useState } from 'react';
 import { cn } from '@/lib/utils';
-import { useSearchParams } from 'react-router';
+import { useNavigate, useSearchParams } from 'react-router';
 import { toast } from 'sonner';
 
 export default function Signin() {
     const [error, setError] = useState<string>('');
     const [loading, setLoading] = useState<boolean>(false);
     const [searchParams] = useSearchParams();
+    const navigate = useNavigate();
     const form = useForm<SignInValues>({
         resolver: zodResolver(signInSchema),
         defaultValues: {
@@ -26,9 +26,17 @@ export default function Signin() {
     });
 
     useEffect(() => {
+        // Show toast on email verification result if `welcome=true`
         const loginError = searchParams.get('error');
+        const isWelcome = searchParams.get('welcome') === 'true';
+        if (!isWelcome) return;
+
         if (loginError) {
-            toast.error('Email verification failed, invalid token');
+            toast.error(`Email verification failed, ${loginError}`);
+        } else {
+            toast.info(
+                'Email verified successfully 🎉 You can now proceed to login.'
+            );
         }
     }, []);
 
