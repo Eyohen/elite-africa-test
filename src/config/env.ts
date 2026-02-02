@@ -24,5 +24,5 @@ export const env: EnvVariables = {
     apiBaseUrl: `${import.meta.env.VITE_URL!}`,
     appEnv,
     isProdEnv,
-    appUrl: isProdEnv ? 'https://elites.africa' : import.meta.env.APP_URL,
+    appUrl: isProdEnv ? 'https://elites.africa' : import.meta.env.VITE_APP_URL,
 };
