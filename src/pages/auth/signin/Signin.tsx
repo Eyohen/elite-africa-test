@@ -45,8 +45,8 @@ export default function Signin() {
         try {
             await authClient.signIn.email(
                 {
-            email,
-            password,
+                    email,
+                    password,
                 },
                 {
                     onRequest: () => {
@@ -57,7 +57,7 @@ export default function Signin() {
                         setLoading(false);
                     },
                     onSuccess: () => {
-        setLoading(false);
+                        setLoading(false);
                         navigate('/');
                     },
                 }
@@ -124,11 +124,7 @@ export default function Signin() {
                         </p>
                     )}
                 </div>
-
                 <div>
-                    {error && (
-                        <p className='text-sm text-red-500 mb-1'>{error}</p>
-                    )}
                     {/* Submit */}
                     <Button
                         className={cn(
@@ -139,6 +135,11 @@ export default function Signin() {
                         {loading && <Loader className='animate-spin' />}
                         {!loading && 'Continue to sign in'}
                     </Button>
+                    {error && (
+                        <p className='text-sm text-red-500 mt-1 text-center'>
+                            {error}
+                        </p>
+                    )}
                 </div>
             </form>
 
