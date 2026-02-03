@@ -6,14 +6,11 @@ import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { signUpSchema, type SignUpValues } from './schema';
 import { GoogleIcon } from '@/components/icons/Google';
-import { authClient } from '@/helpers/auth';
 import { cn } from '@/lib/utils';
-import { useState } from 'react';
-import { toast } from 'sonner';
+import { useAuth } from '@/hooks/use-auth';
 
 export default function Signup() {
-    const [error, setError] = useState<string>('');
-    const [loading, setLoading] = useState<boolean>(false);
+    const { signup, error, loading, signInWithGoogle } = useAuth();
     const form = useForm<SignUpValues>({
         resolver: zodResolver(signUpSchema),
         defaultValues: {
@@ -22,37 +19,6 @@ export default function Signup() {
             password: '',
         },
     });
-    const onSubmit = async ({ email, password, fullName }: SignUpValues) => {
-        setError('');
-
-        try {
-            await authClient.signUp.email(
-                {
-                    email,
-                    password,
-                    name: fullName,
-                },
-                {
-                    onRequest: () => {
-                        setLoading(true);
-                    },
-                    onSuccess: async () => {
-                        toast.info(
-                            'Thanks for signing up! Check your email to verify your account.'
-                        );
-                        setLoading(false);
-                    },
-                    onError: (ctx) => {
-                        setError(ctx.error.message);
-                        setLoading(false);
-                    },
-                }
-            );
-        } catch (err) {
-            setLoading(false);
-            setError('Something went wrong. Please try again.');
-        }
-    };
 
     return (
         <Card className='w-full max-w-[464px] rounded-[32px] border border-neutral-200 p-8 flex gap-y-1'>
@@ -66,7 +32,7 @@ export default function Signup() {
 
             {/* Form */}
             <form
-                onSubmit={form.handleSubmit(onSubmit)}
+                onSubmit={form.handleSubmit(signup)}
                 className='flex flex-col gap-y-6'
             >
                 {/* Full name */}
@@ -167,6 +133,7 @@ export default function Signup() {
                 {/* Google signup */}
                 <Button
                     variant='secondary'
+                    onClick={signInWithGoogle}
                     className='w-full rounded-lg bg-neutral-50!'
                 >
                     <GoogleIcon />
