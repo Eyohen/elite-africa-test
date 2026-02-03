@@ -18,6 +18,8 @@ export default function AppRoutes() {
     return (
         <Suspense fallback={<div>Loading...</div>}>
             <Routes>
+                <Route path='signup' element={<Signup />} />
+                <Route path='signin' element={<Signin />} />
                 <Route path='/' element={<MainLayout />}>
                     <Route index element={<Home />} />
                     <Route path='history' element={<History />} />
@@ -28,8 +30,6 @@ export default function AppRoutes() {
                     <Route path='tv' element={<CableTV />} />
                     <Route path='chowdeck' element={<Chowdeck />} />
                     <Route path='airtime' element={<Airtime />} />
-                    <Route path='signup' element={<Signup />} />
-                    <Route path='signin' element={<Signin />} />
                 </Route>
             </Routes>
         </Suspense>

@@ -1,16 +1,27 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Mail, Lock, User, Loader } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { signUpSchema, type SignUpValues } from './schema';
-import { GoogleIcon } from '@/components/icons/Google';
-import { cn } from '@/lib/utils';
 import { useAuth } from '@/hooks/use-auth';
+import {
+    Form,
+    FormControl,
+    FormField,
+    FormItem,
+    FormLabel,
+    FormMessage,
+} from '@/components/ui/form';
+import BackToHomeButton from '../components/BackButton';
+import { Loader, Mail, User } from 'lucide-react';
+import { PasswordRule } from '../components/PasswordRule';
+import { GoogleButton } from '../components/GoogleButton';
+import { cn } from '@/lib/utils';
+import { useNavigate } from 'react-router';
 
 export default function Signup() {
     const { signup, error, loading, signInWithGoogle } = useAuth();
+    const navigate = useNavigate();
     const form = useForm<SignUpValues>({
         resolver: zodResolver(signUpSchema),
         defaultValues: {
@@ -18,139 +29,170 @@ export default function Signup() {
             email: '',
             password: '',
         },
+        mode: 'onChange',
     });
-
+    const password = form.watch('password');
     return (
-        <Card className='w-full max-w-[464px] rounded-[32px] border border-neutral-200 p-8 flex gap-y-1'>
-            {/* Header */}
-            <div>
-                <h1 className='text-2xl font-semibold'>Create an Account</h1>
-                <p className='text-sm text-muted-foreground'>
-                    Sign up today and enjoy seamless crypto payments.
-                </p>
-            </div>
+        <div className='relative h-full bg-white rounded-[24px] p-8 max-w-[650px] mx-auto gap-12 flex flex-col'>
+            {/* Back to Home */}
+            <BackToHomeButton onClick={() => navigate('/')} />
 
-            {/* Form */}
-            <form
-                onSubmit={form.handleSubmit(signup)}
-                className='flex flex-col gap-y-6'
-            >
-                {/* Full name */}
-                <div className='space-y-1'>
-                    <label className='text-sm font-medium text-neutral-700'>
-                        Full Name
-                    </label>
-                    <div className='relative'>
-                        <User className='absolute top-2 left-2 text-neutral-500 w-4 h-5' />
-                        <Input
-                            {...form.register('fullName')}
-                            placeholder='John Doe'
-                            className='pl-8!'
-                        />
-                    </div>
-                    {form.formState.errors.fullName && (
-                        <p className='text-xs text-red-500'>
-                            {form.formState.errors.fullName.message}
-                        </p>
-                    )}
-                </div>
-
-                {/* Email */}
-                <div className='space-y-1'>
-                    <label className='text-sm font-medium text-neutral-700'>
-                        Email Address
-                    </label>
-                    <div className='relative'>
-                        <Mail className='absolute top-2.5 left-2 text-neutral-500 w-4 h-5' />
-                        <Input
-                            {...form.register('email')}
-                            placeholder='name@company.com'
-                            className='pl-8!'
-                        />
-                    </div>
-                    {form.formState.errors.email && (
-                        <p className='text-xs text-red-500'>
-                            {form.formState.errors.email.message}
-                        </p>
-                    )}
-                </div>
-
-                {/* Password */}
-                <div className='space-y-1'>
-                    <label className='text-sm font-medium text-neutral-700'>
-                        Password <span className='text-blue-600'>*</span>
-                    </label>
-                    <div className='relative'>
-                        <Lock className='absolute top-2 left-2 text-neutral-500 w-4 h-5' />
-                        <Input
-                            type='password'
-                            {...form.register('password')}
-                            placeholder='Enter password'
-                            className='pl-8!'
-                        />
-                    </div>
-                    {form.formState.errors.password && (
-                        <p className='text-xs text-red-500'>
-                            {form.formState.errors.password.message}
-                        </p>
-                    )}
-                </div>
-
-                {/* Policy */}
-                <p className='text-sm text-muted-foreground'>
-                    By continuing, you agree to our{' '}
-                    <span className='underline'>policy</span> and consent to the
-                    collection and processing of your data.
-                </p>
-
-                <div>
-                    {/* Submit */}
-                    <Button
-                        className={cn(
-                            'w-full bg-indigo-600! hover:bg-indigo-700! text-white px-4 py-2',
-                            loading && 'bg-gray-300!'
-                        )}
+            <div className='w-[400px] mx-auto gap-12 flex flex-col'>
+                <Form {...form}>
+                    <form
+                        onSubmit={form.handleSubmit(signup)}
+                        className='flex flex-col gap-6 w-full'
                     >
-                        {loading && <Loader className='animate-spin' />}
-                        {!loading && 'Create Account'}
-                    </Button>
-                    {error && (
-                        <p className='text-sm text-red-500 mt-1 text-center'>
-                            {error}
-                        </p>
-                    )}
-                </div>
-            </form>
+                        {/* Heading */}
+                        <div className='flex flex-col gap-1'>
+                            <h1 className='text-[24px] font-bold leading-[28.8px]'>
+                                Register a <br />
+                                New
+                                <span className='text-[#4648FF] ml-1'>
+                                    Account.
+                                </span>
+                            </h1>
+                            <p className='text-[14px] text-black/50 leading-[19.6px]'>
+                                Already have an account with us?{' '}
+                                <span className='text-[#4648FF] font-medium underline cursor-pointer'>
+                                    Login
+                                </span>
+                            </p>
+                        </div>
 
-            <div className='space-y-6'>
-                {/* Divider */}
-                <div className='flex items-center m-0'>
-                    <div className='h-px flex-1 border-t border-dashed! border-neutral-300' />
-                    <span className='text-xs text-muted-foreground'>OR</span>
-                    <div className='h-px flex-1 border-t border-dashed border-neutral-300' />
-                </div>
+                        {/* Full Name */}
+                        <FormField
+                            control={form.control}
+                            name='fullName'
+                            render={({ field }) => (
+                                <FormItem className='flex flex-col gap-1'>
+                                    <FormLabel className='text-[14px] text-[#414651] font-medium leading-5'>
+                                        Full Name
+                                    </FormLabel>
+                                    <FormControl>
+                                        <div className='relative'>
+                                            {/* Icon */}
+                                            <User className='absolute left-3 top-3.5 w-4 h-4 text-[#717680]' />
+                                            {/* Input with padding-left for icon */}
+                                            <Input
+                                                {...field}
+                                                placeholder='John Doe'
+                                                className='h-11 pl-10! pr-3 border border-[#D6D8DB] rounded-lg text-[14px] text-[#717680]'
+                                            />
+                                        </div>
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
 
-                {/* Google signup */}
-                <Button
-                    variant='secondary'
-                    onClick={signInWithGoogle}
-                    className='w-full rounded-lg bg-neutral-50!'
-                >
-                    <GoogleIcon />
-                    Sign up with Google
-                </Button>
+                        {/* Email */}
+                        <FormField
+                            control={form.control}
+                            name='email'
+                            render={({ field }) => (
+                                <FormItem className='flex flex-col gap-1'>
+                                    <FormLabel className='text-[14px] text-[#414651] font-medium leading-5'>
+                                        Email Address
+                                    </FormLabel>
+                                    <FormControl>
+                                        <div className='relative'>
+                                            {/* Icon */}
+                                            <Mail className='absolute left-3 top-3.5 w-4 h-4 text-[#717680]' />
+                                            {/* Input with padding-left for icon */}
+                                            <Input
+                                                {...field}
+                                                placeholder='e.g name@company.com'
+                                                className='h-11 pl-10! pr-3 border border-[#D6D8DB] rounded-lg text-[14px] text-[#717680]'
+                                            />
+                                        </div>
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+
+                        {/* Password */}
+                        <FormField
+                            control={form.control}
+                            name='password'
+                            render={({ field }) => (
+                                <FormItem className='flex flex-col gap-1'>
+                                    <FormLabel className='flex items-center gap-1 text-[14px] text-[#414651] font-medium leading-5'>
+                                        Password
+                                        <span className='text-[#0055FF] font-medium'>
+                                            *
+                                        </span>
+                                    </FormLabel>
+                                    <FormControl>
+                                        <Input
+                                            {...field}
+                                            type='password'
+                                            placeholder='*************'
+                                            className='h-11 px-3 border border-[#D6D8DB] rounded-lg text-[14px] text-black'
+                                        />
+                                    </FormControl>
+                                    <FormMessage />
+                                    {/* Password hints */}
+                                    <div className='flex gap-2 mt-2 w-full'>
+                                        {password.length > 0 && (
+                                            <>
+                                                <PasswordRule
+                                                    label='Minimum 8 characters'
+                                                    valid={password.length >= 8}
+                                                />
+                                                <PasswordRule
+                                                    label='At least 1 number'
+                                                    valid={/\d/.test(password)}
+                                                />
+                                                <PasswordRule
+                                                    label='Uppercase'
+                                                    valid={/[A-Z]/.test(
+                                                        password
+                                                    )}
+                                                />
+                                            </>
+                                        )}
+                                    </div>
+                                </FormItem>
+                            )}
+                        />
+
+                        {/* Submit Button */}
+                        <Button
+                            type='submit'
+                            className={cn(
+                                'h-11 w-full bg-primary! text-[14px] font-medium text-white',
+                                loading && 'bg-gray-300!'
+                            )}
+                            disabled={!form.formState.isValid}
+                        >
+                            {loading && <Loader className='animate-spin' />}
+                            {!loading && 'Create Account'}
+                        </Button>
+                        {error && (
+                            <p className='text-sm text-red-500 mt-1 text-center'>
+                                {error}
+                            </p>
+                        )}
+                        {/* OR divider */}
+                        <div className='flex items-center m-0'>
+                            <div className='h-px flex-1 border-t border-dashed! border-neutral-300' />
+                            <span className='text-xs'>OR</span>
+                            <div className='h-px flex-1 border-t border-dashed border-neutral-300' />
+                        </div>
+
+                        {/* Google Signup */}
+                        <GoogleButton onSignin={signInWithGoogle} />
+                    </form>
+                </Form>
 
                 {/* Footer */}
-                <p className='mt-4 text-center text-sm text-neutral-600'>
-                    Already have an account?{' '}
-                    <a
-                        className='cursor-pointer text-indigo-600! underline'
-                        href='signin'
-                    >
-                        Login
-                    </a>
-                </p>
+                <div className='text-center text-xs text-black/50 leading-4'>
+                    By continuing, you agree to our&nbsp;policy&nbsp;and consent
+                    to the collection and processing of your data.
+                </div>
             </div>
-        </Card>
+        </div>
     );
 }
