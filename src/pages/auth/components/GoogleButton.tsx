@@ -3,8 +3,9 @@ import { Button } from '@/components/ui/button';
 
 interface GoogleButtonProps {
     onSignin: () => void;
+    label: string;
 }
-export function GoogleButton({ onSignin }: GoogleButtonProps) {
+export function GoogleButton({ onSignin, label }: GoogleButtonProps) {
     return (
         <Button
             type='button'
@@ -13,7 +14,7 @@ export function GoogleButton({ onSignin }: GoogleButtonProps) {
             onClick={onSignin}
         >
             <GoogleIcon className='w-4 h-4' />
-            Sign up with Google
+            {label}
         </Button>
     );
 }

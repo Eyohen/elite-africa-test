@@ -13,7 +13,7 @@ import {
     FormMessage,
 } from '@/components/ui/form';
 import BackToHomeButton from '../components/BackButton';
-import { Loader, Mail, User } from 'lucide-react';
+import { KeyRound, Loader, Mail, User } from 'lucide-react';
 import { PasswordRule } from '../components/PasswordRule';
 import { GoogleButton } from '../components/GoogleButton';
 import { cn } from '@/lib/utils';
@@ -54,9 +54,12 @@ export default function Signup() {
                             </h1>
                             <p className='text-[14px] text-black/50 leading-[19.6px]'>
                                 Already have an account with us?{' '}
-                                <span className='text-[#4648FF] font-medium underline cursor-pointer'>
+                                <a
+                                    href='/signin'
+                                    className='text-primary! font-medium underline cursor-pointer'
+                                >
                                     Login
-                                </span>
+                                </a>
                             </p>
                         </div>
 
@@ -125,12 +128,16 @@ export default function Signup() {
                                         </span>
                                     </FormLabel>
                                     <FormControl>
-                                        <Input
-                                            {...field}
-                                            type='password'
-                                            placeholder='*************'
-                                            className='h-11 px-3 border border-[#D6D8DB] rounded-lg text-[14px] text-black'
-                                        />
+                                        <div className='relative'>
+                                            <KeyRound className='absolute left-3 top-3.5 w-4 h-4 text-[#717680]' />
+
+                                            <Input
+                                                type='password'
+                                                {...field}
+                                                placeholder='*************'
+                                                className='h-11 pl-10! pr-3 border border-[#D6D8DB] rounded-lg text-[14px] text-[#717680]'
+                                            />
+                                        </div>
                                     </FormControl>
                                     <FormMessage />
                                     {/* Password hints */}
@@ -183,7 +190,10 @@ export default function Signup() {
                         </div>
 
                         {/* Google Signup */}
-                        <GoogleButton onSignin={signInWithGoogle} />
+                        <GoogleButton
+                            label='Sign up with Google'
+                            onSignin={signInWithGoogle}
+                        />
                     </form>
                 </Form>
 

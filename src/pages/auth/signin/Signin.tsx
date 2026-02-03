@@ -1,19 +1,28 @@
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Mail, Lock, Loader } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Card } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
-import { GoogleIcon } from '@/components/icons/Google';
 import { signInSchema, type SignInValues } from './schema';
-import { useEffect } from 'react';
-import { cn } from '@/lib/utils';
-import { useSearchParams } from 'react-router';
-import { toast } from 'sonner';
 import { useAuth } from '@/hooks/use-auth';
+import {
+    Form,
+    FormControl,
+    FormField,
+    FormItem,
+    FormLabel,
+    FormMessage,
+} from '@/components/ui/form';
+import BackToHomeButton from '../components/BackButton';
+import { KeyRound, Loader, Mail } from 'lucide-react';
+import { GoogleButton } from '../components/GoogleButton';
+import { cn } from '@/lib/utils';
+import { useNavigate, useSearchParams } from 'react-router';
+import { useEffect } from 'react';
+import { toast } from 'sonner';
 
 export default function Signin() {
     const [searchParams] = useSearchParams();
+    const navigate = useNavigate();
     const { signInWithGoogle, signin, error, loading } = useAuth();
 
     const form = useForm<SignInValues>({
@@ -22,6 +31,7 @@ export default function Signin() {
             email: '',
             password: '',
         },
+        mode: 'onChange',
     });
 
     useEffect(() => {
@@ -38,110 +48,137 @@ export default function Signin() {
             );
         }
     }, []);
-
     return (
-        <Card className='w-full max-w-[464px] rounded-[32px] border border-neutral-200 p-8 flex gap-y-1'>
-            {/* Header */}
-            <div>
-                <h1 className='text-2xl font-semibold'>Sign In</h1>
-                <p className='text-sm text-muted-foreground'>
-                    Sign in with your account to continue.
-                </p>
-            </div>
+        <div className='relative h-full bg-white rounded-[24px] p-8 max-w-[650px] mx-auto gap-24 flex flex-col'>
+            {/* Back to Home */}
+            <BackToHomeButton onClick={() => navigate('/')} />
 
-            {/* Form */}
-            <form
-                onSubmit={form.handleSubmit(signin)}
-                className='flex flex-col gap-y-6'
-            >
-                {/* Email */}
-                <div className='space-y-1'>
-                    <label className='text-sm font-medium text-neutral-700'>
-                        Email Address
-                    </label>
-                    <div className='relative'>
-                        <Mail className='absolute top-2.5 left-2 text-neutral-500 w-4 h-5' />
-                        <Input
-                            {...form.register('email')}
-                            placeholder='name@company.com'
-                            className='pl-8!'
-                        />
-                    </div>
-                    {form.formState.errors.email && (
-                        <p className='text-xs text-red-500'>
-                            {form.formState.errors.email.message}
-                        </p>
-                    )}
-                </div>
-
-                {/* Password */}
-                <div className='space-y-1'>
-                    <label className='text-sm font-medium text-neutral-700'>
-                        Password <span className='text-blue-600'>*</span>
-                    </label>
-                    <div className='relative'>
-                        <Lock className='absolute top-2 left-2 text-neutral-500 w-4 h-5' />
-                        <Input
-                            type='password'
-                            {...form.register('password')}
-                            placeholder='Enter password'
-                            className='pl-8!'
-                        />
-                    </div>
-                    {form.formState.errors.password && (
-                        <p className='text-xs text-red-500'>
-                            {form.formState.errors.password.message}
-                        </p>
-                    )}
-                </div>
-                <div>
-                    {/* Submit */}
-                    <Button
-                        className={cn(
-                            'w-full bg-indigo-600! hover:bg-indigo-700! text-white px-4 py-2',
-                            loading && 'bg-gray-300!'
-                        )}
+            <div className='w-[400px] mx-auto gap-24 flex flex-col'>
+                <Form {...form}>
+                    <form
+                        onSubmit={form.handleSubmit(signin)}
+                        className='flex flex-col gap-6 w-full'
                     >
-                        {loading && <Loader className='animate-spin' />}
-                        {!loading && 'Continue to sign in'}
-                    </Button>
-                    {error && (
-                        <p className='text-sm text-red-500 mt-1 text-center'>
-                            {error}
-                        </p>
-                    )}
-                </div>
-            </form>
+                        {/* Heading */}
+                        <div className='flex flex-col gap-1'>
+                            <h1 className='text-[24px] font-bold leading-[28.8px]'>
+                                Welcome!
+                            </h1>
+                            <p className='text-[14px] text-black/50 leading-[19.6px]'>
+                                Don't have an account?{' '}
+                                <a
+                                    href='/signup'
+                                    className='text-primary! font-medium underline cursor-pointer'
+                                >
+                                    Sign up Now
+                                </a>
+                            </p>
+                        </div>
 
-            <div className='space-y-6'>
-                {/* Divider */}
-                <div className='flex items-center m-0'>
-                    <div className='h-px flex-1 border-t border-dashed! border-neutral-300' />
-                    <span className='text-xs text-muted-foreground'>OR</span>
-                    <div className='h-px flex-1 border-t border-dashed border-neutral-300' />
-                </div>
+                        {/* Email */}
+                        <FormField
+                            control={form.control}
+                            name='email'
+                            render={({ field }) => (
+                                <FormItem className='flex flex-col gap-1'>
+                                    <FormLabel className='text-[14px] text-[#414651] font-medium leading-5'>
+                                        Email Address
+                                    </FormLabel>
+                                    <FormControl>
+                                        <div className='relative'>
+                                            {/* Icon */}
+                                            <Mail className='absolute left-3 top-3.5 w-4 h-4 text-[#717680]' />
+                                            {/* Input with padding-left for icon */}
+                                            <Input
+                                                {...field}
+                                                placeholder='e.g name@company.com'
+                                                className='h-11 pl-10! pr-3 border border-[#D6D8DB] rounded-lg text-[14px] text-[#717680]'
+                                            />
+                                        </div>
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
 
-                {/* Google signup */}
-                <Button
-                    variant='secondary'
-                    className='w-full rounded-lg bg-neutral-50!'
-                    onClick={signInWithGoogle}
-                >
-                    <GoogleIcon />
-                    Continue with Google
-                </Button>
+                        {/* Password */}
+                        <FormField
+                            control={form.control}
+                            name='password'
+                            render={({ field }) => (
+                                <FormItem className='flex flex-col gap-1'>
+                                    <FormLabel className='flex items-center justify-between text-[14px] text-[#414651] font-medium leading-5'>
+                                        <div>
+                                            Password
+                                            <span className='text-[#0055FF] font-medium'>
+                                                *
+                                            </span>
+                                        </div>
+
+                                        <a
+                                            href='/forgot-password'
+                                            className='text-primary! text-sm opacity-70'
+                                        >
+                                            Forgot Password?
+                                        </a>
+                                    </FormLabel>
+                                    <FormControl>
+                                        <div className='relative'>
+                                            <KeyRound className='absolute left-3 top-3.5 w-4 h-4 text-[#717680]' />
+
+                                            <Input
+                                                type='password'
+                                                {...field}
+                                                placeholder='*************'
+                                                className='h-11 pl-10! pr-3 border border-[#D6D8DB] rounded-lg text-[14px] text-[#717680]'
+                                            />
+                                        </div>
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+
+                        {/* Submit Button */}
+                        <div>
+                            <Button
+                                type='submit'
+                                className={cn(
+                                    'h-11 w-full bg-primary! text-[14px] font-medium text-white',
+                                    loading && 'bg-gray-300!'
+                                )}
+                                disabled={!form.formState.isValid}
+                            >
+                                {loading && <Loader className='animate-spin' />}
+                                {!loading && 'Continue to sign in'}
+                            </Button>
+                            {error && (
+                                <p className='text-sm text-red-500 mt-1 text-center'>
+                                    {error}
+                                </p>
+                            )}
+                        </div>
+                        {/* OR divider */}
+                        <div className='flex items-center m-0'>
+                            <div className='h-px flex-1 border-t border-dashed! border-neutral-300' />
+                            <span className='text-xs'>OR</span>
+                            <div className='h-px flex-1 border-t border-dashed border-neutral-300' />
+                        </div>
+
+                        {/* Google Signup */}
+                        <GoogleButton
+                            label='Continue with Google'
+                            onSignin={signInWithGoogle}
+                        />
+                    </form>
+                </Form>
 
                 {/* Footer */}
-                <p className='mt-4 text-center text-sm text-neutral-600'>
-                    Don't have an account?{' '}
-                    <a
-                        className='cursor-pointer text-indigo-600! underline'
-                        href='signup'
-                    >
-                        Create an account
-                    </a>
-                </p>
+                <div className='text-center text-xs text-black/50 leading-4'>
+                    By continuing, you agree to our&nbsp;policy&nbsp;and consent
+                    to the collection and processing of your data.
+                </div>
             </div>
-        </Card>
+        </div>
     );
 }
