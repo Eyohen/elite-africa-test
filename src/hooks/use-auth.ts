@@ -68,7 +68,12 @@ export const useAuth = () => {
         }
     };
 
-    const signup = async ({ email, password, fullName }: SignUpValues) => {
+    const signup = async ({
+        email,
+        password,
+        fullName,
+        sourceReferralCode,
+    }: SignUpValues) => {
         setError('');
         try {
             await authClient.signUp.email(
@@ -77,6 +82,7 @@ export const useAuth = () => {
                     password,
                     name: fullName,
                     callbackURL: `${env.appUrl}/data`,
+                    sourceReferralCode,
                 },
                 {
                     onRequest: () => {
