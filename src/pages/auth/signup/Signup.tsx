@@ -12,16 +12,13 @@ import {
     FormLabel,
     FormMessage,
 } from '@/components/ui/form';
-import BackToHomeButton from '../components/BackButton';
 import { KeyRound, Loader, Mail, User } from 'lucide-react';
 import { PasswordRule } from '../components/PasswordRule';
 import { GoogleButton } from '../components/GoogleButton';
 import { cn } from '@/lib/utils';
-import { useNavigate } from 'react-router';
 
 export default function Signup() {
     const { signup, error, loading, signInWithGoogle } = useAuth();
-    const navigate = useNavigate();
     const form = useForm<SignUpValues>({
         resolver: zodResolver(signUpSchema),
         defaultValues: {
@@ -33,26 +30,22 @@ export default function Signup() {
     });
     const password = form.watch('password');
     return (
-        <div className='relative h-full bg-white rounded-[24px] p-8 max-w-[650px] mx-auto gap-12 flex flex-col'>
-            {/* Back to Home */}
-            <BackToHomeButton onClick={() => navigate('/')} />
-
-            <div className='w-[400px] mx-auto gap-12 flex flex-col'>
+        <div className='relative h-full bg-white rounded-[24px] py-31 max-w-[400px] mx-auto gap-12 flex flex-col'>
+            <div className='w-full gap-6 flex flex-col'>
                 <Form {...form}>
                     <form
                         onSubmit={form.handleSubmit(signup)}
                         className='flex flex-col gap-6 w-full'
                     >
                         {/* Heading */}
-                        <div className='flex flex-col gap-1'>
+                        <div className='flex flex-col gap-1 text-center'>
                             <h1 className='text-[24px] font-bold leading-[28.8px]'>
-                                Register a <br />
-                                New
+                                Register an
                                 <span className='text-[#4648FF] ml-1'>
                                     Account.
                                 </span>
                             </h1>
-                            <p className='text-[14px] text-black/50 leading-[19.6px]'>
+                            <p className='text-xs text-black/50 leading-[19.6px]'>
                                 Already have an account with us?{' '}
                                 <a
                                     href='/signin'
@@ -161,6 +154,26 @@ export default function Signup() {
                                             </>
                                         )}
                                     </div>
+                                </FormItem>
+                            )}
+                        />
+
+                        <FormField
+                            control={form.control}
+                            name='sourceReferralCode'
+                            render={({ field }) => (
+                                <FormItem className='flex flex-col gap-1'>
+                                    <FormLabel className='flex items-center gap-1 text-[14px] text-[#414651] font-medium leading-5'>
+                                        Referral Code
+                                    </FormLabel>
+                                    <FormControl>
+                                        <Input
+                                            {...field}
+                                            placeholder='e.g ELT-123456'
+                                            className='h-11! pr-3 border border-[#D6D8DB] rounded-lg text-[14px] text-[#717680]'
+                                        />
+                                    </FormControl>
+                                    <FormMessage />
                                 </FormItem>
                             )}
                         />

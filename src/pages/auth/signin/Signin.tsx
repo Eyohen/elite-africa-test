@@ -48,7 +48,6 @@ export default function Signin() {
     }, []);
     return (
         <div className='relative h-full bg-white rounded-[24px] py-50 max-w-[400px] mx-auto flex flex-col'>
-            {/* Back to Home */}
 
             <div className='w-full gap-8 flex flex-col'>
                 <Form {...form}>

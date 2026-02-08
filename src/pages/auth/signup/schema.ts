@@ -8,6 +8,7 @@ export const signUpSchema = z.object({
         .min(8, 'Minimum 8 characters')
         .regex(/[0-9]/, 'Password must contain at least 1 number')
         .regex(/[A-Z]/, 'Password must contain at least 1 uppercase letter'),
+    sourceReferralCode: z.string().optional(),
 });
 
 export type SignUpValues = z.infer<typeof signUpSchema>;
