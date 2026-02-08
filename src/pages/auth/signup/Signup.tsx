@@ -158,6 +158,26 @@ export default function Signup() {
                             )}
                         />
 
+                        <FormField
+                            control={form.control}
+                            name='sourceReferralCode'
+                            render={({ field }) => (
+                                <FormItem className='flex flex-col gap-1'>
+                                    <FormLabel className='flex items-center gap-1 text-[14px] text-[#414651] font-medium leading-5'>
+                                        Referral Code
+                                    </FormLabel>
+                                    <FormControl>
+                                        <Input
+                                            {...field}
+                                            placeholder='e.g ELT-123456'
+                                            className='h-11! pr-3 border border-[#D6D8DB] rounded-lg text-[14px] text-[#717680]'
+                                        />
+                                    </FormControl>
+                                    <FormMessage />
+                                </FormItem>
+                            )}
+                        />
+
                         {/* Submit Button */}
                         <Button
                             type='submit'
