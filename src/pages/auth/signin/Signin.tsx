@@ -12,17 +12,15 @@ import {
     FormLabel,
     FormMessage,
 } from '@/components/ui/form';
-import BackToHomeButton from '../components/BackButton';
 import { KeyRound, Loader, Mail } from 'lucide-react';
 import { GoogleButton } from '../components/GoogleButton';
 import { cn } from '@/lib/utils';
-import { useNavigate, useSearchParams } from 'react-router';
+import { useSearchParams } from 'react-router';
 import { useEffect } from 'react';
 import { toast } from 'sonner';
 
 export default function Signin() {
     const [searchParams] = useSearchParams();
-    const navigate = useNavigate();
     const { signInWithGoogle, signin, error, loading } = useAuth();
 
     const form = useForm<SignInValues>({
@@ -49,20 +47,19 @@ export default function Signin() {
         }
     }, []);
     return (
-        <div className='relative h-full bg-white rounded-[24px] p-8 max-w-[650px] mx-auto gap-24 flex flex-col'>
+        <div className='relative h-full bg-white rounded-[24px] py-50 max-w-[400px] mx-auto flex flex-col'>
             {/* Back to Home */}
-            <BackToHomeButton onClick={() => navigate('/')} />
 
-            <div className='w-[400px] mx-auto gap-24 flex flex-col'>
+            <div className='w-full gap-8 flex flex-col'>
                 <Form {...form}>
                     <form
                         onSubmit={form.handleSubmit(signin)}
                         className='flex flex-col gap-6 w-full'
                     >
                         {/* Heading */}
-                        <div className='flex flex-col gap-1'>
+                        <div className='flex flex-col gap-1 text-center'>
                             <h1 className='text-[24px] font-bold leading-[28.8px]'>
-                                Welcome!
+                                Welcome Back!
                             </h1>
                             <p className='text-[14px] text-black/50 leading-[19.6px]'>
                                 Don't have an account?{' '}
@@ -110,7 +107,7 @@ export default function Signin() {
                                     <FormLabel className='flex items-center justify-between text-[14px] text-[#414651] font-medium leading-5'>
                                         <div>
                                             Password
-                                            <span className='text-[#0055FF] font-medium'>
+                                            <span className='text-[#0055FF] font-medium pl-1'>
                                                 *
                                             </span>
                                         </div>
