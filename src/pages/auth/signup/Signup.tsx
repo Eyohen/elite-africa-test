@@ -1,4 +1,6 @@
 import { useForm } from 'react-hook-form';
+import { useEffect } from 'react';
+import { useSearchParams } from 'react-router';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -19,15 +21,30 @@ import { cn } from '@/lib/utils';
 
 export default function Signup() {
     const { signup, error, loading, signInWithGoogle } = useAuth();
+    const [searchParams, setSearchParams] = useSearchParams();
+    const referralCodeParam = searchParams.get('referralCode');
+    const isValidReferralCode =
+        referralCodeParam && /^ELT-\d{6}$/.test(referralCodeParam);
+    const referralCode = isValidReferralCode ? referralCodeParam : '';
+
     const form = useForm<SignUpValues>({
         resolver: zodResolver(signUpSchema),
         defaultValues: {
             fullName: '',
             email: '',
             password: '',
+            sourceReferralCode: referralCode || '',
         },
         mode: 'onChange',
     });
+
+    useEffect(() => {
+        if (referralCodeParam) {
+            const newParams = new URLSearchParams(searchParams);
+            newParams.delete('referralCode');
+            setSearchParams(newParams);
+        }
+    }, [referralCodeParam, searchParams, setSearchParams]);
     const password = form.watch('password');
     return (
         <div className='relative h-full bg-white rounded-[24px] py-31 max-w-[400px] mx-auto gap-12 flex flex-col'>
