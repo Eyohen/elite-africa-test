@@ -222,7 +222,7 @@ export default function Signup() {
                         {/* Google Signup */}
                         <GoogleButton
                             label='Sign up with Google'
-                            onSignin={signInWithGoogle}
+                            onSignin={() => signInWithGoogle(referralCode)}
                         />
                     </form>
                 </Form>
