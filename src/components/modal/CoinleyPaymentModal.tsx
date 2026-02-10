@@ -1,7 +1,17 @@
 import type { CoinleyModalProps } from '@/types/coinley';
 import type { CoinleyModalSuccessData } from '@/types/payment';
-import { EnhancedSimpleCoinleyPayment, PaymentAPI } from 'coinley-test';
-import 'coinley-test/dist/style.css';
+// ============================================================
+// COINLEY-TEST (Old SDK) - Commented Out
+// ============================================================
+// import { EnhancedSimpleCoinleyPayment, PaymentAPI } from 'coinley-test';
+// import 'coinley-test/dist/style.css';
+
+// ============================================================
+// COINLEY-PAY (Production SDK) - Currently Active
+// ============================================================
+import { RedesignedCoinleyPayment, PaymentAPI } from 'coinley-pay';
+import 'coinley-pay/dist/style.css';
+
 import { useCallback, useEffect, useMemo, useState } from 'react';
 
 interface CoinleyPaymentModalProps {
@@ -11,10 +21,10 @@ interface CoinleyPaymentModalProps {
     onSuccess: (data: CoinleyModalSuccessData) => void;
     onError: (error: string) => void;
 }
+
 const MERCHANT_PUBLIC_KEY = 'pk_6ed51328523d9bc9d8f69e73271342bd';
-const API_URL =
-    import.meta.env.VITE_COINLEY_API_URL ||
-    'https://talented-mercy-production.up.railway.app';
+const API_URL = 'https://hub.coinley.io';
+
 export default function CoinleyPaymentModal({
     paymentData,
     isOpen,
@@ -46,9 +56,9 @@ export default function CoinleyPaymentModal({
                 }
             });
 
-            setMerchantWallets({});
+            setMerchantWallets(walletMap);
         } catch (error) {
-            console.error('❌ Failed to fetch merchant wallet config:', error);
+            console.error('Failed to fetch merchant wallet config:', error);
             if (error instanceof Error) {
                 console.error('Error message:', error.message);
                 console.error('Error stack:', error.stack);
@@ -68,13 +78,11 @@ export default function CoinleyPaymentModal({
             merchantName: 'Elite Africa',
             merchantWalletAddresses: merchantWallets,
             metadata: paymentData.metadata,
-            callbackUrl:
-                'https://4dba7f51465b.ngrok-free.app/api/v1/webhooks/coinley',
         };
     }, [merchantWallets, paymentData]);
 
     return (
-        <EnhancedSimpleCoinleyPayment
+        <RedesignedCoinleyPayment
             publicKey={MERCHANT_PUBLIC_KEY}
             apiUrl={API_URL}
             config={sdkConfig}
