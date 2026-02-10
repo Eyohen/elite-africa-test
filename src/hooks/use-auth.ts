@@ -11,13 +11,14 @@ export const useAuth = () => {
     const [error, setError] = useState<string>('');
     const navigate = useNavigate();
 
-    const signInWithGoogle = async () => {
+    const signInWithGoogle = async (referralCode?: string) => {
         setError('');
         try {
             await authClient.signIn.social(
                 {
                     provider: 'google',
                     callbackURL: `${env.appUrl}`,
+                    ...(referralCode && { additionalData: { referralCode } }),
                 },
                 {
                     onRequest: () => {
