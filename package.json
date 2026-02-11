@@ -34,7 +34,7 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
-    "coinley-pay": "^0.0.33",
+    "coinley-pay": "^0.0.35",
     "coinley-test": "^0.64.106",
     "date-fns": "^4.1.0",
     "lucide-react": "^0.544.0",
